@@ -25,7 +25,7 @@
 - 测试基础设施：`scripts/build-tests.mjs` 自动汇总 host/shared/storage 模块，新模块无需手动登记 harness。
 
 ### Tests
-- 单元测试 231 → **339 项全部通过**；真实 DeepSeek 调用验收（A–G）见 `docs/AUTO-TEST-REPORT.md`，成本对比见 `docs/AUTO-COST-COMPARE.md`。
+- 单元测试 231 → **339 项全部通过**；真实 DeepSeek 调用验收（A–G）与成本对比记录保存在私有文档中（不随公开仓库发布）。
 
 ### 已知限制（如实记录）
 - DeepSeek Messages 适配器（本构建）不提供 reasoning token 字段 → `reasoning_tokens` 恒为 NULL，只能估算并标注；`output_tokens` 是否包含推理由上游决定，插件不推断。

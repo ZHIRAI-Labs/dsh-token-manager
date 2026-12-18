@@ -5,3 +5,4 @@
 
 - 构建：`node scripts/build.mjs`（Host → `lib/index.js`，Client → `lib/client.js`）
 - 测试：`node scripts/build-tests.mjs && node --test "tests/unit/*.test.mjs"`
+- 当前公开分发构建：1.4.0 + DSH 0.3 `connection.requestRejection` 移除兼容修复（351 unit tests passing）

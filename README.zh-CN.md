@@ -21,14 +21,15 @@ Repository: <https://github.com/zhirai-tech/dsh-token-manager> · Author: ZHIRAI
 [English](README.md) | **简体中文**
 
 
-[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-350%20passing-2f9e44)](#发行版说明)
+[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
+[![Tests](https://img.shields.io/badge/tests-351%20passing-2f9e44)](#发行版说明)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#许可)
 
 **智控引擎 ControlX · AI Resource Optimization Engine** —— DeepSeek Harness（DSH）的 Token 成本监控、AUTO 自动推理调度与可逆上下文优化插件。
 
 ZHIRAI · 智睿科技 · 独立开发者
 
+> **发布状态（2026-12-18）：** GitHub 最新公开 Release 是 **v1.3.3**（存在已知运行错误）；**v1.4.0 尚未发布到 npm 或插件市场**。`main` 分支目前是带 DSH 0.3 兼容修复的 v1.4.0 分发测试构建，尚不是正式发布版本。
 
 ---
 
@@ -114,22 +115,30 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 | 路径 | 内容 |
 |---|---|
-| `lib/` | `index.js`（host，约 522KB）、`client.js`（浏览器，约 361KB），已压缩 |
+| `lib/` | `index.js`（host，约 535KB）、`client.js`（浏览器，约 416KB），已压缩 |
 | `src/` | 仅说明：源码不发布 |
-| `tests/` | 仅说明：测试套件概况（350 项），不含测试源码 |
+| `tests/` | 仅说明：测试套件概况（351 项），不含测试源码 |
 | `scripts/` | `token-report.mjs`（逐调用 Token 报告）、`install-sandbox.ps1`（隔离 profile 安装） |
 | `locale/` | 中英文语言包 |
-| `docs/` | 安装、配置、故障排查、压缩 2.0 报告、市场说明、视频脚本、截图 |
+| `docs/` | 安装、配置、故障排查、市场说明、视频脚本、截图 |
 | `.github/` | Issue 模板 |
 
 ## 安装
 
-```bash
-# 从本仓库安装（链接式开发安装）
-dsh plugin --profile <profile> add "file:<本仓库绝对路径>"
+> **v1.4.0 尚未发布正式版本。** GitHub 最新公开 Release 仍是 v1.3.3（历史版本，存在已知运行错误），npm 与插件市场的正式版本尚未同步到 1.4.0。
 
-# 或从 Release 包安装
-#   下载 dsh-token-manager-1.4.0.zip 解压，再安装解压目录
+**从 GitHub main 安装（v1.4.0 分发测试构建）：**
+
+```bash
+dsh plugin --profile <profile> add github:zhirai-tech/dsh-token-manager
+```
+
+重启 profile 后生效。安装的是本仓库 `main` 分支的编译分发构建。
+
+**从本地克隆安装：**
+
+```bash
+dsh plugin --profile <profile> add "file:<本仓库绝对路径>"
 dsh <profile> --no-open
 ```
 
@@ -141,7 +150,7 @@ dsh <profile> --no-open
 
 ### 环境要求
 
-DeepSeek Harness `0.2.x`（本机验证 0.2.1-rc.5）、DSH 自带 Node.js 24.x、无需联网、无需 API Key。
+DeepSeek Harness `0.2.x`–`0.3.x`（本次兼容修复在 `0.3.0-rc.4` 实测）、DSH 自带 Node.js 24.x、无需联网、无需 API Key。
 
 ## 配置
 
@@ -156,7 +165,7 @@ DeepSeek Harness `0.2.x`（本机验证 0.2.1-rc.5）、DSH 自带 Node.js 24.x�
 - **不改核心**：不修改 Harness 核心、dsh-mnemon、模型配置与推理等级；
 - **与 dsh-mnemon 共存**：mnemon 注入消息标记为受保护，不压缩、不去重、不删除（真实会话哈希前后一致）；
 - **数据本地**：`%DSH_HOME%\dsh-token-manager\`（SQLite + 内容寻址 blob），无遥测、无网络请求；
-- **HTTP 边界**：所有请求经 DSH 连接围栏；`token_manager_read` 校验会话归属、路径限制在工作目录；
+- **HTTP 边界**：DSH 0.2 使用 `connection.requestRejection()` 连接围栏；DSH 0.3 移除该 API 后改用 WebServer 的 required 路由鉴权（已在 0.3.0-rc.4 实测通过）；`token_manager_read` 校验会话归属、路径限制在工作目录；
 - **可逆**：卸载后监听器、路由、工具、UI 全部移除，数据保留到用户删除。
 
 ## 市场

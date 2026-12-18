@@ -21,8 +21,8 @@ Repository: <https://github.com/zhirai-tech/dsh-token-manager> · Author: ZHIRAI
 **English** | [简体中文](README.zh-CN.md)
 
 
-[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-350%20passing-2f9e44)](#development)
+[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
+[![Tests](https://img.shields.io/badge/tests-351%20passing-2f9e44)](#development)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-2f9e44)](#distribution)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#license)
 
@@ -30,6 +30,7 @@ Repository: <https://github.com/zhirai-tech/dsh-token-manager> · Author: ZHIRAI
 
 ZHIRAI · 智睿科技 · independent developer
 
+> **Release status (2026-12-18):** The latest public GitHub Release is **v1.3.3**, which has a known runtime error. **v1.4.0 has not been published to npm or the plugin market.** The `main` branch carries the v1.4.0 distribution build plus a DeepSeek Harness 0.3 compatibility fix for testing only; it is not a released version yet.
 
 ---
 
@@ -115,29 +116,25 @@ This repository is a **distribution build**, not an open-source repository:
 
 | Path | Content |
 |---|---|
-| `lib/` | `index.js` (host, ~522 KB) and `client.js` (browser, ~361 KB), minified |
+| `lib/` | `index.js` (host, ~535 KB) and `client.js` (browser, ~416 KB), minified |
 | `src/` | README only — source not published |
-| `tests/` | README only — test-suite summary (350 tests), no test sources |
+| `tests/` | README only — test-suite summary (351 tests), no test sources |
 | `scripts/` | `token-report.mjs` (per-call token report), `install-sandbox.ps1` (isolated profile install) |
 | `locale/` | Chinese and English dictionaries |
-| `docs/` | install, config, troubleshooting, compression 2.0 report, market guide, video script, screenshots |
+| `docs/` | install, config, troubleshooting, market guide, video script, screenshots |
 | `.github/` | issue templates |
 
 ## Install
 
-**From npm:**
+> **v1.4.0 is not a published release.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error). Do not expect an npm or plugin-market 1.4.0 package yet.
 
-```bash
-dsh plugin --profile <profile> add dsh-token-manager@1.4.0
-```
-
-**From GitHub (no market or npm needed):**
+**From GitHub main (v1.4.0 distribution test build):**
 
 ```bash
 dsh plugin --profile <profile> add github:zhirai-tech/dsh-token-manager
 ```
 
-Then restart the profile. This installs the compiled release (v1.4.0) from this repository.
+Then restart the profile. This installs the compiled distribution build from this repository's `main` branch.
 
 **From this repository (local clone):**
 
@@ -145,8 +142,6 @@ Then restart the profile. This installs the compiled release (v1.4.0) from this 
 # from this repository (linked dev install)
 dsh plugin --profile <profile> add "file:<absolute-path-to-this-repo>"
 
-# or from the release zip
-#   download dsh-token-manager-1.4.0.zip, unzip, then install the unzipped folder
 dsh <profile> --no-open      # restart the GUI
 ```
 
@@ -158,7 +153,7 @@ Full steps, upgrade and uninstall: [docs/INSTALL.md](docs/INSTALL.md).
 
 ### Requirements
 
-DeepSeek Harness `0.2.x` (verified on `0.2.1-rc.5`), Node.js 24.x bundled with DSH, no network access, no API keys.
+DeepSeek Harness `0.2.x`–`0.3.x` (this compatibility fix was smoke-tested on `0.3.0-rc.4`), Node.js 24.x bundled with DSH, no network access, no API keys.
 
 ## Configuration
 
@@ -173,7 +168,7 @@ Full reference: [docs/CONFIG.md](docs/CONFIG.md).
 - **No core changes**: no edits to DeepSeek Harness source, dsh-mnemon, model adapters or the compression/statistics pipeline. AUTO changes the per-request reasoning effort only through the documented `agent.model.select()` API, and only while the user has AUTO enabled.
 - **dsh-mnemon coexistence**: messages injected by mnemon (`source.kind = "dsh-mnemon"`) are classified as *protected* and never compressed, deduplicated or removed (verified with real conversations; message hashes unchanged).
 - **Local-only data**: `%DSH_HOME%\dsh-token-manager\` (SQLite + content-addressed blobs); no telemetry, no network calls.
-- **HTTP boundary**: every request goes through DSH's connection fence; `token_manager_read` validates session ownership and confines path reads to the session workspace.
+- **HTTP boundary**: on DSH 0.2 every request uses `connection.requestRejection()`; on DSH 0.3 the removed API is replaced by the WebServer's required route authentication (verified on 0.3.0-rc.4). `token_manager_read` validates session ownership and confines path reads to the session workspace.
 - **Reversible**: uninstall removes listeners, routes, tool and UI; data remains until you delete it.
 
 ## Repository layout
@@ -192,7 +187,7 @@ Add it under **Plugins → Discover → Add index source**. See [docs/MARKET.md]
 
 ## Development
 
-The test suite (350 unit tests + real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
+The test suite (351 unit tests for the 1.4.0 compatibility fix, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
 
 ## License
 

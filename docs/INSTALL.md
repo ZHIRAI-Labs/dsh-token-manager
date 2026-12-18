@@ -1,13 +1,13 @@
 # DSH Token Manager · 安装指南
 
-> 适用版本：DSH Token Manager 1.0.0（DeepSeek Harness 0.2.x）
+> 适用版本：DSH Token Manager 1.4.0 分发构建（DeepSeek Harness 0.2.x–0.3.x）
 > 本插件为本地 Cordis 插件：不修改 Harness 核心、不修改 dsh-mnemon、不更换模型、不降低推理等级。
 
 ## 1. 前置条件
 
 | 项 | 要求 |
 |---|---|
-| DeepSeek Harness | 0.2.x（本机验证 0.2.1-rc.5） |
+| DeepSeek Harness | 0.2.x–0.3.x（本次兼容修复实测 0.3.0-rc.4） |
 | 运行环境 | DSH 桌面版或 `dsh` CLI（Node ≥ 22，宿主内置 24.x 即可） |
 | 磁盘 | 数据目录初始 < 10MB；工具缓存默认上限 512MB |
 | 网络 | **不需要**；插件不发起任何外部网络请求 |
@@ -15,7 +15,7 @@
 ## 2. 安装前检查
 
 ```powershell
-dsh --version                       # 应输出 0.2.x
+dsh --version                       # 0.2.x 或 0.3.x
 echo $env:DSH_PROFILE               # 当前 profile，例如 desktop
 echo $env:DSH_HOME                  # 默认 C:\Users\<用户>\.dsh
 ```
