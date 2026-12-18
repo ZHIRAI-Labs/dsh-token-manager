@@ -1,7 +1,7 @@
 {
   "name": "dsh-token-manager",
   "version": "1.4.0",
-  "private": true,
+  "private": false,
   "description": "智控引擎 ControlX (ControlX) — AI Resource Optimization Engine：面向 AI Agent 的智能资源调度与效率优化引擎：按需推理、上下文精简、缓存复用与智能调度。（DeepSeek Harness Cordis 插件，内部包名保持不变）",
   "type": "module",
   "main": "lib/index.js",
@@ -17,13 +17,18 @@
     "locale/*.json",
     "icon.png",
     "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "screenshots.json",
     "docs/**"
   ],
   "author": "ZHIRAI <xtang3125@gmail.com> (https://zhirai.cloud)",
   "homepage": "https://zhirai.cloud",
   "license": "UNLICENSED",
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "dsh": ">=0.2.0-rc.5 <0.4.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -52,6 +57,13 @@
       "immediately": true,
       "inject": []
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhirai-tech/dsh-token-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zhirai-tech/dsh-token-manager/issues"
   },
   "keywords": [
     "controlx",

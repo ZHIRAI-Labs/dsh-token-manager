@@ -2,7 +2,12 @@
 
 本项目遵循“阶段交付 + 版本号”记录方式。首版 `1.0.0` 汇总 Phase 1–6 的交付内容。
 
-## 1.4.0 — 2026-11-07
+## 1.4.0 — 2026-11-07（DSH 0.3 兼容修复：2026-12-18）
+
+### Fixed — DSH 0.3 compatibility
+- DSH 0.3 removed `connection.requestRejection`. The server fence now treats that optional method as absent and lets the WebServer's required-route authentication enforce access; on DSH 0.2 the original method is still used.
+- Rebuilt the host and client distribution bundles for 1.4.0; 351 unit tests pass, including the DSH 0.3 compatibility regression tests. Smoke-tested on DSH 0.2.1-rc.5 and DSH 0.3.0-rc.4.
+- Package metadata now restores the npm repository/bugs/engine declarations used for marketplace discovery; the package stays proprietary (`UNLICENSED`).
 
 ### Added — AUTO 自动推理调度（真实接入模型请求链路）
 - composer 模型/推理档位选择区域新增 **AUTO** 控件（AUTO / OFF / LOW / HIGH / MAX + 最近决策原因），与官方模型选择器同排；手动档位完整保留，手动选择即退出 AUTO。
