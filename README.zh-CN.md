@@ -29,6 +29,10 @@ Repository: <https://github.com/zhirai-tech/dsh-token-manager> · Author: ZHIRAI
 
 ZHIRAI · 智睿科技 · 独立开发者
 
+[官网](https://zhirai.cloud) · [GitHub](https://github.com/zhirai-tech) · [全部项目](https://github.com/zhirai-tech?tab=repositories) · [项目仓库](https://github.com/zhirai-tech/dsh-token-manager) · [Issues](https://github.com/zhirai-tech/dsh-token-manager/issues) · [邮箱](mailto:xtang3125@gmail.com)
+
+如果 ControlX 对你有帮助，欢迎在 GitHub 点 Star、提交 Issues 分享使用场景，让更多人发现这个项目。
+
 > **发布状态（2026-12-18）：** **v1.4.0 已发布到 npm（latest）**，包含 DeepSeek Harness 0.3 兼容修复；本仓库的市场索引也固定到这个修复构建。GitHub 最新公开 Release 仍是历史版本 **v1.3.3**（存在已知运行错误），请使用 npm v1.4.0 或市场条目。
 
 ---
@@ -186,11 +190,21 @@ https://raw.githubusercontent.com/zhirai-tech/dsh-token-manager/main/docs/market
 
 **专有软件 / 保留所有权利（UNLICENSED）**，详见 [LICENSE](LICENSE)。未经书面许可，不得复制、修改或再分发。
 
+## 联系方式与链接
+
+- 官网：<https://zhirai.cloud>
+- GitHub：<https://github.com/zhirai-tech>
+- 全部项目：<https://github.com/zhirai-tech?tab=repositories>
+- 项目仓库：<https://github.com/zhirai-tech/dsh-token-manager>
+- Issues：<https://github.com/zhirai-tech/dsh-token-manager/issues>
+- 邮箱：<xtang3125@gmail.com>
+- 商务合作：<zhirai@zhirai.cloud>
+
 ---
 
 <p align="center">
   <strong>ZHIRAI</strong> · 智睿科技<br/>
   把想法变成现实 · Build Ideas Into Reality<br/>
-  <a href="https://zhirai.cloud">zhirai.cloud</a> · xtang3125@gmail.com<br/>
+  <a href="https://zhirai.cloud">官网</a> · <a href="https://github.com/zhirai-tech">GitHub</a> · <a href="https://github.com/zhirai-tech?tab=repositories">全部项目</a> · <a href="mailto:xtang3125@gmail.com">邮箱</a><br/>
   © 2026 智睿科技 保留所有权利。
 </p>

@@ -30,6 +30,10 @@ Repository: <https://github.com/zhirai-tech/dsh-token-manager> · Author: ZHIRAI
 
 ZHIRAI · 智睿科技 · independent developer
 
+[Website](https://zhirai.cloud) · [GitHub](https://github.com/zhirai-tech) · [All projects](https://github.com/zhirai-tech?tab=repositories) · [Project repository](https://github.com/zhirai-tech/dsh-token-manager) · [Issues](https://github.com/zhirai-tech/dsh-token-manager/issues) · [Email](mailto:xtang3125@gmail.com)
+
+If ControlX saves you time or tokens, please star the repository and share an issue with your use case so others can find it.
+
 > **Release status (2026-12-18):** **v1.4.0 is published on npm** (`latest`) and includes the DeepSeek Harness 0.3 compatibility fix. The repository's market index also pins this fixed build. The latest public GitHub Release is still the historical **v1.3.3** (known runtime error); use npm v1.4.0 or the market entry.
 
 ---
@@ -193,6 +197,16 @@ Add it under **Plugins → Discover → Add index source**. See [docs/MARKET.md]
 
 The test suite (351 unit tests for the 1.4.0 compatibility fix, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
 
+## Contact & links
+
+- Website: <https://zhirai.cloud>
+- GitHub: <https://github.com/zhirai-tech>
+- All projects: <https://github.com/zhirai-tech?tab=repositories>
+- Project repository: <https://github.com/zhirai-tech/dsh-token-manager>
+- Issues: <https://github.com/zhirai-tech/dsh-token-manager/issues>
+- Email: <xtang3125@gmail.com>
+- Business: <zhirai@zhirai.cloud>
+
 ## License
 
 **Proprietary / All rights reserved — UNLICENSED.** See [LICENSE](LICENSE). No permission is granted to copy, modify or redistribute without written permission.
@@ -202,6 +216,6 @@ The test suite (351 unit tests for the 1.4.0 compatibility fix, plus real-run ac
 <p align="center">
   <strong>ZHIRAI</strong> · 智睿科技<br/>
   Build Ideas Into Reality · 把想法变成现实<br/>
-  <a href="https://zhirai.cloud">zhirai.cloud</a> · xtang3125@gmail.com<br/>
+  <a href="https://zhirai.cloud">Website</a> · <a href="https://github.com/zhirai-tech">GitHub</a> · <a href="https://github.com/zhirai-tech?tab=repositories">All projects</a> · <a href="mailto:xtang3125@gmail.com">Email</a><br/>
   © 2026 ZHIRAI. All Rights Reserved.
 </p>
