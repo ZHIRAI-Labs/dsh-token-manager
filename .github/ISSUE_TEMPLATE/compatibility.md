@@ -1,4 +1,4 @@
-﻿---
+---
 name: Compatibility report
 about: Share your DSH/OS/model combination
 title: "[compat] "

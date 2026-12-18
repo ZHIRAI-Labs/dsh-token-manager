@@ -1,4 +1,4 @@
-﻿# Contributing
+# Contributing
 
 DSH Token Manager is proprietary software (UNLICENSED). External code contributions are not accepted, but the following are welcome:
 

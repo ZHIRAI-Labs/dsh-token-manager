@@ -34,15 +34,19 @@ ZHIRAI · 智睿科技 · independent developer
 
 ---
 
-![Plugin disabled vs enabled](docs/screenshots/annotated-07-compare.png)
+## Screenshots · OptiCore 1.4.0
 
-| Dashboard | Live top strip | Compression records |
-|---|---|---|
-| ![Dashboard](docs/screenshots/annotated-02-after.png) | ![Live strip](docs/screenshots/annotated-03-overlay.png) | ![Cache](docs/screenshots/annotated-04-cache.png) |
+Captured from the running OptiCore 1.4.0 distribution build in an isolated DeepSeek Harness 0.3.0-rc.4 profile with a test database (2026-12-18).
 
-![A/B measurement](docs/screenshots/annotated-05-ab.png)
+![OptiCore 1.4.0 overview — AUTO panel](docs/screenshots/v14-overview.png)
 
-> Real screenshots from a running DSH desktop app: **left = plugin disabled**, **right = plugin enabled** (same machine, only the plugin toggled). The A/B chart comes from a real model-call comparison: **44,067 → 30,068 tokens (−31.8%) with identical answers**.
+| Call ledger | AUTO vs manual cost analysis |
+|---|---|
+| ![Call ledger](docs/screenshots/v14-calls.png) | ![AUTO vs manual cost analysis](docs/screenshots/v14-cost.png) |
+
+![Settings — AUTO and tool-output cache](docs/screenshots/v14-settings.png)
+
+![Conversation integration — usage strip and AUTO composer menu](docs/screenshots/v14-auto-menu.png)
 
 ---
 
@@ -97,13 +101,7 @@ A compact **AUTO** control sits beside the composer model selector. Manual level
 - **Tasks are judged independently**: after a task that reached MAX, a following simple task starts again at OFF (verified in a real run).
 - Every decision is logged (reason/evidence/applied) and the cost-analysis page shows AUTO vs manual plus the decision timeline.
 
-| Overview · AUTO panel | Cost analysis · AUTO vs manual |
-|---|---|
-| ![AUTO overview](docs/screenshots/v14-auto-overview.png) | ![AUTO cost analysis](docs/screenshots/v14-auto-report.png) |
-
-| Composer · AUTO menu | Settings · AUTO |
-|---|---|
-| ![AUTO menu](docs/screenshots/v14-auto-menu.png) | ![AUTO settings](docs/screenshots/v14-auto-settings.png) |
+See the 1.4.0 screenshots above for the current AUTO overview, cost analysis, settings and composer menu.
 
 ## Distribution build
 

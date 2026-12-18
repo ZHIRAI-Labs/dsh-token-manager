@@ -33,15 +33,19 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 ---
 
-![插件未启动 vs 启用后](docs/screenshots/annotated-07-compare.png)
+## 截图 · OptiCore 1.4.0
 
-| 仪表盘 | 顶部实时条 | 压缩记录 |
-|---|---|---|
-| ![仪表盘](docs/screenshots/annotated-02-after.png) | ![实时条](docs/screenshots/annotated-03-overlay.png) | ![压缩记录](docs/screenshots/annotated-04-cache.png) |
+以下截图来自真实运行的 OptiCore 1.4.0 分发构建（隔离的 DeepSeek Harness 0.3.0-rc.4 profile + 隔离测试数据库，2026-12-18）。
 
-![A/B 实测](docs/screenshots/annotated-05-ab.png)
+![OptiCore 1.4.0 总览 — AUTO 自动推理](docs/screenshots/v14-overview.png)
 
-> 截图来自真实运行的 DSH 桌面应用：**左边插件未启动，右边插件启用后**（同一台机器，仅切换插件）。A/B 图来自真实模型调用对照：**44,067 → 30,068 token（−31.8%），两组回答完全一致**。
+| 调用明细 | AUTO vs 手动成本分析 |
+|---|---|
+| ![调用明细](docs/screenshots/v14-calls.png) | ![AUTO vs 手动成本分析](docs/screenshots/v14-cost.png) |
+
+![设置 — AUTO 与工具输出缓存](docs/screenshots/v14-settings.png)
+
+![对话界面 — 用量实时条与 AUTO 推理菜单](docs/screenshots/v14-auto-menu.png)
 
 ---
 
@@ -96,13 +100,7 @@ ZHIRAI · 智睿科技 · 独立开发者
 - **任务之间独立判断**：上一个任务升到 MAX，下一个简单任务仍从 OFF 开始（实测）。
 - 每次决策留痕（原因/证据/是否生效），成本分析页可看 AUTO vs 手动对比与决策历史。
 
-| 总览 · AUTO 面板 | 成本分析 · AUTO vs 手动 |
-|---|---|
-| ![AUTO 总览](docs/screenshots/v14-auto-overview.png) | ![AUTO 成本分析](docs/screenshots/v14-auto-report.png) |
-
-| Composer · AUTO 菜单 | 设置 · AUTO 配置 |
-|---|---|
-| ![AUTO 菜单](docs/screenshots/v14-auto-menu.png) | ![AUTO 设置](docs/screenshots/v14-auto-settings.png) |
+当前 AUTO 总览、成本分析、设置与 Composer 菜单见上方 1.4.0 截图。
 
 ## 发行版说明
 

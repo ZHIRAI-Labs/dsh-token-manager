@@ -1,4 +1,4 @@
-﻿# Scripts
+# Scripts
 
 This distribution repository ships only user-facing helper scripts:
 

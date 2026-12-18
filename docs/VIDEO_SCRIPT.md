@@ -1,5 +1,7 @@
 # 社区视频脚本 · DSH Token Manager（45–60 秒）
 
+> Historical note (2026-12-18): the `annotated-*.png` files referenced below are older-UI storyboard assets. The current OptiCore 1.4.0 screenshots are `v14-overview.png`, `v14-calls.png`, `v14-cost.png`, `v14-settings.png` and `v14-auto-menu.png`.
+>
 > 目标平台：B 站 / 抖音 / 视频号 / YouTube Shorts
 > 核心信息：**大型项目/长会话省 30%–50%，小项目省 5%–15%；压缩只对"反复携带的大工具输出"有效。**
 > 数据标注：A/B 为真实模型调用实测；多项目百分比为真实历史会话的离线估算（已标注）。
