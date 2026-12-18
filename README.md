@@ -30,7 +30,7 @@ Repository: <https://github.com/zhirai-tech/dsh-token-manager> · Author: ZHIRAI
 
 ZHIRAI · 智睿科技 · independent developer
 
-> **Release status (2026-12-18):** The latest public GitHub Release is **v1.3.3**, which has a known runtime error. **v1.4.0 has not been published to npm or the plugin market.** The `main` branch carries the v1.4.0 distribution build plus a DeepSeek Harness 0.3 compatibility fix for testing only; it is not a released version yet.
+> **Release status (2026-12-18):** **v1.4.0 is published on npm** (`latest`) and includes the DeepSeek Harness 0.3 compatibility fix. The repository's market index also pins this fixed build. The latest public GitHub Release is still the historical **v1.3.3** (known runtime error); use npm v1.4.0 or the market entry.
 
 ---
 
@@ -124,9 +124,15 @@ This repository is a **distribution build**, not an open-source repository:
 
 ## Install
 
-> **v1.4.0 is not a published release.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error). Do not expect an npm or plugin-market 1.4.0 package yet.
+> **v1.4.0 is published on npm.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error).
 
-**From GitHub main (v1.4.0 distribution test build):**
+**From npm (v1.4.0, recommended):**
+
+```bash
+dsh plugin --profile <profile> add dsh-token-manager@1.4.0
+```
+
+**From GitHub main (v1.4.0 distribution build):**
 
 ```bash
 dsh plugin --profile <profile> add github:zhirai-tech/dsh-token-manager

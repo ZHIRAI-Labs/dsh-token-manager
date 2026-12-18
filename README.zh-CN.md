@@ -29,7 +29,7 @@ Repository: <https://github.com/zhirai-tech/dsh-token-manager> · Author: ZHIRAI
 
 ZHIRAI · 智睿科技 · 独立开发者
 
-> **发布状态（2026-12-18）：** GitHub 最新公开 Release 是 **v1.3.3**（存在已知运行错误）；**v1.4.0 尚未发布到 npm 或插件市场**。`main` 分支目前是带 DSH 0.3 兼容修复的 v1.4.0 分发测试构建，尚不是正式发布版本。
+> **发布状态（2026-12-18）：** **v1.4.0 已发布到 npm（latest）**，包含 DeepSeek Harness 0.3 兼容修复；本仓库的市场索引也固定到这个修复构建。GitHub 最新公开 Release 仍是历史版本 **v1.3.3**（存在已知运行错误），请使用 npm v1.4.0 或市场条目。
 
 ---
 
@@ -123,9 +123,15 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 ## 安装
 
-> **v1.4.0 尚未发布正式版本。** GitHub 最新公开 Release 仍是 v1.3.3（历史版本，存在已知运行错误），npm 与插件市场的正式版本尚未同步到 1.4.0。
+> **v1.4.0 已发布到 npm。** GitHub 最新公开 Release 仍是 v1.3.3（历史版本，存在已知运行错误）。
 
-**从 GitHub main 安装（v1.4.0 分发测试构建）：**
+**从 npm 安装（v1.4.0，推荐）：**
+
+```bash
+dsh plugin --profile <profile> add dsh-token-manager@1.4.0
+```
+
+**从 GitHub main 安装（v1.4.0 分发构建）：**
 
 ```bash
 dsh plugin --profile <profile> add github:zhirai-tech/dsh-token-manager

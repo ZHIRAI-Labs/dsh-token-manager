@@ -38,7 +38,7 @@ or, after npm publishing:
 
 For Git entries DSH installs `git+<url>.git#<commit>`, and adds `&path:/<subdir>` for a monorepo package. For npm entries it installs `name@version`. `engines.dsh` is checked again during installation.
 
-> **Note:** the repository keeps `"private": true` and an `UNLICENSED` license. Git-source market entries work with that; publishing to npm would require `"private": false` plus an npm token (`npm login` / `npm publish --access public`).
+> **Note:** v1.4.0 is now published on npm as a proprietary (`UNLICENSED`) distribution package with `"private": false`; source and tests are still not published. Git-source market entries remain supported.
 
 ---
 
