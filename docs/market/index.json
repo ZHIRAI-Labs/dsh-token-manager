@@ -32,7 +32,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/zhirai-tech/dsh-token-manager",
-            "commit": "2c3a6ecd4a4f290511228cadf02b9f79e936cb10"
+            "commit": "e59b38e3fde8c2bd0855f2adda7aa7af6b72cff6"
           },
           "engines": {
             "dsh": ">=0.2.0-rc.5"
