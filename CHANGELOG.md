@@ -2,7 +2,22 @@
 
 本项目遵循“阶段交付 + 版本号”记录方式。首版 `1.0.0` 汇总 Phase 1–6 的交付内容。
 
-## 1.5.0 — 2026-12-19（published: npm + public market index + GitHub main）
+## 1.5.1 — 2026-12-19（detour guard + AUTO thinking 400 fix）
+
+### Added — 弯路守卫（detour guard，本地、默认关闭）
+- Per-turn step budget: warn at 20 steps, gate at 30 (thresholds configurable).
+- No-progress guard: consecutive steps without a brand-new action (e.g. A/B/A/B old-call loops) warn at 5, gate at 10. Repeated-action guard: consecutive identical tool + arguments warn at 3, gate at 5.
+- Gate runs in `agent/pre-step` via the same reject/continue-once path as the budget gate; `/token-manager/api/detour/*` exposes overview, settings update, gate resolve and events; local `detour_events` table bounded to 1000 rows.
+- 预算页新增弯路守卫设置区与实时状态；全局 `shell.overlay` 拦截弹窗提供暂停 / 继续一次。默认关闭，不设阈值不干预。
+
+### Fixed — AUTO 同轮 off→思考档导致 DeepSeek 400
+- 同一 turn 中途不再执行 `off → low/high/max` 的 AUTO 升档（只记录 hold，下一轮开始再升）；`low→high` 与新 turn 首次分类保持原样。
+- 根因：DeepSeek thinking 模式带 tools 时要求回传 reasoning_content；同轮切到思考档后该步没有 reasoning 块，下一步被 API 400 拒绝（`content[].thinking ... must be passed back`）。
+
+### Verified
+- Typecheck + production build; **403 unit tests pass**. New detour-guard tests and AUTO off→thinking regression tests.
+
+## 1.5.0 — 2026-12-19（published as first 1.5 release）
 
 ### Added — Budget Guard（预算闸门）
 - Independent Budget tab and `budget_events` / `budget_turn_links` (SQLite schema v5). Settings default to **off**; guard only runs when enabled, and existing 1.4.0 behavior is immediate when off.

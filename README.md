@@ -45,7 +45,7 @@ ZHIRAI · 智睿科技 · independent developer
 
 If ControlX saves you time or tokens, please star the repository and share an issue with your use case so others can find it.
 
-> **Release status:** ControlX **v1.5.0 (budget guard)** is available from GitHub `main`, the public market index, and npm (`dsh-token-manager@1.5.0`). v1.5.0 has no npm release, market listing, or GitHub Release yet.
+> **Release status:** ControlX **v1.5.1 (budget + detour guard)** is published on GitHub `main`, in the public market index, and on npm (`dsh-token-manager@1.5.1`).
 
 ---
 
@@ -155,21 +155,21 @@ This repository is a **distribution build**, not an open-source repository:
 
 ## Install
 
-> **v1.5.0 is published on npm and in the public market index.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error).
+> **v1.5.1 is published on npm and in the public market index.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error).
 
-**From npm (v1.5.0, current published release):**
+**From npm (v1.5.1, current published release):**
 
 ```bash
-dsh plugin --profile <profile> add dsh-token-manager@1.5.0
+dsh plugin --profile <profile> add dsh-token-manager@1.5.1
 ```
 
-**From GitHub main (v1.5.0 budget-guard distribution build):**
+**From GitHub main (v1.5.1 budget + detour guard distribution build):**
 
 ```bash
 dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager
 ```
 
-Then restart the profile. This installs the compiled 1.5.0 distribution build from this repository's `main` branch. The npm package and the public market entry are also at 1.5.0.
+Then restart the profile. This installs the compiled 1.5.1 distribution build from this repository's `main` branch. The npm package and the public market entry are also at 1.5.1.
 
 **From this repository (local clone):**
 
@@ -222,7 +222,7 @@ Add it under **Plugins → Discover → Add index source**. See [docs/MARKET.md]
 
 ## Development
 
-The test suite (391 unit tests, including the 1.5.0 budget-guard suite, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
+The test suite (403 unit tests, including the 1.5.0 budget-guard and 1.5.1 detour-guard suites, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
 
 ## Contact & links
 

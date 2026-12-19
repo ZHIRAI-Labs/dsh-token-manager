@@ -38,7 +38,7 @@ or, after npm publishing:
 
 For Git entries DSH installs `git+<url>.git#<commit>`, and adds `&path:/<subdir>` for a monorepo package. For npm entries it installs `name@version`. `engines.dsh` is checked again during installation.
 
-> **Note:** v1.4.0 remains the published npm / public market release. The v1.5.0 budget-guard distribution is on GitHub `main` for testing, but it is **not** listed in this public market index and has no npm release or GitHub Release.
+> **Note:** v1.5.1 (budget + detour guard) is the published npm / public market release, and the market index pins it to the same GitHub `main` distribution commit.
 
 ---
 
