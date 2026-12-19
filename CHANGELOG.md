@@ -2,7 +2,7 @@
 
 本项目遵循“阶段交付 + 版本号”记录方式。首版 `1.0.0` 汇总 Phase 1–6 的交付内容。
 
-## 1.5.0 — 2026-12-19（candidate build; not published）
+## 1.5.0 — 2026-12-19（published: npm + public market index + GitHub main）
 
 ### Added — Budget Guard（预算闸门）
 - Independent Budget tab and `budget_events` / `budget_turn_links` (SQLite schema v5). Settings default to **off**; guard only runs when enabled, and existing 1.4.0 behavior is immediate when off.

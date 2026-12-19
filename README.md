@@ -45,7 +45,7 @@ ZHIRAI · 智睿科技 · independent developer
 
 If ControlX saves you time or tokens, please star the repository and share an issue with your use case so others can find it.
 
-> **Release status:** ControlX **v1.5.0 (budget guard)** is available from this repository's `main` distribution build. npm `latest` and the public market entry remain **v1.4.0**. v1.5.0 has no npm release, market listing, or GitHub Release yet.
+> **Release status:** ControlX **v1.5.0 (budget guard)** is available from GitHub `main`, the public market index, and npm (`dsh-token-manager@1.5.0`). v1.5.0 has no npm release, market listing, or GitHub Release yet.
 
 ---
 
@@ -155,12 +155,12 @@ This repository is a **distribution build**, not an open-source repository:
 
 ## Install
 
-> **v1.4.0 is published on npm.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error).
+> **v1.5.0 is published on npm and in the public market index.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error).
 
-**From npm (v1.4.0, current published release):**
+**From npm (v1.5.0, current published release):**
 
 ```bash
-dsh plugin --profile <profile> add dsh-token-manager@1.4.0
+dsh plugin --profile <profile> add dsh-token-manager@1.5.0
 ```
 
 **From GitHub main (v1.5.0 budget-guard distribution build):**
@@ -169,7 +169,7 @@ dsh plugin --profile <profile> add dsh-token-manager@1.4.0
 dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager
 ```
 
-Then restart the profile. This installs the compiled 1.5.0 distribution build from this repository's `main` branch. The npm package and public market entry stay at 1.4.0 until a separate release is confirmed.
+Then restart the profile. This installs the compiled 1.5.0 distribution build from this repository's `main` branch. The npm package and the public market entry are also at 1.5.0.
 
 **From this repository (local clone):**
 

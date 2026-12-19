@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "1.4.0",
-          "publishTimestamp": 1797632425,
+          "version": "1.5.0",
+          "publishTimestamp": 1797713284,
           "source": {
             "type": "git",
             "url": "https://github.com/ZHIRAI-Labs/dsh-token-manager",
-            "commit": "e59b38e3fde8c2bd0855f2adda7aa7af6b72cff6"
+            "commit": "867183d919e495b49081defdbea270188da65009"
           },
           "engines": {
             "dsh": ">=0.2.0-rc.5"

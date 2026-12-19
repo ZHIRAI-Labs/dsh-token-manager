@@ -44,7 +44,7 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 如果 ControlX 对你有帮助，欢迎在 GitHub 点 Star、提交 Issues 分享使用场景，让更多人发现这个项目。
 
-> **发布状态：** ControlX **v1.5.0（预算闸门）** 可从本仓库 `main` 分发构建安装。npm `latest` 与公开市场条目仍为 **v1.4.0**；v1.5.0 尚无 npm 发布、市场 listing 或 GitHub Release。
+> **发布状态：** ControlX **v1.5.0（预算闸门）** 已通过 GitHub `main`、公开市场索引与 npm（`dsh-token-manager@1.5.0`）发布。
 
 ---
 
@@ -154,12 +154,12 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 ## 安装
 
-> **v1.4.0 已发布到 npm。** GitHub 最新公开 Release 仍是 v1.3.3（历史版本，存在已知运行错误）。
+> **v1.5.0 已发布到 npm 与公开市场索引。** GitHub 最新公开 Release 仍是 v1.3.3（历史版本，存在已知运行错误）。
 
-**从 npm 安装（v1.4.0，当前已发布版本）：**
+**从 npm 安装（v1.5.0，当前已发布版本）：**
 
 ```bash
-dsh plugin --profile <profile> add dsh-token-manager@1.4.0
+dsh plugin --profile <profile> add dsh-token-manager@1.5.0
 ```
 
 **从 GitHub main 安装（v1.5.0 预算闸门分发构建）：**
@@ -168,7 +168,7 @@ dsh plugin --profile <profile> add dsh-token-manager@1.4.0
 dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager
 ```
 
-重启 profile 后生效。安装的是本仓库 `main` 分支的 1.5.0 编译分发构建；npm 包与公开市场条目在另行确认发布前仍为 1.4.0。
+重启 profile 后生效。安装的是本仓库 `main` 分支的 1.5.0 编译分发构建；npm 包与公开市场条目同样为 1.5.0。
 
 **从本地克隆安装：**
 
