@@ -811,7 +811,7 @@
   "live.hint.context": "Context tokens the next request will send, computed locally with the official tokenMeter estimator.",
   "benefit.unavailable": "Benefit estimate unavailable (statistics service not ready)",
   "budget": {
-    "title": "Budget guard",
+    "title": "Budget",
     "help": "Set a Token or cost limit. ControlX checks before the next model request and pauses the step at the guard so you choose. Cost is estimated locally from the price table, not a provider bill.",
     "status": {
       "off": "Off",
@@ -827,7 +827,7 @@
       "task": "this task"
     },
     "unit": {
-      "tokens": "Tokens",
+      "tokens": "Token (M)",
       "money": "Money"
     },
     "todayLimit": "Today’s budget",
@@ -888,13 +888,13 @@
     },
     "settings": "Budget settings",
     "settingsHelp": "The guard is off by default; when off, 1.4.0 behavior is immediately restored. Token budgets do not need prices; money budgets need complete prices. Blank means unlimited for that scope.",
-    "enable": "Enable budget guard",
+    "enable": "Enable budget",
     "unitLabel": "Budget unit",
-    "unitHelp": "Tokens use existing usage totals; money uses the current price table. Pick one unit; they are never mixed.",
+    "unitHelp": "Tokens use existing usage totals, entered in M (1 = 1M); display scales K / M / B automatically. Money uses the current price table. Pick one unit; they are never mixed.",
     "limit": {
       "day": "Daily limit",
-      "session": "Session limit",
-      "task": "Task limit"
+      "session": "Current session limit",
+      "task": "Current task limit"
     },
     "limitHelp": "Each scope may be left blank. Enabling the guard needs at least one limit; blank is not zero.",
     "warnEnabled": "80% warning",
@@ -931,6 +931,26 @@
       "resumedDowngrade": "Lowered one level for the next step; AUTO restores its effort afterwards",
       "paused": "Paused; no model request will be sent for the next step",
       "close": "Close"
+    },
+    "usage": {
+      "title": "Session usage details",
+      "total": "Official session tokens",
+      "input": "Cumulative input",
+      "cacheHit": "Cache hit",
+      "billable": "Billable input",
+      "output": "Output",
+      "compressed": "Compression saved",
+      "context": "Current context"
+    },
+    "usageHelp": "Official session projection totals, the same source as the bottom bar: official session tokens = cumulative input (uncached + cache read + cache write) + output.",
+    "topbar": {
+      "day": "Today budget",
+      "session": "Session budget",
+      "task": "Task budget"
     }
-  }
+  },
+  "live.peak": "Peak",
+  "live.offpeak": "Off-peak",
+  "live.periodHelp": "DeepSeek bills peak hours on Beijing time: 09:00-12:00 and 14:00-18:00 on weekdays (= UTC 01:00-04:00 / 06:00-10:00); everything else is off-peak.",
+  "live.toggle": "Expand or collapse budget and usage"
 }

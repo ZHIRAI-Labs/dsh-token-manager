@@ -796,7 +796,7 @@
   "overview.trend.collapse": "收起",
   "auto.inline.title": "AUTO：按任务难度自动选择推理档位（OFF/LOW/HIGH/MAX 仍在旁边菜单里手动选）",
   "live.savedShort": "已省",
-  "live.balance": "当前余额",
+  "live.balance": "余额",
   "live.metric.input": "累计输入",
   "live.metric.compressed": "压缩减少",
   "live.metric.cacheHit": "缓存命中",
@@ -811,7 +811,7 @@
   "live.hint.context": "下一次模型请求准备发送的上下文 Token，本地计算（官方 tokenMeter 估算），非 API 回传值。",
   "benefit.unavailable": "收益估算暂不可用（统计服务未就绪）",
   "budget": {
-    "title": "预算闸门",
+    "title": "预算",
     "help": "设置 Token 或金额上限；ControlX 在下一次模型请求前检查，达到闸门时暂停下一步，由你决定。金额按价格表在本地估算，不是供应商账单。",
     "status": {
       "off": "已关闭",
@@ -827,7 +827,7 @@
       "task": "当前任务"
     },
     "unit": {
-      "tokens": "Token",
+      "tokens": "Token（M）",
       "money": "金额"
     },
     "todayLimit": "今日预算",
@@ -888,13 +888,13 @@
     },
     "settings": "预算设置",
     "settingsHelp": "预算闸门默认关闭；关闭后立即恢复 1.4.0 原有行为。Token 预算不依赖价格表；金额预算需要完整价格。留空表示该范围不限额。",
-    "enable": "启用预算闸门",
+    "enable": "启用预算",
     "unitLabel": "预算单位",
-    "unitHelp": "Token 直接使用现有 usage 合计；金额使用当前价格表计价。两种单位二选一，不混算。",
+    "unitHelp": "Token 直接使用现有 usage 合计，输入按 M（1 = 1M）；显示自动按 K / M / B。金额使用当前价格表计价。两种单位二选一，不混算。",
     "limit": {
       "day": "今日上限",
-      "session": "会话上限",
-      "task": "任务上限"
+      "session": "当前会话上限",
+      "task": "当前任务上限"
     },
     "limitHelp": "每个范围可单独留空。开启预算闸门时至少设置一个上限；留空不是 0。",
     "warnEnabled": "80% 预警",
@@ -931,6 +931,26 @@
       "resumedDowngrade": "已降一档：下一步生效，之后恢复 AUTO 档位",
       "paused": "已暂停：下一步不会发起模型请求",
       "close": "关闭"
+    },
+    "usage": {
+      "title": "会话用量明细",
+      "total": "官方总会话 Token",
+      "input": "累计输入",
+      "cacheHit": "缓存命中",
+      "billable": "计费输入",
+      "output": "输出",
+      "compressed": "压缩减少",
+      "context": "当前上下文"
+    },
+    "usageHelp": "来自官方会话投影汇总，和官方底栏同源：官方总会话 Token = 累计输入（未命中 + 缓存读取 + 缓存写入）+ 输出。",
+    "topbar": {
+      "day": "今日预算",
+      "session": "当前会话预算",
+      "task": "当前任务预算"
     }
-  }
+  },
+  "live.peak": "峰",
+  "live.offpeak": "谷",
+  "live.periodHelp": "DeepSeek 按北京时间计费：工作日 09:00–12:00 与 14:00–18:00 为峰时（= UTC 01:00–04:00 / 06:00–10:00），其余为谷时。",
+  "live.toggle": "展开或收起预算与用量"
 }
