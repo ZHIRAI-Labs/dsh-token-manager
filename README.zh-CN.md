@@ -33,7 +33,7 @@ Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 
 
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-391%20passing-2f9e44)](#发行版说明)
+[![Tests](https://img.shields.io/badge/tests-403%20passing-2f9e44)](#发行版说明)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#许可)
 
 **智控引擎 ControlX · AI Resource Optimization Engine** —— DeepSeek Harness（DSH）的 Token 成本监控、AUTO 自动推理调度、请求前预算闸门与可逆上下文优化插件。
@@ -45,6 +45,27 @@ ZHIRAI · 智睿科技 · 独立开发者
 如果 ControlX 对你有帮助，欢迎在 GitHub 点 Star、提交 Issues 分享使用场景，让更多人发现这个项目。
 
 > **发布状态：** ControlX **v1.5.1（预算闸门 + 弯路守卫）** 已通过 GitHub `main`、公开市场索引与 npm（`dsh-token-manager@1.5.1`）发布。
+
+---
+
+
+## 更新记录
+
+### 1.5.1 — 2026-12-19
+
+**新增：弯路守卫（默认关闭）**
+- 单轮步数：20 步预警，30 步拦截。
+- 无进展：连续 5 步没有新动作预警，10 步拦截（例如 A/B/A/B 反复调用旧动作）。
+- 重复动作：同一工具 + 同一参数连续出现，3 次预警，5 次拦截。
+- 拦截时弹出「暂停 / 继续一次」弹窗；设置和实时状态在**预算**页；API 位于 `/token-manager/api/detour/*`。
+
+**修复：DeepSeek thinking 400（界面显示「本轮运行失败」）**
+- AUTO 不再在同一轮中途把推理档从 `off` 升到 `low/high/max`，改为下一轮开始再升；避免工具调用后 DeepSeek 返回 HTTP 400 `content[].thinking ... must be passed back to the API`。
+- 新轮初始分类、`low → high` 升档及其余 AUTO 逻辑保持不变。
+
+### 1.5.0 — 2026-12-19
+- 新增预算闸门（今日 / 当前会话 / 当前任务；Token 或金额；80% 预警；100% 请求前闸门与暂停 / 仅本次继续弹窗），按官方会话投影校准 Token 口径，并更新紧凑预算页。
+- 完整历史见 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
 

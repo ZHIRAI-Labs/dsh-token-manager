@@ -33,7 +33,7 @@ Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 
 
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-391%20passing-2f9e44)](#development)
+[![Tests](https://img.shields.io/badge/tests-403%20passing-2f9e44)](#development)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-2f9e44)](#distribution)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#license)
 
@@ -46,6 +46,27 @@ ZHIRAI · 智睿科技 · independent developer
 If ControlX saves you time or tokens, please star the repository and share an issue with your use case so others can find it.
 
 > **Release status:** ControlX **v1.5.1 (budget + detour guard)** is published on GitHub `main`, in the public market index, and on npm (`dsh-token-manager@1.5.1`).
+
+---
+
+
+## What's new
+
+### 1.5.1 — 2026-12-19
+
+**Added — Detour guard (off by default)**
+- Per-turn step budget: warning at 20 steps, block at 30 steps.
+- No-progress guard: warning at 5 consecutive steps without a new action, block at 10 (e.g. A/B/A/B old-action loops).
+- Repeated-action guard: warning at 3, block at 5 for the same tool and same arguments repeated consecutively.
+- Blocked requests show a Pause / Continue once dialog. Settings and live status are on the **Budget** page; API under `/token-manager/api/detour/*`.
+
+**Fixed — DeepSeek thinking 400 (“turn failed” banner)**
+- AUTO no longer switches `off → low/high/max` in the middle of a turn. The switch is deferred to the next turn; this avoids DeepSeek HTTP 400 `content[].thinking ... must be passed back to the API` after tool calls.
+- New-turn classification, `low → high` and the rest of AUTO are unchanged.
+
+### 1.5.0 — 2026-12-19
+- Added the budget guard (day / session / task limits; Token or money; 80% warning; 100% pre-request gate and pause/continue-once dialog), calibrated totals against the official session projection, and added the compact budget page.
+- Full history: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
