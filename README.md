@@ -15,26 +15,37 @@ Intelligent Orchestration：Coordinate main agents, subagents, models and resour
 Cache Optimization：Reuse results and cache instead of recomputing or re-requesting them.
 Quality & Efficiency：Optimise total resource use without trading away task quality.
 
-Repository: <https://github.com/zhirai-tech/dsh-token-manager> · Author: ZHIRAI
+Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 <!-- BRAND:END -->
 
 **English** | [简体中文](README.zh-CN.md)
 
+[![npm version](https://img.shields.io/npm/v/dsh-token-manager?label=npm%20version&color=cb3837)](https://www.npmjs.com/package/dsh-token-manager)
+[![npm weekly downloads](https://img.shields.io/npm/dw/dsh-token-manager?label=weekly%20downloads&color=0f766e)](https://www.npmjs.com/package/dsh-token-manager)
+[![npm monthly downloads](https://img.shields.io/npm/dm/dsh-token-manager?label=monthly%20downloads&color=0f766e)](https://www.npmjs.com/package/dsh-token-manager)
+[![npm last update](https://img.shields.io/npm/last-update/dsh-token-manager?label=npm%20last%20update&color=6b7280)](https://www.npmjs.com/package/dsh-token-manager)
+[![GitHub stars](https://img.shields.io/github/stars/ZHIRAI-Labs/dsh-token-manager?label=GitHub%20stars&color=eab308)](https://github.com/ZHIRAI-Labs/dsh-token-manager/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/ZHIRAI-Labs/dsh-token-manager?label=GitHub%20forks&color=6b7280)](https://github.com/ZHIRAI-Labs/dsh-token-manager/forks)
+[![GitHub open issues](https://img.shields.io/github/issues/ZHIRAI-Labs/dsh-token-manager?label=open%20issues&color=6b7280)](https://github.com/ZHIRAI-Labs/dsh-token-manager/issues)
+[![GitHub last commit](https://img.shields.io/github/last-commit/ZHIRAI-Labs/dsh-token-manager?label=last%20commit&color=6b7280)](https://github.com/ZHIRAI-Labs/dsh-token-manager/commits/main)
+
+<sub>Download and repository numbers are live shields.io badges backed by npm and GitHub. npm does not provide a reliable lifetime download total here, so no cumulative figure is shown.</sub>
+
 
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-351%20passing-2f9e44)](#development)
+[![Tests](https://img.shields.io/badge/tests-391%20passing-2f9e44)](#development)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-2f9e44)](#distribution)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#license)
 
-**Token cost monitoring, model-call efficiency analysis, AUTO reasoning-effort scheduling and reversible context optimization for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).**
+**Token cost monitoring, model-call efficiency analysis, AUTO reasoning-effort scheduling, pre-request budget guard and reversible context optimization for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).**
 
 ZHIRAI · 智睿科技 · independent developer
 
-[Website](https://zhirai.cloud) · [GitHub](https://github.com/zhirai-tech) · [All projects](https://github.com/zhirai-tech?tab=repositories) · [Project repository](https://github.com/zhirai-tech/dsh-token-manager) · [Issues](https://github.com/zhirai-tech/dsh-token-manager/issues) · [Email](mailto:xtang3125@gmail.com)
+[Website](https://zhirai.cloud) · [GitHub](https://github.com/zhirai-tech) · [All projects](https://github.com/zhirai-tech?tab=repositories) · [Project repository](https://github.com/ZHIRAI-Labs/dsh-token-manager) · [npm package](https://www.npmjs.com/package/dsh-token-manager) · [Install & upgrade](docs/INSTALL.md) · [Issues](https://github.com/ZHIRAI-Labs/dsh-token-manager/issues) · [Email](mailto:xtang3125@gmail.com)
 
 If ControlX saves you time or tokens, please star the repository and share an issue with your use case so others can find it.
 
-> **Release status (2026-12-18):** **v1.4.0 is published on npm** (`latest`) and includes the DeepSeek Harness 0.3 compatibility fix. The repository's market index also pins this fixed build. The latest public GitHub Release is still the historical **v1.3.3** (known runtime error); use npm v1.4.0 or the market entry.
+> **Release status:** ControlX **v1.5.0 (budget guard)** is available from this repository's `main` distribution build. npm `latest` and the public market entry remain **v1.4.0**. v1.5.0 has no npm release, market listing, or GitHub Release yet.
 
 ---
 
@@ -56,19 +67,21 @@ Captured from the running OptiCore 1.4.0 distribution build in an isolated DeepS
 
 ## What it is
 
-A Cordis plugin for DeepSeek Harness that answers five questions without touching Harness core, the model adapters, the compression/statistics pipeline, or dsh-mnemon:
+A Cordis plugin for DeepSeek Harness that answers six questions without touching Harness core, the model adapters, the compression/statistics pipeline, or dsh-mnemon:
 
 1. **Where did my tokens go?** Per-call four-bucket ledger, per task, session, project, today and all-time; input/output/reasoning/cache-hit/cache-miss split with explicit provenance (API value / estimated / missing).
 2. **Which calls are wasteful?** 15 finding types: repeated file reads, repeated tools, repeated build/test/deploy commands, redundant confirmations, repeated plans/summaries, simple-task step inflation, cache-hit drops, task-cost anomalies, subagent fork history, oversized delegation prompts, usage gaps and more.
 3. **What can be compressed safely?** Large shell/build/test/log outputs are replaced by structured summaries; the original is always recoverable via `token_manager_read`; byte-identical repeated results are reused as tiny references.
 4. **What did it cost and save?** Cost per task with your price table, plus estimated tokens and money saved by compression/reuse.
 5. **How much reasoning does this task need?** **AUTO reasoning**: picks `OFF / LOW / HIGH / MAX` per task, escalates one level at a time on genuine reasoning failures, keeps manual levels untouched.
+6. **How do I cap spend before it happens?** **Budget guard (v1.5.0)**: set daily, session or task limits in Tokens or money; at the guard, the next model request is paused for your decision.
 
 | Area | Capability |
 |---|---|
 | **Accounting** | Per-call four buckets (uncached input / cache read / cache write / output) + reasoning-token provenance; deduplicated by `(session, turn, step, attempt)`; totals cross-checked field-by-field against DSH's own `tokenUsage` projection. |
 | **Efficiency analysis** | 15 finding types with per-type switches and thresholds; 5 task types with same-type historical baselines (median / p80). |
 | **AUTO reasoning** | Per-task classification (intent, files, modules, multi-cause, subagent), first step already at the selected level, `agent/pre-step` escalation on evidence, environment failures never escalate, new task re-judges from scratch, manual selection exits AUTO. |
+| **Budget guard (v1.5.0)** | Independent day/session/task limits; Token or price-table money unit; 80% warning; 100% pre-request gate; pause / one-level AUTO downgrade / continue exactly one request; local-only bounded events; fail-open on errors. |
 | **Context optimization** | Byte-identical tool-result reuse (reference + blob recovery), `token_manager_context` layered context pack, subagent spawn/fork audit (who inherits full history, how big the delegation prompt is). |
 | **Compression 2.0** | Shell-output aware (file lists, JSON/JSONL, Markdown, git diff/log, build, test, logs); every error/warning line preserved with its original line number; `read` results and error results are **never** compressed; history/prefix is **never** rewritten. |
 | **Recovery** | Content-addressed blobs; `token_manager_read` paginates the original by blob id or reads a file inside the session workspace. |
@@ -107,6 +120,20 @@ A compact **AUTO** control sits beside the composer model selector. Manual level
 
 See the 1.4.0 screenshots above for the current AUTO overview, cost analysis, settings and composer menu.
 
+## Budget guard (v1.5.0)
+
+Set an independent daily, current-session or current-task limit in Tokens or money. A blank limit leaves that scope unlimited; any enabled scope can trigger. The guard is off by default and disabling it immediately restores 1.4.0 behavior.
+
+- **80% warning**: state turns yellow and one warning event is recorded per scope crossing; the task continues.
+- **100% gate**: before the next model request, `agent/pre-step` returns `reject`; no model call or step starts. The popup offers **Pause task**, **Continue one level down** (AUTO-managed tasks only) and **Continue once**.
+- **Continue once** is a single-use allowance tied to one unique continuation message; the next model request is checked again. It never becomes a permanent bypass.
+- **Money without prices is never zero**: an incomplete price table makes the money budget unavailable. Token budgets need no prices. Missing history shows an estimate dash; fewer than three samples never produces a made-up estimate.
+- **Local only**: settings and budget events stay in SQLite; event history is bounded. A read/estimate failure fails open, records the error and shows that protection is unavailable.
+
+| Budget page | 100% gate in a real DSH 0.3 conversation |
+|---|---|
+| ![Budget overview](docs/screenshots/v15-budget-overview.png) | ![Budget gate](docs/screenshots/v15-budget-gate.png) |
+
 ## Distribution build
 
 This repository is a **distribution build**, not an open-source repository:
@@ -120,7 +147,7 @@ This repository is a **distribution build**, not an open-source repository:
 |---|---|
 | `lib/` | `index.js` (host, ~535 KB) and `client.js` (browser, ~416 KB), minified |
 | `src/` | README only — source not published |
-| `tests/` | README only — test-suite summary (351 tests), no test sources |
+| `tests/` | README only — test-suite summary (391 tests), no test sources |
 | `scripts/` | `token-report.mjs` (per-call token report), `install-sandbox.ps1` (isolated profile install) |
 | `locale/` | Chinese and English dictionaries |
 | `docs/` | install, config, troubleshooting, market guide, video script, screenshots |
@@ -130,19 +157,19 @@ This repository is a **distribution build**, not an open-source repository:
 
 > **v1.4.0 is published on npm.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error).
 
-**From npm (v1.4.0, recommended):**
+**From npm (v1.4.0, current published release):**
 
 ```bash
 dsh plugin --profile <profile> add dsh-token-manager@1.4.0
 ```
 
-**From GitHub main (v1.4.0 distribution build):**
+**From GitHub main (v1.5.0 budget-guard distribution build):**
 
 ```bash
-dsh plugin --profile <profile> add github:zhirai-tech/dsh-token-manager
+dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager
 ```
 
-Then restart the profile. This installs the compiled distribution build from this repository's `main` branch.
+Then restart the profile. This installs the compiled 1.5.0 distribution build from this repository's `main` branch. The npm package and public market entry stay at 1.4.0 until a separate release is confirmed.
 
 **From this repository (local clone):**
 
@@ -188,22 +215,24 @@ See `docs/`, `.github/` and the table above. Sources are not published; issues a
 DSH's plugin market is a JSON index any static host can serve. This repository ships a ready index:
 
 ```
-https://raw.githubusercontent.com/zhirai-tech/dsh-token-manager/main/docs/market/index.json
+https://raw.githubusercontent.com/ZHIRAI-Labs/dsh-token-manager/main/docs/market/index.json
 ```
 
 Add it under **Plugins → Discover → Add index source**. See [docs/MARKET.md](docs/MARKET.md) for the format and how to get listed in community catalogs.
 
 ## Development
 
-The test suite (351 unit tests for the 1.4.0 compatibility fix, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
+The test suite (391 unit tests, including the 1.5.0 budget-guard suite, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
 
 ## Contact & links
 
 - Website: <https://zhirai.cloud>
 - GitHub: <https://github.com/zhirai-tech>
 - All projects: <https://github.com/zhirai-tech?tab=repositories>
-- Project repository: <https://github.com/zhirai-tech/dsh-token-manager>
-- Issues: <https://github.com/zhirai-tech/dsh-token-manager/issues>
+- Project repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager>
+- npm package: <https://www.npmjs.com/package/dsh-token-manager>
+- Install and upgrade: <docs/INSTALL.md>
+- Issues: <https://github.com/ZHIRAI-Labs/dsh-token-manager/issues>
 - Email: <xtang3125@gmail.com>
 - Business: <zhirai@zhirai.cloud>
 

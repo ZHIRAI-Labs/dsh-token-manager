@@ -15,25 +15,36 @@
 缓存复用（Cache Optimization）：减少重复计算与重复请求，提高已有结果的利用率。
 质量与效率平衡（Quality & Efficiency）：不是单纯压低 Token，而是在保证任务质量的前提下优化整体资源利用率。
 
-Repository: <https://github.com/zhirai-tech/dsh-token-manager> · Author: ZHIRAI
+Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 <!-- BRAND:END -->
 
 [English](README.md) | **简体中文**
 
+[![npm version](https://img.shields.io/npm/v/dsh-token-manager?label=npm%20version&color=cb3837)](https://www.npmjs.com/package/dsh-token-manager)
+[![npm weekly downloads](https://img.shields.io/npm/dw/dsh-token-manager?label=weekly%20downloads&color=0f766e)](https://www.npmjs.com/package/dsh-token-manager)
+[![npm monthly downloads](https://img.shields.io/npm/dm/dsh-token-manager?label=monthly%20downloads&color=0f766e)](https://www.npmjs.com/package/dsh-token-manager)
+[![npm last update](https://img.shields.io/npm/last-update/dsh-token-manager?label=npm%20last%20update&color=6b7280)](https://www.npmjs.com/package/dsh-token-manager)
+[![GitHub stars](https://img.shields.io/github/stars/ZHIRAI-Labs/dsh-token-manager?label=GitHub%20stars&color=eab308)](https://github.com/ZHIRAI-Labs/dsh-token-manager/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/ZHIRAI-Labs/dsh-token-manager?label=GitHub%20forks&color=6b7280)](https://github.com/ZHIRAI-Labs/dsh-token-manager/forks)
+[![GitHub open issues](https://img.shields.io/github/issues/ZHIRAI-Labs/dsh-token-manager?label=open%20issues&color=6b7280)](https://github.com/ZHIRAI-Labs/dsh-token-manager/issues)
+[![GitHub last commit](https://img.shields.io/github/last-commit/ZHIRAI-Labs/dsh-token-manager?label=last%20commit&color=6b7280)](https://github.com/ZHIRAI-Labs/dsh-token-manager/commits/main)
+
+<sub>下载与仓库数据来自 shields.io 动态读取 npm 与 GitHub；npm 当前没有可靠的累计下载总量口径，因此不展示累计数。</sub>
+
 
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-351%20passing-2f9e44)](#发行版说明)
+[![Tests](https://img.shields.io/badge/tests-391%20passing-2f9e44)](#发行版说明)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#许可)
 
-**智控引擎 ControlX · AI Resource Optimization Engine** —— DeepSeek Harness（DSH）的 Token 成本监控、AUTO 自动推理调度与可逆上下文优化插件。
+**智控引擎 ControlX · AI Resource Optimization Engine** —— DeepSeek Harness（DSH）的 Token 成本监控、AUTO 自动推理调度、请求前预算闸门与可逆上下文优化插件。
 
 ZHIRAI · 智睿科技 · 独立开发者
 
-[官网](https://zhirai.cloud) · [GitHub](https://github.com/zhirai-tech) · [全部项目](https://github.com/zhirai-tech?tab=repositories) · [项目仓库](https://github.com/zhirai-tech/dsh-token-manager) · [Issues](https://github.com/zhirai-tech/dsh-token-manager/issues) · [邮箱](mailto:xtang3125@gmail.com)
+[官网](https://zhirai.cloud) · [GitHub](https://github.com/zhirai-tech) · [全部项目](https://github.com/zhirai-tech?tab=repositories) · [项目仓库](https://github.com/ZHIRAI-Labs/dsh-token-manager) · [npm 包](https://www.npmjs.com/package/dsh-token-manager) · [安装与更新](docs/INSTALL.md) · [Issues](https://github.com/ZHIRAI-Labs/dsh-token-manager/issues) · [邮箱](mailto:xtang3125@gmail.com)
 
 如果 ControlX 对你有帮助，欢迎在 GitHub 点 Star、提交 Issues 分享使用场景，让更多人发现这个项目。
 
-> **发布状态（2026-12-18）：** **v1.4.0 已发布到 npm（latest）**，包含 DeepSeek Harness 0.3 兼容修复；本仓库的市场索引也固定到这个修复构建。GitHub 最新公开 Release 仍是历史版本 **v1.3.3**（存在已知运行错误），请使用 npm v1.4.0 或市场条目。
+> **发布状态：** ControlX **v1.5.0（预算闸门）** 可从本仓库 `main` 分发构建安装。npm `latest` 与公开市场条目仍为 **v1.4.0**；v1.5.0 尚无 npm 发布、市场 listing 或 GitHub Release。
 
 ---
 
@@ -55,19 +66,21 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 ## 它解决什么问题
 
-在不修改模型、不修改 Harness 核心、不绕过现有压缩/统计的前提下，回答五个问题：
+在不修改模型、不修改 Harness 核心、不绕过现有压缩/统计的前提下，回答六个问题：
 
 1. **Token 花在哪了？** 逐调用四桶台账，按任务 / 会话 / 项目 / 今日 / 历史累计；输入/输出/推理/缓存命中/未命中分列，来源（API 真实值 / 估算 / 缺失）明确标注。
 2. **哪些调用在浪费？** 15 类发现：重复读文件、重复工具、重复构建/测试/部署、多次确认、重复计划/总结、简单任务步骤膨胀、缓存命中下降、任务成本异常、子 Agent 继承历史、委派 prompt 过大、用量缺失/估算等。
 3. **哪些可以安全压缩？** 大段命令/构建/测试/日志输出替换为结构化摘要，原文随时可用 `token_manager_read` 恢复；完全相同的重复结果可复用为引用。
 4. **花了多少、省了多少？** 按你的价格表算任务费用，并估算压缩/复用节省的 Token 与费用。
 5. **该用多强的推理？** **AUTO 自动推理**：按每个任务的真实难度自动选择 `OFF / LOW / HIGH / MAX`，逐级升级、只认推理性失败，手动档位完整保留。
+6. **怎么在花钱前设上限？** **预算闸门（v1.5.0）**：可按今日 / 当前会话 / 当前任务设置 Token 或金额上限；达到闸门时先暂停下一次模型请求，由你决定。
 
 | 模块 | 能力 |
 |---|---|
 | **计量** | 逐调用四桶（未命中输入 / 缓存命中 / 缓存写入 / 输出）+ 推理 token 来源；按 `(session, turn, step, attempt)` 去重；与官方 `tokenUsage` 逐字段核对一致 |
 | **效率分析** | 15 类发现，可单独开关与设阈值；5 类任务 + 同类型历史基线（median / p80） |
 | **AUTO 推理** | 每个任务独立判断：简单→OFF、普通/复杂→LOW 起步，靠写文件数/推理性失败/多方案未果逐级升到 HIGH/MAX；环境类失败（路径/权限/依赖/网络/命令）绝不升级；新任务重新判断不继承；手动选择即退出 AUTO |
+| **预算闸门（v1.5.0）** | 独立的今日/会话/任务上限；Token 或按价格表的金额；80% 预警；100% 请求前闸门；暂停 / AUTO 降一档 / 仅本次继续；本地有界事件；判断异常 fail-open |
 | **上下文优化** | 完全相同工具结果复用（引用 + Blob 恢复）、`token_manager_context` 分层上下文包、子 Agent spawn/fork 审计（谁继承了完整历史、委派 prompt 多大） |
 | **压缩 2.0** | 按 shell 输出分类（文件列表、JSON/JSONL、Markdown、git diff/log、构建、测试、日志）；**所有错误/警告行带原始行号保留**；`read` 结果与错误结果**永不压缩**；历史前缀**永不重写** |
 | **恢复** | 内容寻址 blob；`token_manager_read` 按 blob id 分页读取，或读取会话工作目录内文件 |
@@ -106,6 +119,20 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 当前 AUTO 总览、成本分析、设置与 Composer 菜单见上方 1.4.0 截图。
 
+## 预算闸门（v1.5.0）
+
+按今日、当前会话或当前任务单独设置 Token 或金额上限；留空表示该范围不限额，任一启用范围都可触发。默认关闭；关闭后立即恢复 1.4.0 原有行为。
+
+- **80% 预警**：状态标黄，同一范围跨过 80% 只记录一次预警；任务继续，不阻断。
+- **100% 闸门**：在下一次模型请求前，`agent/pre-step` 返回 `reject`，不发起模型请求、不新增 step。弹窗提供 **暂停任务**、**降一档继续**（仅 AUTO 管理任务）和 **本次继续**。
+- **本次继续** 用唯一 continuation 消息标识，只放行一个请求；下一次模型请求重新检查，不会变成永久放行。
+- **价格不全不按 0 算**：价格表不完整时金额预算不可用；Token 预算无需价格。历史样本不足 3 条显示 `—`，不造估算。
+- **只存本地**：设置和预算事件保存在 SQLite，事件有数量上限。读取/估算异常 fail-open，记录错误并提示保护暂不可用。
+
+| 预算页 | 真实 DSH 0.3 对话中的 100% 闸门 |
+|---|---|
+| ![预算总览](docs/screenshots/v15-budget-overview.png) | ![预算闸门](docs/screenshots/v15-budget-gate.png) |
+
 ## 发行版说明
 
 本仓库是**发行版**，不是开源仓库：
@@ -119,7 +146,7 @@ ZHIRAI · 智睿科技 · 独立开发者
 |---|---|
 | `lib/` | `index.js`（host，约 535KB）、`client.js`（浏览器，约 416KB），已压缩 |
 | `src/` | 仅说明：源码不发布 |
-| `tests/` | 仅说明：测试套件概况（351 项），不含测试源码 |
+| `tests/` | 仅说明：测试套件概况（391 项），不含测试源码 |
 | `scripts/` | `token-report.mjs`（逐调用 Token 报告）、`install-sandbox.ps1`（隔离 profile 安装） |
 | `locale/` | 中英文语言包 |
 | `docs/` | 安装、配置、故障排查、市场说明、视频脚本、截图 |
@@ -129,19 +156,19 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 > **v1.4.0 已发布到 npm。** GitHub 最新公开 Release 仍是 v1.3.3（历史版本，存在已知运行错误）。
 
-**从 npm 安装（v1.4.0，推荐）：**
+**从 npm 安装（v1.4.0，当前已发布版本）：**
 
 ```bash
 dsh plugin --profile <profile> add dsh-token-manager@1.4.0
 ```
 
-**从 GitHub main 安装（v1.4.0 分发构建）：**
+**从 GitHub main 安装（v1.5.0 预算闸门分发构建）：**
 
 ```bash
-dsh plugin --profile <profile> add github:zhirai-tech/dsh-token-manager
+dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager
 ```
 
-重启 profile 后生效。安装的是本仓库 `main` 分支的编译分发构建。
+重启 profile 后生效。安装的是本仓库 `main` 分支的 1.5.0 编译分发构建；npm 包与公开市场条目在另行确认发布前仍为 1.4.0。
 
 **从本地克隆安装：**
 
@@ -181,7 +208,7 @@ DeepSeek Harness `0.2.x`–`0.3.x`（本次兼容修复在 `0.3.0-rc.4` 实测�
 DSH 市场本质是一个 JSON 索引，本仓库内置：
 
 ```
-https://raw.githubusercontent.com/zhirai-tech/dsh-token-manager/main/docs/market/index.json
+https://raw.githubusercontent.com/ZHIRAI-Labs/dsh-token-manager/main/docs/market/index.json
 ```
 
 在「插件 → 发现 → 添加索引源」填入即可。索引格式与社区目录收录见 [docs/MARKET.md](docs/MARKET.md)。
@@ -195,8 +222,10 @@ https://raw.githubusercontent.com/zhirai-tech/dsh-token-manager/main/docs/market
 - 官网：<https://zhirai.cloud>
 - GitHub：<https://github.com/zhirai-tech>
 - 全部项目：<https://github.com/zhirai-tech?tab=repositories>
-- 项目仓库：<https://github.com/zhirai-tech/dsh-token-manager>
-- Issues：<https://github.com/zhirai-tech/dsh-token-manager/issues>
+- 项目仓库：<https://github.com/ZHIRAI-Labs/dsh-token-manager>
+- npm 包：<https://www.npmjs.com/package/dsh-token-manager>
+- 安装与更新：<docs/INSTALL.md>
+- Issues：<https://github.com/ZHIRAI-Labs/dsh-token-manager/issues>
 - 邮箱：<xtang3125@gmail.com>
 - 商务合作：<zhirai@zhirai.cloud>
 

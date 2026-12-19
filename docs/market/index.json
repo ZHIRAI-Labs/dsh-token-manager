@@ -21,9 +21,9 @@
       },
       "icon": "icons/icon.png",
       "author": "ZHIRAI",
-      "homepage": "https://zhirai.cloud",
+      "homepage": "https://github.com/ZHIRAI-Labs/dsh-token-manager",
       "repository": {
-        "url": "https://github.com/zhirai-tech/dsh-token-manager"
+        "url": "https://github.com/ZHIRAI-Labs/dsh-token-manager"
       },
       "versions": [
         {
@@ -31,7 +31,7 @@
           "publishTimestamp": 1797632425,
           "source": {
             "type": "git",
-            "url": "https://github.com/zhirai-tech/dsh-token-manager",
+            "url": "https://github.com/ZHIRAI-Labs/dsh-token-manager",
             "commit": "e59b38e3fde8c2bd0855f2adda7aa7af6b72cff6"
           },
           "engines": {

@@ -59,7 +59,7 @@
     "npmName": "dsh-token-manager",
     "note": "Internal package name and HTTP prefix stay dsh-token-manager /token-manager for upgrade compatibility."
   },
-  "repository": "https://github.com/zhirai-tech/dsh-token-manager",
+  "repository": "https://github.com/ZHIRAI-Labs/dsh-token-manager",
   "author": "ZHIRAI",
   "homepage": "https://zhirai.cloud"
 }

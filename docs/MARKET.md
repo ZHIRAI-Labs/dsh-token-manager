@@ -15,7 +15,7 @@ This repository provides a ready index so the plugin can be installed from a mar
 The index is served directly from the repository over `raw.githubusercontent.com` (no Pages required):
 
 ```
-https://raw.githubusercontent.com/zhirai-tech/dsh-token-manager/main/docs/market/index.json
+https://raw.githubusercontent.com/ZHIRAI-Labs/dsh-token-manager/main/docs/market/index.json
 ```
 
 Users then:
@@ -27,7 +27,7 @@ Users then:
 The `versions[].source` may be either:
 
 ```json
-{ "type": "git",  "url": "https://github.com/zhirai-tech/dsh-token-manager", "commit": "<40-char SHA>" }
+{ "type": "git",  "url": "https://github.com/ZHIRAI-Labs/dsh-token-manager", "commit": "<40-char SHA>" }
 ```
 
 or, after npm publishing:
@@ -38,7 +38,7 @@ or, after npm publishing:
 
 For Git entries DSH installs `git+<url>.git#<commit>`, and adds `&path:/<subdir>` for a monorepo package. For npm entries it installs `name@version`. `engines.dsh` is checked again during installation.
 
-> **Note:** v1.4.0 is now published on npm as a proprietary (`UNLICENSED`) distribution package with `"private": false`; source and tests are still not published. Git-source market entries remain supported.
+> **Note:** v1.4.0 remains the published npm / public market release. The v1.5.0 budget-guard distribution is on GitHub `main` for testing, but it is **not** listed in this public market index and has no npm release or GitHub Release.
 
 ---
 
@@ -58,7 +58,7 @@ Both catalogs are run by third parties. Being listed depends on their review; th
 Category: **Tools & Capabilities** (`categories/tools-capabilities.md`) — or *Workflow & Automation* when focusing on task automation.
 
 ```markdown
-- [zhirai-tech/dsh-token-manager](https://github.com/zhirai-tech/dsh-token-manager) — Token cost monitoring, call-efficiency analysis, reversible tool-output caching, task/project reports for DeepSeek Harness.
+- [ZHIRAI-Labs/dsh-token-manager](https://github.com/ZHIRAI-Labs/dsh-token-manager) — Token cost monitoring, call-efficiency analysis, reversible tool-output caching, task/project reports for DeepSeek Harness.
 ```
 
 ---
@@ -81,15 +81,15 @@ Minimal valid index for this plugin:
       },
       "icon": "icons/icon.png",
       "author": "ZHIRAI",
-      "homepage": "https://github.com/zhirai-tech/dsh-token-manager#readme",
-      "repository": { "url": "https://github.com/zhirai-tech/dsh-token-manager" },
+      "homepage": "https://github.com/ZHIRAI-Labs/dsh-token-manager#readme",
+      "repository": { "url": "https://github.com/ZHIRAI-Labs/dsh-token-manager" },
       "versions": [
         {
           "version": "1.0.0",
           "publishTimestamp": 1793600000,
           "source": {
             "type": "git",
-            "url": "https://github.com/zhirai-tech/dsh-token-manager",
+            "url": "https://github.com/ZHIRAI-Labs/dsh-token-manager",
             "commit": "<40-char commit SHA>"
           },
           "engines": { "dsh": ">=0.2.0-rc.5" }

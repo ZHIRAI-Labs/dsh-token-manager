@@ -1,6 +1,6 @@
 # DSH Token Manager · 安装指南
 
-> 适用版本：DSH Token Manager 1.4.0 分发构建（DeepSeek Harness 0.2.x–0.3.x）
+> 适用版本：ControlX 1.5.0 候选分发构建（DeepSeek Harness 0.2.x–0.3.x）
 > 本插件为本地 Cordis 插件：不修改 Harness 核心、不修改 dsh-mnemon、不更换模型、不降低推理等级。
 
 ## 1. 前置条件

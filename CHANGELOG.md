@@ -2,6 +2,33 @@
 
 本项目遵循“阶段交付 + 版本号”记录方式。首版 `1.0.0` 汇总 Phase 1–6 的交付内容。
 
+## 1.5.0 — 2026-12-19（candidate build; not published）
+
+### Added — Budget Guard（预算闸门）
+- Independent Budget tab and `budget_events` / `budget_turn_links` (SQLite schema v5). Settings default to **off**; guard only runs when enabled, and existing 1.4.0 behavior is immediate when off.
+- Three independent limits: local calendar-day, current session (includes sub-agents), current task. Blank means unlimited; any enabled scope can trigger. Token budgets do not need prices; money budgets use the existing price table and are marked unavailable (never zero) when prices are incomplete.
+- 80% warning records one local event per scope crossing. At 100% (actual or `spent + estimateHigh`), `agent/pre-step` returns `reject` before any model request/step; a shell overlay offers Pause, one-level AUTO downgrade, or Continue once. A one-time allowance is tied to one unique continuation message; the next request is checked again.
+- Next-step estimate uses current/latest input context plus p50–p80 output history for the same model and task type (fallback to same model, labelled). Fewer than three samples shows `—`. No external model/API is called.
+- Budget events are local and bounded to 1000; settings hold `warnEnabled` and `estimateEnabled`. Errors fail open, record `check_error` and surface an unavailable notice in the page.
+- New budget API under `/token-manager/api/budget/*`; `/health`, existing APIs, stats ledger, pricing and settings documents remain backward compatible.
+- AUTO `lowerOnceForBudget`: lower exactly one ladder step for the approved step only, restore AUTO's normal selection afterwards; manual/off/disabled states are rejected.
+- Budget page supports zh-CN / en, existing light/dark tokens and 1600/897/390 layouts; help text is in `?` tips.
+
+### Changed
+- Panel header status now says “Local” / “本地运行” because ControlX 1.5 can enforce a local budget gate as well as observe.
+- README top adds live npm and GitHub badges, npm/install/issues links, and 1.5 budget documentation. Tests: **391 unit tests** (all passing in this candidate build).
+- Repository moved to the `ZHIRAI-Labs` organization: repository/bugs URLs, README badges, install/raw links and market listing source URL now use `https://github.com/ZHIRAI-Labs/dsh-token-manager`. The npm homepage stays `https://zhirai.cloud`.
+
+### Verified
+- Unit coverage: 1.4.0 351 baseline tests + 40 new budget/AUTO/API/event tests; typecheck, production build and local release check.
+- First-step gate task attribution: when the DSH user message is not committed yet, the gate creates the real task first so an approved continuation keeps its `task_id` (verified by unit test and isolated real run).
+- Real DSH 0.3.0-rc.4 web integration: two real DeepSeek calls recorded by the existing ledger (23,495 → 70,583 tokens), 80% warning, 100% reject before request, Pause, Continue once then re-gate, AUTO low → off downgrade then restore low. Details are kept in the private `.verify` evidence.
+- DSH 0.2.1-rc.5 basic compatibility: plugin loads, Budget tab and budget API respond. Real account model calls are not available in the 0.2 isolated profile; this is not claimed as verified.
+
+### Known limits
+- A gate checks before the next model request; it does not interrupt an in-flight streaming response. A blocked DSH one-shot/headless run exits, so automatic resume requires a persistent live Agent (web/desktop); otherwise the popup says to pause and resend manually.
+- DSH 0.2 still logs the pre-existing `conversation.input.model.label` single-slot collision from the 1.4-era AUTO model-label integration; it does not block loading the Budget tab/API.
+
 ## 1.4.0 — 2026-11-07（DSH 0.3 兼容修复：2026-12-18）
 
 ### Fixed — DSH 0.3 compatibility

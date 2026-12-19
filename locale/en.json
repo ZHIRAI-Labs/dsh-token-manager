@@ -2,7 +2,8 @@
   "panel": {
     "label": "ControlX",
     "title": "ControlX · AI Resource Optimization Engine",
-    "help": "ControlX monitors token usage, chooses the reasoning effort automatically (AUTO), compresses and reuses tool output, and analyses cost and waste. All data stays local."
+    "help": "ControlX monitors token usage, chooses the reasoning effort automatically (AUTO), compresses and reuses tool output, and analyses cost and waste. All data stays local.",
+    "localStatus": "Local"
   },
   "tabs": {
     "label": "Tabs",
@@ -12,7 +13,8 @@
     "report": "Cost analysis",
     "settings": "Settings",
     "cache": "Tool cache",
-    "context": "Context analysis"
+    "context": "Context analysis",
+    "budget": "Budget"
   },
   "common": {
     "all": "All",
@@ -774,10 +776,10 @@
   "live.loadReference": "Load reference prices",
   "live.referenceNone": "No matching reference price — set it manually in Settings",
   "live.hide": "Hide live strip",
-  "live.hint": "Live counters: today / session tokens, estimated tokens saved by compression, and cost. Local data, refreshed every 5s.",
-  "live.loading": "Loading",
+  "live.hint": "Open the token manager panel",
+  "live.loading": "…",
   "live.calls": "Calls",
-  "live.sessionTokens": "Session tokens",
+  "live.sessionTokens": "Session",
   "live.context": "Context",
   "live.ofWindow": "of window",
   "live.compressMarker": "Compression line (hint only): this plugin never compacts history",
@@ -788,5 +790,147 @@
     "enName": "ControlX",
     "tagline": "AI Resource Optimization Engine",
     "slogan": "Make AI Work Smarter, Not Harder."
+  },
+  "overview.scopeNote": "Scope applies to the derived row; running totals stay visible",
+  "overview.trend.expand": "Expand",
+  "overview.trend.collapse": "Collapse",
+  "auto.inline.title": "AUTO: choose the reasoning effort per task difficulty (manual OFF/LOW/HIGH/MAX stays in the menu)",
+  "live.savedShort": "Saved",
+  "live.balance": "Balance",
+  "live.metric.input": "Input",
+  "live.metric.compressed": "Saved",
+  "live.metric.cacheHit": "Cache hit",
+  "live.metric.billable": "Billed input",
+  "live.metric.context": "Context",
+  "live.noData": "no data",
+  "live.zero": "0",
+  "live.hint.input": "Total input tokens of every real request in this session (subagents included), from provider usage.",
+  "live.hint.compressed": "Tokens removed by tool-result compression that was actually applied to model requests (official estimator).",
+  "live.hint.cacheHit": "Cache-hit input tokens reported by the provider (cache_read_input_tokens); shows no data when absent.",
+  "live.hint.billable": "Full-price input tokens = uncached input + cache write; cache reads are billed separately at a lower rate.",
+  "live.hint.context": "Context tokens the next request will send, computed locally with the official tokenMeter estimator.",
+  "benefit.unavailable": "Benefit estimate unavailable (statistics service not ready)",
+  "budget": {
+    "title": "Budget guard",
+    "help": "Set a Token or cost limit. ControlX checks before the next model request and pauses the step at the guard so you choose. Cost is estimated locally from the price table, not a provider bill.",
+    "status": {
+      "off": "Off",
+      "unset": "No limit",
+      "ok": "OK",
+      "warn": "Warning",
+      "gate": "Budget guard",
+      "unavailable": "Unavailable"
+    },
+    "scope": {
+      "day": "today",
+      "session": "this session",
+      "task": "this task"
+    },
+    "unit": {
+      "tokens": "Tokens",
+      "money": "Money"
+    },
+    "todayLimit": "Today’s budget",
+    "todayUsed": "Used today",
+    "todayRemaining": "Remaining today",
+    "nextEstimate": "Next request estimate",
+    "nextEstimateHelp": "Input uses the current context or latest usage; output uses p50–p80 history for the same model and task type. Fewer than 3 valid samples shows —. No external model is called.",
+    "progress": "Budget usage",
+    "progressHelp": "Today resets at local midnight; this session includes subagents; the task keeps its attribution after a budget pause and resume. Any scope reaching its limit applies.",
+    "unlimited": "Unlimited",
+    "unavailable": "Unavailable",
+    "line80": "80% warning",
+    "line100": "100% guard",
+    "used": "Used",
+    "remaining": "Remaining",
+    "estimate": {
+      "input": "Input",
+      "output": "Output",
+      "range": "Next request",
+      "samples": "Samples",
+      "source": "Source",
+      "estimated": "Estimate",
+      "unavailable": "Estimate unavailable",
+      "reason": {
+        "insufficient_samples": "Fewer than 3 valid samples",
+        "no_model": "No model request recorded yet",
+        "no_input": "No context data yet",
+        "price_unavailable": "Price table is incomplete",
+        "no_session": "No session yet",
+        "samples_unavailable": "History unavailable",
+        "disabled": "Estimate is off"
+      }
+    },
+    "source": {
+      "same_model_same_task": "Same model · same task type",
+      "same_model_fallback": "Same model · other tasks"
+    },
+    "estimatedNotice": "Local estimate, not a provider bill",
+    "priceIncomplete": "Money budget unavailable: the price table is incomplete. Fill in prices or switch to Token budget.",
+    "lastError": "Budget check failed; the original task continues. Budget protection is temporarily unavailable.",
+    "events": "Budget events",
+    "eventsHelp": "Stored locally only, capped at the latest 1000 rows. Warnings, gates, decisions and setting changes are recorded.",
+    "eventsEmpty": "No budget events yet",
+    "eventsHeader": {
+      "time": "Time",
+      "event": "Event",
+      "detail": "Action"
+    },
+    "event": {
+      "warn": "80% warning",
+      "gate": "Guard waiting",
+      "pause": "Task paused",
+      "downgrade": "Continue one level down",
+      "continue_once": "Continue once",
+      "over_limit": "Actual over-limit",
+      "budget_changed": "Budget changed",
+      "check_error": "Budget check error"
+    },
+    "settings": "Budget settings",
+    "settingsHelp": "The guard is off by default; when off, 1.4.0 behavior is immediately restored. Token budgets do not need prices; money budgets need complete prices. Blank means unlimited for that scope.",
+    "enable": "Enable budget guard",
+    "unitLabel": "Budget unit",
+    "unitHelp": "Tokens use existing usage totals; money uses the current price table. Pick one unit; they are never mixed.",
+    "limit": {
+      "day": "Daily limit",
+      "session": "Session limit",
+      "task": "Task limit"
+    },
+    "limitHelp": "Each scope may be left blank. Enabling the guard needs at least one limit; blank is not zero.",
+    "warnEnabled": "80% warning",
+    "estimateEnabled": "Next request estimate",
+    "save": "Save",
+    "saving": "Saving…",
+    "reset": "Restore defaults",
+    "resetDone": "Defaults restored",
+    "savedOk": "Saved",
+    "error": {
+      "noLimit": "Set at least one budget limit before enabling the guard",
+      "invalidNumber": "A budget limit must be a number greater than or equal to 0, or blank",
+      "invalid": "Invalid budget settings",
+      "save": "Failed to save budget settings",
+      "load": "Failed to load budget data"
+    },
+    "gate": {
+      "title": "The next step would exceed the budget for {scope}",
+      "used": "Used",
+      "limit": "Limit",
+      "remaining": "Remaining",
+      "estimate": "This step estimates",
+      "reserved": "Concurrent requests reserved {amount}",
+      "pause": "Pause task",
+      "pauseHint": "Stop the next model request; no automatic resume",
+      "downgrade": "Continue one level down",
+      "downgradeHint": "AUTO tasks only; {from} → {to}, next step only",
+      "once": "Continue once",
+      "onceHint": "Allow this request only; re-check before the next one",
+      "later": "Close and decide later",
+      "resumeUnavailable": "This session cannot resume automatically: pause, then resend manually.",
+      "actionFailed": "Action failed: {message}",
+      "resumedOnce": "Allowed once; budget is checked again before the next step",
+      "resumedDowngrade": "Lowered one level for the next step; AUTO restores its effort afterwards",
+      "paused": "Paused; no model request will be sent for the next step",
+      "close": "Close"
+    }
   }
 }

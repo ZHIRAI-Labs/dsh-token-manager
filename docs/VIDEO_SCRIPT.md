@@ -80,7 +80,7 @@
 **口播：**
 > 插件叫 DSH Token Manager，开源地址在 GitHub（GitHub 搜 dsh-token-manager），装上就能用；默认只监控，想省 token 再打开压缩。先拿你最贵的那个大项目试，效果最明显。
 
-**画面：** GitHub 仓库页 / Release 页（zhirai-tech/dsh-token-manager）
+**画面：** GitHub 仓库页 / Release 页（ZHIRAI-Labs/dsh-token-manager）
 
 ---
 
@@ -107,7 +107,7 @@
 - 一个会话砍掉 67% 工具输出：DeepSeek Harness 省钱插件
 
 **简介：**
-> DSH Token Manager 是 DeepSeek Harness 的 Token 监控 + 压缩插件：逐调用四桶台账、11 类浪费检测、可逆工具输出压缩、任务/项目成本报告。实测长会话省 30%–50%，小项目省 5%–15%。默认只监控，压缩可随时关；错误行/代码读取不压缩，历史不改写。GitHub：zhirai-tech/dsh-token-manager
+> DSH Token Manager 是 DeepSeek Harness 的 Token 监控 + 压缩插件：逐调用四桶台账、11 类浪费检测、可逆工具输出压缩、任务/项目成本报告。实测长会话省 30%–50%，小项目省 5%–15%。默认只监控，压缩可随时关；错误行/代码读取不压缩，历史不改写。GitHub：ZHIRAI-Labs/dsh-token-manager
 
 **免责声明（建议加在评论区置顶）：**
 > 费用数字按 DeepSeek 公开参考价估算，实际以你的账单为准；多项目百分比来自历史会话离线估算，A/B 为真实模型调用实测。

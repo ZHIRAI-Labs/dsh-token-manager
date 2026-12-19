@@ -2,7 +2,8 @@
   "panel": {
     "label": "智控引擎 ControlX",
     "title": "智控引擎 ControlX · AI 资源优化引擎",
-    "help": "智控引擎 ControlX 监控 Token 用量、自动选择推理档位（AUTO）、压缩与复用工具输出、分析成本与浪费；数据全部保存在本地。"
+    "help": "智控引擎 ControlX 监控 Token 用量、自动选择推理档位（AUTO）、压缩与复用工具输出、分析成本与浪费；数据全部保存在本地。",
+    "localStatus": "本地运行"
   },
   "tabs": {
     "label": "标签",
@@ -12,7 +13,8 @@
     "report": "成本分析",
     "settings": "设置",
     "cache": "工具缓存",
-    "context": "上下文分析"
+    "context": "上下文分析",
+    "budget": "预算"
   },
   "common": {
     "all": "全部",
@@ -768,16 +770,16 @@
   },
   "live.today": "今日",
   "live.session": "本会话",
-  "live.saved": "已省（估算）",
-  "live.savedCost": "节省费用",
+  "live.saved": "预计节省 Token",
+  "live.savedCost": "预计节省费用",
   "live.priceUnset": "价格未配置",
   "live.loadReference": "载入参考价",
   "live.referenceNone": "无匹配参考价，请到设置手动填写",
   "live.hide": "隐藏实时条",
-  "live.hint": "实时统计：今日 / 本会话 Token、压缩节省（估算）与费用；数据本地采集，每 5 秒刷新",
-  "live.loading": "加载中",
+  "live.hint": "点击打开 Token 管家面板",
+  "live.loading": "…",
   "live.calls": "调用",
-  "live.sessionTokens": "本会话累计",
+  "live.sessionTokens": "本会话",
   "live.context": "上下文",
   "live.ofWindow": "占窗口",
   "live.compressMarker": "压缩触发线（仅提示）：本插件不自动压缩会话历史",
@@ -788,5 +790,147 @@
     "enName": "ControlX",
     "tagline": "AI Resource Optimization Engine",
     "slogan": "让 AI 更聪明地使用资源。"
+  },
+  "overview.scopeNote": "范围只影响下排派生指标；上排累计总量始终可查",
+  "overview.trend.expand": "展开",
+  "overview.trend.collapse": "收起",
+  "auto.inline.title": "AUTO：按任务难度自动选择推理档位（OFF/LOW/HIGH/MAX 仍在旁边菜单里手动选）",
+  "live.savedShort": "已省",
+  "live.balance": "当前余额",
+  "live.metric.input": "累计输入",
+  "live.metric.compressed": "压缩减少",
+  "live.metric.cacheHit": "缓存命中",
+  "live.metric.billable": "计费输入",
+  "live.metric.context": "当前上下文",
+  "live.noData": "暂无数据",
+  "live.zero": "0",
+  "live.hint.input": "本会话（含子 Agent）所有真实模型请求发送的输入 Token 总量，来自供应商返回的 Usage。",
+  "live.hint.compressed": "ControlX 真实执行并已用于模型请求的工具结果压缩所减少的 Token（官方估算器口径）。",
+  "live.hint.cacheHit": "供应商返回的缓存命中输入 Token（cache_read_input_tokens）；未提供时显示「暂无数据」。",
+  "live.hint.billable": "按全价计费的输入 Token = 未命中输入 + 缓存写入；缓存读取按更低单价单独计费。",
+  "live.hint.context": "下一次模型请求准备发送的上下文 Token，本地计算（官方 tokenMeter 估算），非 API 回传值。",
+  "benefit.unavailable": "收益估算暂不可用（统计服务未就绪）",
+  "budget": {
+    "title": "预算闸门",
+    "help": "设置 Token 或金额上限；ControlX 在下一次模型请求前检查，达到闸门时暂停下一步，由你决定。金额按价格表在本地估算，不是供应商账单。",
+    "status": {
+      "off": "已关闭",
+      "unset": "未设限",
+      "ok": "正常",
+      "warn": "预警",
+      "gate": "预算闸门",
+      "unavailable": "暂不可用"
+    },
+    "scope": {
+      "day": "今日",
+      "session": "当前会话",
+      "task": "当前任务"
+    },
+    "unit": {
+      "tokens": "Token",
+      "money": "金额"
+    },
+    "todayLimit": "今日预算",
+    "todayUsed": "今日已用",
+    "todayRemaining": "今日剩余",
+    "nextEstimate": "下一步预估",
+    "nextEstimateHelp": "输入取当前上下文或最近一次 usage；输出取同模型、同类任务历史 p50–p80。有效样本少于 3 条时显示 —；不会调用外部模型。",
+    "progress": "预算进度",
+    "progressHelp": "今日按本地自然日重置；当前会话包含子 Agent；当前任务在预算闸门暂停并继续后仍保留归属。任一范围触发即生效。",
+    "unlimited": "不限额",
+    "unavailable": "不可用",
+    "line80": "80% 预警",
+    "line100": "100% 闸门",
+    "used": "已用",
+    "remaining": "剩余",
+    "estimate": {
+      "input": "输入",
+      "output": "输出",
+      "range": "预计下一步",
+      "samples": "样本",
+      "source": "来源",
+      "estimated": "预估",
+      "unavailable": "预估不可用",
+      "reason": {
+        "insufficient_samples": "有效样本少于 3 条",
+        "no_model": "暂无模型调用记录",
+        "no_input": "暂无上下文数据",
+        "price_unavailable": "价格表不完整",
+        "no_session": "暂无会话",
+        "samples_unavailable": "无法读取历史",
+        "disabled": "预估已关闭"
+      }
+    },
+    "source": {
+      "same_model_same_task": "同模型 · 同任务类型",
+      "same_model_fallback": "同模型 · 其他任务"
+    },
+    "estimatedNotice": "本地估算，不是供应商账单",
+    "priceIncomplete": "金额预算不可用：价格表不完整。请先补齐价格，或改用 Token 预算。",
+    "lastError": "预算检查异常，已放行原有任务；预算保护暂不可用。",
+    "events": "预算事件",
+    "eventsHelp": "仅保存本地，最多保留最近 1000 条。预警、闸门、处理方式与设置变更都会记录。",
+    "eventsEmpty": "还没有预算事件",
+    "eventsHeader": {
+      "time": "时间",
+      "event": "事件",
+      "detail": "动作"
+    },
+    "event": {
+      "warn": "80% 预警",
+      "gate": "闸门等待确认",
+      "pause": "暂停任务",
+      "downgrade": "降档继续",
+      "continue_once": "本次继续",
+      "over_limit": "实际超限",
+      "budget_changed": "预算调整",
+      "check_error": "预算检查异常"
+    },
+    "settings": "预算设置",
+    "settingsHelp": "预算闸门默认关闭；关闭后立即恢复 1.4.0 原有行为。Token 预算不依赖价格表；金额预算需要完整价格。留空表示该范围不限额。",
+    "enable": "启用预算闸门",
+    "unitLabel": "预算单位",
+    "unitHelp": "Token 直接使用现有 usage 合计；金额使用当前价格表计价。两种单位二选一，不混算。",
+    "limit": {
+      "day": "今日上限",
+      "session": "会话上限",
+      "task": "任务上限"
+    },
+    "limitHelp": "每个范围可单独留空。开启预算闸门时至少设置一个上限；留空不是 0。",
+    "warnEnabled": "80% 预警",
+    "estimateEnabled": "下一步预估",
+    "save": "保存",
+    "saving": "保存中…",
+    "reset": "恢复默认",
+    "resetDone": "已恢复默认",
+    "savedOk": "已保存",
+    "error": {
+      "noLimit": "开启预算闸门时至少设置一个预算上限",
+      "invalidNumber": "预算上限必须是大于或等于 0 的数字或留空",
+      "invalid": "预算设置不合法",
+      "save": "预算设置保存失败",
+      "load": "预算数据读取失败"
+    },
+    "gate": {
+      "title": "下一步会超过{scope}预算",
+      "used": "已用",
+      "limit": "上限",
+      "remaining": "剩余",
+      "estimate": "这一步预计",
+      "reserved": "并发请求已预留 {amount}",
+      "pause": "暂停任务",
+      "pauseHint": "停止下一步模型请求，不自动恢复",
+      "downgrade": "降一档继续",
+      "downgradeHint": "仅 AUTO 任务；{from} → {to}，下一步生效",
+      "once": "本次继续",
+      "onceHint": "只放行这一次，下一步前重新检查",
+      "later": "关闭，稍后决定",
+      "resumeUnavailable": "当前会话无法自动恢复：请暂停，然后手动重新发送。",
+      "actionFailed": "处理失败：{message}",
+      "resumedOnce": "已放行一次：下一步前重新检查预算",
+      "resumedDowngrade": "已降一档：下一步生效，之后恢复 AUTO 档位",
+      "paused": "已暂停：下一步不会发起模型请求",
+      "close": "关闭"
+    }
   }
 }
