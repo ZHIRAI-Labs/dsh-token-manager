@@ -952,5 +952,5 @@
   "live.peak": "峰",
   "live.offpeak": "谷",
   "live.periodHelp": "DeepSeek 按北京时间计费：工作日 09:00–12:00 与 14:00–18:00 为峰时（= UTC 01:00–04:00 / 06:00–10:00），其余为谷时。",
-  "live.toggle": "展开或收起预算与用量"
+  "live.toggle": "展开或收起用量明细"
 }

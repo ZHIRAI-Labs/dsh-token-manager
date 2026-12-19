@@ -952,5 +952,5 @@
   "live.peak": "Peak",
   "live.offpeak": "Off-peak",
   "live.periodHelp": "DeepSeek bills peak hours on Beijing time: 09:00-12:00 and 14:00-18:00 on weekdays (= UTC 01:00-04:00 / 06:00-10:00); everything else is off-peak.",
-  "live.toggle": "Expand or collapse budget and usage"
+  "live.toggle": "Expand or collapse usage details"
 }
