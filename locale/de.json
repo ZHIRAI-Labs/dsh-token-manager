@@ -1,0 +1,1126 @@
+{
+  "panel": {
+    "label": "ControlX",
+    "title": "ControlX · KI-Engine zur Ressourcenoptimierung",
+    "help": "ControlX überwacht die Token-Nutzung, wählt die Reasoning-Stufe automatisch (AUTO), komprimiert und verwendet Tool-Ausgaben erneut und analysiert Kosten und Verschwendung. Alle Daten bleiben lokal.",
+    "localStatus": "Lokal"
+  },
+  "tabs": {
+    "label": "Registerkarten",
+    "overview": "Übersicht",
+    "calls": "Aufrufe",
+    "tasks": "Aufgaben",
+    "report": "Kostenanalyse",
+    "settings": "Einstellungen",
+    "cache": "Tool-Cache",
+    "context": "Kontextanalyse",
+    "budget": "Budget"
+  },
+  "common": {
+    "all": "Alle",
+    "allTasks": "Alle Aufgaben",
+    "analysisOnly": "Schreibgeschützt",
+    "callsShort": "Aufrufe",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "exportCsv": "CSV exportieren",
+    "help": "Hilfe",
+    "loading": "Wird geladen…",
+    "next": "Weiter",
+    "noPrice": "Preis nicht konfiguriert",
+    "prev": "Zurück",
+    "refresh": "Aktualisieren",
+    "retry": "Erneut versuchen",
+    "rows": "Zeilen",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "saving": "Wird gespeichert…",
+    "sessions": "Sitzungen",
+    "unknown": "Unbekannt",
+    "untitled": "Unbenannte Aufgabe"
+  },
+  "error": {
+    "generic": "Anfrage fehlgeschlagen, bitte erneut versuchen",
+    "network": "Netzwerk nicht verfügbar; bitte prüfen, ob der lokale Dienst läuft"
+  },
+  "footer": {
+    "poweredBy": "Powered by ZHIRAI",
+    "copyright": "© 2026 ZHIRAI Technology"
+  },
+  "chart": {
+    "empty": "Noch keine Daten",
+    "trend": "Token-Verlauf",
+    "calls": "Tägliche Aufrufe",
+    "share": "Anteilsdiagramm"
+  },
+  "overview": {
+    "rangeLabel": "Bereich",
+    "range": {
+      "today": "Heute",
+      "session": "Sitzung",
+      "task": "Aufgabe",
+      "all": "Alle"
+    },
+    "cards": {
+      "todayTokens": "Token heute",
+      "sessionTokens": "Sitzungs-Token",
+      "taskTokens": "Aufgaben-Token",
+      "cacheHitRate": "Cache-Trefferquote",
+      "missInput": "Cache-Miss-Eingabe",
+      "output": "Ausgabe-Token",
+      "calls": "Aufrufe",
+      "cost": "Geschätzte Kosten",
+      "findings": "Befunde",
+      "allTime": "Token insgesamt"
+    },
+    "help": {
+      "todayTokens": "Token insgesamt seit Mitternacht (Ortszeit), Summe der vier Kategorien.",
+      "sessionTokens": "Token insgesamt der aktiven Sitzung; fehlt eine Sitzungs-ID, wird die letzte Sitzung verwendet.",
+      "taskTokens": "Token insgesamt der letzten Runde (automatische Aufgabe).",
+      "cacheHitRate": "Cache-Trefferquote = Cache-Lese-Token ÷ (Cache-Lese-Token + Cache-Miss-Eingabe).",
+      "missInput": "Token der Cache-Miss-Eingabe: der neu gesendete Teil, der keinen Cache-Treffer erzielt hat.",
+      "output": "Ausgabe-Token des Modells insgesamt; Reasoning-Token werden separat erfasst.",
+      "calls": "Anzahl der Modellaufrufe im Zeitraum (deduplizierte finale Datensätze je Runde/Schritt).",
+      "cost": "Lokal anhand der Preistabelle geschätzt, keine echte Abrechnung. Ist kein Preis konfiguriert, wird statt 0 „Preis nicht konfiguriert“ angezeigt.",
+      "findings": "Von Aufgaben im Zeitraum erzeugte Befunde (wiederholtes Lesen, wiederholter Build, überhöhte Schrittzahl, Kostenanomalie, …).",
+      "trend": "Tageswerte: Linie = Token insgesamt, Balken = Aufrufe. Zwischen 7 und 30 Tagen umschalten.",
+      "rankModels": "Token-Anteil nach Modell (Top 5).",
+      "rankProjects": "Token-Rangliste nach Projekt.",
+      "rankTasks": "Token-Rangliste nach Aufgabe; ein Klick auf eine Aufgabe öffnet deren Kostenbericht.",
+      "allTime": "Token insgesamt über den gesamten Verlauf, einschließlich importierter Sitzungen aus dem Projektions-Cache."
+    },
+    "trend": {
+      "title": "Verlauf",
+      "tokens": "Token-Verlauf",
+      "calls": "Tägliche Aufrufe"
+    },
+    "rank": {
+      "models": "Modellanteile",
+      "projects": "Projekt-Rangliste",
+      "tasks": "Aufgaben-Rangliste"
+    },
+    "days": {
+      "7": "7 Tage",
+      "30": "30 Tage"
+    },
+    "empty": "Noch keine Aufrufe – nach einem Modellaufruf erscheinen hier Daten",
+    "emptyRank": "Noch keine Ranglisten-Daten",
+    "importedSessions": "{n} historische Sitzungen importiert",
+    "auto": {
+      "title": "AUTO-Reasoning",
+      "help": "Vergleich von AUTO mit manuellen Aufrufen bei Token, Kosten und Erfolgsquote sowie die Verteilung der AUTO-Entscheidungen nach Reasoning-Stufe. Zeigt einen leeren Zustand, bis die Host-Endpunkte verfügbar sind."
+    }
+  },
+  "calls": {
+    "filter": {
+      "range": "Zeitraum",
+      "model": "Modell",
+      "task": "Aufgabe",
+      "flaggedOnly": "Nur auffällige"
+    },
+    "range": {
+      "7": "Letzte 7 Tage",
+      "30": "Letzte 30 Tage",
+      "all": "Alle",
+      "today": "Heute"
+    },
+    "table": {
+      "time": "Zeit",
+      "model": "Modell",
+      "task": "Aufgabe",
+      "missInput": "Cache-Miss",
+      "cacheRead": "Cache-Lesen",
+      "cacheWrite": "Cache-Schreiben",
+      "output": "Ausgabe",
+      "total": "Gesamt",
+      "cost": "Kosten",
+      "duration": "Dauer",
+      "flag": "Kennzeichen"
+    },
+    "flagged": "Auffällig",
+    "normal": "OK",
+    "empty": "Noch keine Aufrufe erfasst – sie erscheinen nach dem nächsten Modellaufruf"
+  },
+  "tasks": {
+    "filter": {
+      "type": "Aufgabentyp",
+      "status": "Status"
+    },
+    "table": {
+      "name": "Aufgabe",
+      "project": "Projekt",
+      "type": "Typ",
+      "status": "Status",
+      "calls": "Aufrufe",
+      "missInput": "Cache-Miss",
+      "cacheRead": "Cache-Lesen",
+      "cacheWrite": "Cache-Schreiben",
+      "output": "Ausgabe",
+      "total": "Gesamt",
+      "cost": "Kosten",
+      "findings": "Befunde",
+      "started": "Begonnen",
+      "select": "Auswählen"
+    },
+    "empty": "Noch keine Aufgaben – eine Unterhaltungsrunde erstellt automatisch eine",
+    "help": {
+      "subview": "Aufgaben und Projekte sind zwei Teilansichten derselben Registerkarte: Aufgaben entstehen je Runde, Projekte werden nach Arbeitsverzeichnis zusammengefasst. Das Wechseln der Teilansicht ändert nie die sieben Hauptregisterkarten.",
+      "create": "Aufgabe manuell anlegen: Der Name ist Pflicht, der Typ bestimmt die Baseline für den Vergleich und die Sitzung ist standardmäßig die zuletzt aktive Sitzung.",
+      "merge": "Beim Zusammenführen werden die ausgewählten Aufgaben zu einer zusammengefasst; Aufruf- und Kostenstatistiken werden ebenfalls zusammengeführt. Nur Aufgaben aus derselben Sitzung können zusammengeführt werden."
+    },
+    "subview": {
+      "tasks": "Aufgaben",
+      "projects": "Projekte"
+    },
+    "newTask": "Neue Aufgabe",
+    "newTaskTitle": "Neue Aufgabe",
+    "newTaskName": "Aufgabenname",
+    "newTaskType": "Aufgabentyp",
+    "newTaskSession": "Sitzung",
+    "newTaskCreate": "Anlegen",
+    "created": "Aufgabe erstellt",
+    "merge": "Zusammenführen",
+    "mergeTitle": "Aufgaben zusammenführen",
+    "mergeName": "Name nach Zusammenführung",
+    "mergeConfirm": "Zusammenführen",
+    "mergeSelected": "Ausgewählte Aufgaben",
+    "mergeHint": "Mindestens zwei Aufgaben aus derselben Sitzung auswählen, um sie zusammenzuführen",
+    "merged": "Zusammengeführt",
+    "exportReport": "Bericht exportieren",
+    "selectOneForExport": "Vor dem Export genau eine Aufgabe auswählen",
+    "nameEmpty": "Name ist erforderlich",
+    "openDetail": "Aufgabendetails öffnen",
+    "subviewLabel": "Teilansicht",
+    "helpList": "Aufgaben entstehen je Runde. Typ und Status lassen sich direkt in der Tabelle bearbeiten; ein Klick auf eine Zeile öffnet den Detailbereich, und ausgewählte Aufgaben können zusammengeführt oder als Bericht exportiert werden."
+  },
+  "status": {
+    "pending": "Ausstehend",
+    "running": "Läuft",
+    "completed": "Abgeschlossen",
+    "paused": "Pausiert",
+    "failed": "Fehlgeschlagen"
+  },
+  "type": {
+    "simple-edit": "Einfache Änderung",
+    "normal-dev": "Normale Entwicklung",
+    "complex-dev": "Komplexe Entwicklung",
+    "troubleshoot": "Fehlerbehebung",
+    "project-analysis": "Projektanalyse"
+  },
+  "finding": {
+    "repeated_read": "Datei mehrfach gelesen",
+    "repeated_tool": "Tool mehrfach aufgerufen",
+    "repeated_build": "Build wiederholt",
+    "repeated_test": "Testlauf wiederholt",
+    "repeated_deploy": "Deployment wiederholt",
+    "confirmation_rounds": "Mögliche zusätzliche Bestätigungsrunden",
+    "repeated_plan": "Mögliche wiederholte Planung",
+    "repeated_summary": "Mögliche wiederholte Zusammenfassung",
+    "step_inflation": "Schrittzahl über der Baseline",
+    "cache_hit_drop": "Cache-Trefferquote gesunken",
+    "task_cost_anomaly": "Kostenanomalie der Aufgabe"
+  },
+  "severity": {
+    "info": "Info",
+    "warn": "Warnung",
+    "high": "Hoch"
+  },
+  "report": {
+    "taskLabel": "Aufgabe",
+    "pickTask": "Aufgabe auswählen",
+    "empty": "Oben eine Aufgabe auswählen, um ihren Kostenbericht zu sehen",
+    "notFound": "Für diese Aufgabe liegen keine Kostendaten vor",
+    "metrics": {
+      "calls": "Aufrufe",
+      "tokens": "Token insgesamt",
+      "cost": "Geschätzte Kosten",
+      "duration": "Dauer",
+      "steps": "Modellschritte",
+      "toolCalls": "Tool-Aufrufe"
+    },
+    "percentile": {
+      "calls": "Aufruf-Perzentil",
+      "tokens": "Token-Perzentil"
+    },
+    "help": {
+      "percentile": "Perzentil gegenüber der Baseline desselben Aufgabentyps (0–100, höher = teurer). Bleibt leer, wenn zu wenige Stichproben vorliegen.",
+      "baseline": "Median und p80 abgeschlossener Aufgaben mit demselben Projekt und Aufgabentyp. Unter 5 Stichproben wird keine Aussage getroffen.",
+      "findings": "Ergebnisse der reinen Leseanalyse: wiederholtes Lesen, wiederholte Builds/Tests, überhöhte Schrittzahl, Cache-Rückgang, Kostenanomalie usw. Jede Prüfung kann in den Einstellungen deaktiviert werden.",
+      "topCalls": "Die teuersten Modellaufrufe dieser Aufgabe mit dem Grund (große Eingabe / niedrige Cache-Trefferquote / große Ausgabe / Wiederholung).",
+      "suggestions": "Nur Empfehlungen, sie werden nie automatisch ausgeführt. Phase 1 greift nicht ein."
+    },
+    "baseline": {
+      "metric": "Kennzahl",
+      "median": "Median",
+      "p80": "p80",
+      "samples": "Stichproben"
+    },
+    "baselineInsufficient": "Zu wenige Stichproben für eine Baseline-Aussage",
+    "baselineInsufficientShort": "Zu wenige Stichproben",
+    "interference": "Gleichzeitige Beeinflussung",
+    "findings": "Befunde",
+    "noFindings": "Keine Befunde",
+    "topCalls": {
+      "turn": "Runde/Schritt",
+      "reason": "Grund"
+    },
+    "noCalls": "Keine Aufrufe",
+    "suggestions": "Empfehlungen",
+    "noSuggestions": "Keine Empfehlungen",
+    "baselineTitle": "Baseline",
+    "topCallsTitle": "Teuerste Aufrufe",
+    "auto": {
+      "title": "AUTO vs. manuell",
+      "help": "Token für Eingabe / Ausgabe / Reasoning / Cache-Lesen, Kosten, Erfolgsquote der Aufgaben und durchschnittliche Token je Aufgabe, getrennt nach AUTO- und manuellem Modus. Für die Kosten ist die Preistabelle auf der Einstellungsseite nötig; ohne Preis wird „Preis nicht konfiguriert“ angezeigt.",
+      "historyTitle": "Letzte AUTO-Entscheidungen",
+      "historyHelp": "Die letzten 20 AUTO-Entscheidungen: Sitzung, Runde/Schritt, Aktion, Stufenwechsel, Phase, Gründe und ob sie angewendet wurden. Im reinen Beobachtungsmodus steht in der Spalte „Angewendet“ „Nur aufgezeichnet“.",
+      "globalHint": "Keine Aufgabe ausgewählt: Unten folgt der globale AUTO-Vergleich"
+    }
+  },
+  "settings": {
+    "savedState": "Speicherstatus",
+    "notChanged": "Unverändert",
+    "export": "CSV exportieren",
+    "reset": "Standardwerte wiederherstellen",
+    "resetConfirm": "Alle Einstellungen auf die Standardwerte zurücksetzen?",
+    "section": {
+      "capture": "Erfassung",
+      "analytics": "Analysen",
+      "thresholds": "Schwellenwerte",
+      "prices": "Preise",
+      "data": "Daten",
+      "compression": "Tool-Ausgabe-Cache",
+      "context": "Kontextanalyse",
+      "auto": "AUTO-Reasoning"
+    },
+    "help": {
+      "capture": "Der Schalter für die Erfassung steuert, ob die Nutzung aufgezeichnet wird. Der Beobachtungsmodus hält die Analyse frei von Eingriffen. Das Belegtext-Limit begrenzt, wie viel Text Befunde aufbewahren dürfen.",
+      "analytics": "Jede Analyse kann einzeln deaktiviert werden; danach wird dieser Befundtyp nicht mehr erzeugt.",
+      "thresholds": "Numerische Schwellenwerte für die Prüfungen; Änderungen wirken sofort.",
+      "prices": "Die Preise der vier Kategorien je Anbieter + Modell konfigurieren. Die Einheit ist die Abrechnungseinheit (Standard: 1.000.000 Token). Kosten sind lokale Schätzungen, keine echten Abrechnungen.",
+      "data": "Der Import aus dem Projektions-Cache ist schreibgeschützt und ändert nie Sitzungen. Der CSV-Export enthält ein UTF-8-BOM und eine Absicherung gegen Formelinjektion.",
+      "compression": "Lange Tool-Ergebnisse werden komprimiert und durch eine Zusammenfassung ersetzt, um Kontext-Token zu sparen. Ersetzungen werden ins Sitzungsprotokoll geschrieben (in der Historie sichtbar), während das vollständige Original als lokaler Blob gespeichert bleibt und jederzeit wiederhergestellt werden kann. Der Beobachtungsmodus zeichnet auf und speichert, ohne zu ersetzen, was das Modell sieht. Phase 2 startet standardmäßig im Beobachtungsmodus.",
+      "context": "Nur erkennen, nie umschreiben. Analysiert doppelte Inhalte im aktuellen Kontext und schätzt Einsparungen gegenüber Risiken für den KV-Cache; standardmäßig als Probelauf. Schwellenwerte und Risikofaktor steuern die Entscheidungen zu Kandidaten und Risiko; fehlt ein Preis, schätzt das Cache-Lese-Verhältnis die Risikokosten.",
+      "auto": "AUTO stuft die Aufgabenschwierigkeit nur anhand lokaler Ereignisse ein und ruft dafür nie ein Modell auf. Eine manuelle Stufenwahl beendet AUTO. Die Startstufe darf nur OFF/LOW sein, und es wird jeweils um eine Stufe erhöht; Umgebungsfehler (Pfad, Berechtigung, Abhängigkeit, Netzwerk) führen nie zu einer Erhöhung. Der reine Beobachtungsmodus zeichnet Entscheidungen auf, ohne die Stufe zu wechseln."
+    },
+    "enabled": "Nutzung erfassen",
+    "observeOnly": "Nur beobachten",
+    "alertOnly": "Nur hinweisen",
+    "evidenceTextLimit": "Belegtext-Limit",
+    "analytics": {
+      "repeatedRead": "Datei mehrfach gelesen",
+      "repeatedTool": "Tool mehrfach aufgerufen",
+      "repeatedBuild": "Build wiederholt",
+      "repeatedTest": "Testlauf wiederholt",
+      "repeatedDeploy": "Deployment wiederholt",
+      "confirmationRounds": "Bestätigungsrunden",
+      "repeatedPlan": "Wiederholte Planung",
+      "repeatedSummary": "Wiederholte Zusammenfassung",
+      "stepInflation": "Überhöhte Schrittzahl",
+      "cacheHitDrop": "Sinkende Cache-Trefferquote",
+      "taskCostAnomaly": "Kostenanomalie der Aufgabe"
+    },
+    "thresholds": {
+      "repeatedReadCount": "Anzahl wiederholter Lesezugriffe",
+      "repeatedToolCount": "Anzahl wiederholter Tool-Aufrufe",
+      "repeatedCommandCount": "Anzahl wiederholter Befehle",
+      "confirmationMaxChars": "Max. Zeichen für Bestätigungen",
+      "confirmationRounds": "Bestätigungsrunden",
+      "repeatedTextCount": "Anzahl wiederholter Texte",
+      "inflationFactor": "Faktor für überhöhte Schrittzahl",
+      "simpleEditCallCap": "Aufruflimit für einfache Änderungen",
+      "normalDevCallCap": "Aufruflimit für normale Entwicklung",
+      "cacheDropFactor": "Faktor für Cache-Rückgang",
+      "costAnomalyFactor": "Faktor für Kostenanomalie",
+      "minBaselineSamples": "Mindeststichproben für Baseline"
+    },
+    "auto": {
+      "on": "Aktiviert",
+      "off": "Deaktiviert",
+      "monitorBadge": "Nur beobachten",
+      "enabled": "AUTO-Reasoning aktivieren",
+      "includeSubagents": "Subagent-Sitzungen einbeziehen",
+      "monitorOnly": "Nur beobachten (aufzeichnen, nicht anwenden)",
+      "resetOnNewTurn": "Bei jeder neuen Aufgabe neu einstufen",
+      "initial": "Startstufe",
+      "initialHelp": "Startstufe von AUTO je Aufgabentyp festlegen. Nur OFF/LOW zulässig: Eine Aufgabe startet nie mit HIGH/MAX. Die Startgrenze gilt für alle Typen.",
+      "maxInitial": "Obergrenze der Startstufe",
+      "reasoningFailuresToEscalate": "Reasoning-Fehler bis zur Erhöhung",
+      "filesForComplex": "Dateien für komplexe Aufgabe",
+      "maxStepsWithoutProgress": "Max. Schritte ohne Fortschritt",
+      "maxEscalationsPerTask": "Max. Erhöhungen je Aufgabe"
+    },
+    "price": {
+      "provider": "Anbieter",
+      "model": "Modell",
+      "input": "Preis Cache-Miss",
+      "cacheRead": "Preis Cache-Lesen",
+      "cacheWrite": "Preis Cache-Schreiben",
+      "output": "Ausgabepreis",
+      "currency": "Währung",
+      "unitTokens": "Token pro Einheit",
+      "effectiveAt": "Gültig ab",
+      "actions": "Aktionen",
+      "add": "Preis hinzufügen",
+      "invalid": "Anbieter und Modell sind erforderlich"
+    },
+    "pricesEmpty": "Noch keine Preise – einen Preis hinzufügen, um Kosten zu schätzen",
+    "import": {
+      "button": "Projektions-Cache importieren",
+      "idle": "Nicht importiert",
+      "result": "Import abgeschlossen"
+    },
+    "compression": {
+      "mode": "Modus",
+      "blobs": "Blobs",
+      "usage": "Belegung",
+      "missing": "Fehlend",
+      "statsIdle": "Speicherstatus wird geladen…",
+      "minBytes": "Min. Bytes",
+      "selectiveBytes": "Schwelle für selektive Zusammenfassung",
+      "smartBytes": "Schwelle für intelligente Komprimierung",
+      "maxCacheMB": "Cache-Limit (MB)",
+      "ttlDays": "Aufbewahrungstage",
+      "type": {
+        "text": "Klartext",
+        "build-log": "Build-Protokoll",
+        "test-output": "Testausgabe",
+        "json": "JSON",
+        "xml": "XML",
+        "file-list": "Dateiliste",
+        "zip-list": "ZIP & sonstiger Text"
+      },
+      "verify": "Prüfen",
+      "clear": "Cache leeren",
+      "verifyMissing": "fehlt",
+      "verifyOrphan": "verwaist",
+      "verifyMismatch": "Hash stimmt nicht überein",
+      "clearConfirm": "Gesamten Tool-Ausgabe-Cache leeren? Dies kann nicht rückgängig gemacht werden.",
+      "cleared": "Geleert",
+      "storageIdle": "Nicht geprüft"
+    },
+    "context": {
+      "mode": "Modus",
+      "modeNote": "Nur erkennen, nie umschreiben",
+      "minOccurrences": "Min. Vorkommen",
+      "minSurfaceNodes": "Min. sichtbare Knoten",
+      "maxCandidates": "Max. Kandidaten",
+      "riskFactor": "Risikofaktor",
+      "assumedCacheReadRatio": "Angenommenes Cache-Lese-Verhältnis"
+    }
+  },
+  "cache": {
+    "cards": {
+      "entries": "Gecachte Ergebnisse",
+      "original": "Originalgröße",
+      "compressed": "Komprimierte Größe",
+      "saved": "Geschätzte Ersparnis"
+    },
+    "help": {
+      "entries": "Anzahl aufgezeichneter Rohergebnisse von Tools (wiederholte Aufrufe zählen einzeln; Deduplizierungs-Treffer werden separat gezählt).",
+      "original": "Summe der Originalbytes aller gecachten Tool-Ausgaben.",
+      "compressed": "Summe der tatsächlich auf die Festplatte geschriebenen komprimierten Bytes.",
+      "saved": "Geschätzte Ersparnis = Originalgröße − komprimierte Größe (Bytes und Prozent). Dies schätzt den Speicherplatz, nicht die Abrechnungsersparnis.",
+      "table": "Gecachte Tool-Ausgaben, neueste zuerst. Ein Klick auf eine Zeile zeigt den Originaltext. „Nicht wiederherstellbar“ bedeutet, dass die Blob-Datei bereinigt wurde oder fehlt.",
+      "viewer": "Der Detailbereich liest den lokalen Original-Blob in 8-KB-Schritten und blättert mit Zurück/Weiter. Er ist schreibgeschützt und ändert nie Sitzungen oder Cache-Inhalte."
+    },
+    "dedupe": "Deduplizierungs-Treffer",
+    "missingWarn": "Fehlende Blobs",
+    "filter": {
+      "tool": "Tool",
+      "toolPlaceholder": "Nach Tool-Namen filtern",
+      "recoverable": "Wiederherstellbar",
+      "all": "Alle",
+      "recoverableOnly": "Wiederherstellbar",
+      "notRecoverable": "Nicht wiederherstellbar"
+    },
+    "table": {
+      "tool": "Tool",
+      "original": "Original",
+      "compressed": "Komprimiert",
+      "compression": "Komprimierung",
+      "mode": "Modus",
+      "session": "Sitzung",
+      "time": "Zeit",
+      "recoverable": "Wiederherstellbar"
+    },
+    "mode": {
+      "off": "Aus",
+      "observe": "Beobachten",
+      "on": "Automatisch komprimieren"
+    },
+    "recoverable": {
+      "yes": "Wiederherstellbar",
+      "no": "Nicht wiederherstellbar"
+    },
+    "empty": "Noch keine gecachten Tool-Ausgaben – eine große Tool-Ausgabe wird automatisch aufgezeichnet",
+    "openViewer": "Original öffnen",
+    "viewer": {
+      "title": "Tool-Ausgabe im Original",
+      "blobId": "Blob-ID",
+      "hash": "Hash",
+      "size": "Größe",
+      "type": "Typ",
+      "tool": "Tool",
+      "session": "Sitzung",
+      "time": "Zeit",
+      "summary": "Zusammenfassung",
+      "summaryEmpty": "(Zusammenfassung erscheint nach dem Laden)",
+      "notRecoverable": "Der Original-Blob fehlt oder wurde bereinigt und kann daher nicht angezeigt werden.",
+      "emptyContent": "Dieser Abschnitt enthält keinen anzuzeigenden Inhalt.",
+      "range": "Bereich",
+      "total": "Gesamt",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "close": "Schließen"
+    }
+  },
+  "context": {
+    "sessionLabel": "Sitzung",
+    "sessionDefault": "Zuletzt aktive Sitzung",
+    "refreshAnalysis": "Analyse aktualisieren",
+    "mode": {
+      "off": "Aus",
+      "dry-run": "Nur erkennen (Dry-Run)"
+    },
+    "readOnly": "Schreibgeschützt",
+    "protected": "Geschützt",
+    "cards": {
+      "nodes": "Sichtbare Knoten",
+      "tokens": "Geschätzte Token",
+      "candidates": "Kandidaten",
+      "savings": "Mögliche Ersparnis",
+      "riskyHint": "riskant"
+    },
+    "help": {
+      "page": "Nur erkennen, nie umschreiben. Diese Seite analysiert doppelte Inhalte und KV-Cache-Risiken im aktuellen Kontext und startet standardmäßig als Dry-Run. Das Umschreiben des Kontexts bricht den gecachten Präfix, was meist mehr kostet als die eingesparten Token; deshalb bietet Phase 3 kein automatisches Umschreiben. „Dry-Run-Empfehlungen aufzeichnen“ schreibt Kandidaten nur in lokale Datensätze und berührt nie die Sitzung.",
+      "nodes": "Sichtbare Knoten = Anzahl der Nachrichten oder Segmente im Anforderungskontext (system / developer / user / assistant / tool).",
+      "tokens": "Aus Zeichenzahlen geschätzte Kontext-Token, keine offizielle Abrechnungsgröße.",
+      "candidates": "Entfernbare doppelte Inhaltseinträge; ein contentHash muss den Schwellenwert für Mindestvorkommen erreichen, um zu zählen.",
+      "savings": "Geschätzte Token-Ersparnis, wenn alle Kandidaten entfernt würden; die Zusatzkosten eines ungültig werdenden KV-Caches werden nicht abgezogen.",
+      "composition": "Kontextanteile nach Rolle und Quelle. Geschützte Quellen (system / user / dsh-mnemon …) werden nie zu Entfernungskandidaten.",
+      "candidateTable": "Ein Klick auf eine Kandidatenzeile zeigt, wo der Inhalt vorkommt (Runde / Schritt / seq / Token). Das Risiko-Abzeichen zeigt sicher / riskant / unbekannt samt Grund.",
+      "history": "Verlauf der aufgezeichneten Dry-Run-Empfehlungen. Nur lokale Aufzeichnung; es wird nie etwas umgeschrieben."
+    },
+    "section": {
+      "composition": "Kontextzusammensetzung",
+      "candidates": "Doppelte Kandidaten",
+      "history": "Optimierungsverlauf"
+    },
+    "roleBar": "Nach Rolle",
+    "sources": "Nach Quelle",
+    "role": {
+      "system": "System",
+      "developer": "Entwickler",
+      "user": "Benutzer",
+      "assistant": "Assistent",
+      "tool": "Tool"
+    },
+    "kind": {
+      "tool-result": "Tool-Ergebnis",
+      "file-content": "Dateiinhalt"
+    },
+    "table": {
+      "kind": "Art",
+      "subject": "Gegenstand",
+      "occurrences": "Vorkommen",
+      "removable": "Entfernbar",
+      "risk": "Cache-Risiko",
+      "advice": "Empfehlung"
+    },
+    "risk": {
+      "safe": "Sicher",
+      "risky": "Riskant",
+      "unknown": "Unbekannt"
+    },
+    "advice": {
+      "recommend": "Empfohlen",
+      "avoid": "Nicht empfohlen"
+    },
+    "occ": {
+      "title": "Vorkommen",
+      "riskLine": "Risikogrund",
+      "seq": "Seq.",
+      "turn": "Runde",
+      "step": "Schritt",
+      "role": "Rolle",
+      "source": "Quelle",
+      "tokens": "Token",
+      "bytes": "Bytes",
+      "costLine": "Ersparnis / Zusatzkosten"
+    },
+    "totalRows": "Gesamt",
+    "recordDryRun": "Dry-Run-Empfehlungen aufzeichnen",
+    "recordedNote": "{n} Empfehlungen aufgezeichnet",
+    "emptySession": "Diese Sitzung hat noch keinen analysierbaren Kontext – sende eine Runde und aktualisiere dann.",
+    "emptyCandidates": "Keine entfernbaren Duplikate gefunden",
+    "emptyHistory": "Noch keine Dry-Run-Aufzeichnungen – über die Schaltfläche oben eine anlegen",
+    "emptyComposition": "Noch keine Zusammensetzungsdaten",
+    "verified": "verifiziert",
+    "history": {
+      "time": "Zeit",
+      "type": "Typ",
+      "original": "Original",
+      "optimized": "Optimiert",
+      "savings": "Geschätzte Ersparnis",
+      "cacheImpact": "Cache-Auswirkung",
+      "status": "Status"
+    }
+  },
+  "taskdetail": {
+    "title": "Aufgabendetails",
+    "help": "Dieser Bereich fasst die Kennzahlen der Aufgabe, die neun Zusammenfassungsfelder, die Aggregation von Schreibvorgängen und Befehlen, Befunde und Aufrufdetails zusammen. „Automatisch erzeugt (lokal)“ bedeutet, dass der Text aus einem lokalen Entwurf stammt; mit dem Speichern wird daraus eine bearbeitete Version. Exporte lesen nur lokale Daten.",
+    "openReport": "Kostenanalyse",
+    "close": "Schließen",
+    "notFound": "Aufgabe nicht gefunden oder keine Detaildaten vorhanden",
+    "name": "Aufgabenname",
+    "metrics": {
+      "calls": "Aufrufe",
+      "total": "Token insgesamt",
+      "cost": "Geschätzte Kosten",
+      "duration": "Dauer"
+    },
+    "buckets": {
+      "missInput": "Cache-Miss-Eingabe",
+      "cacheRead": "Cache-Lesen",
+      "cacheWrite": "Cache-Schreiben",
+      "output": "Ausgabe"
+    },
+    "summary": "Aufgabenzusammenfassung",
+    "summaryHelp": "Die neun Zusammenfassungsfelder erfassen Ziel, Ergebnis und nächste Schritte der Aufgabe. Sie bleiben in der lokalen Datenbank und können als JSON/Markdown/CSV exportiert werden; nichts wird ins Sitzungsprotokoll oder ins mnemon geschrieben.",
+    "autoDraft": "Automatisch erzeugt (lokal)",
+    "edited": "Bearbeitet",
+    "unsaved": "Ungespeichert",
+    "savedState": "Gespeichert",
+    "saved": "Zusammenfassung gespeichert",
+    "saveSummary": "Zusammenfassung speichern",
+    "writes": {
+      "tool": "Tool",
+      "target": "Ziel",
+      "command": "Befehl",
+      "count": "Anzahl"
+    },
+    "helpWrites": "Aggregation der von dieser Aufgabe geschriebenen Dateien und ausgeführten Befehle, gruppiert nach Tool und Ziel, zur Prüfung des tatsächlichen Änderungsumfangs.",
+    "toolCalls": "Tool-Aufrufe",
+    "emptyWrites": "Noch keine Datei- oder Befehlsänderungen",
+    "findings": "Befunde",
+    "helpFindings": "Ergebnisse der reinen Leseanalyse für diese Aufgabe (wiederholtes Lesen, wiederholte Builds, überhöhte Schrittzahl, Kostenanomalien …).",
+    "emptyFindings": "Keine Befunde",
+    "calls": "Aufrufe (erste 50)",
+    "helpCalls": "Listet die Modellaufrufe dieser Aufgabe nach Zeit auf, bis zu 50 Zeilen. Die vollständige Liste steht in der Registerkarte „Aufrufe“ mit Filter auf die Aufgabe.",
+    "emptyCalls": "Keine Aufrufe",
+    "export": "Exportieren",
+    "writesTitle": "Schreibvorgänge / Befehle"
+  },
+  "summary": {
+    "task": {
+      "objective": "Ziel",
+      "completed": "Erledigte Arbeit",
+      "decisions": "Wichtige Entscheidungen",
+      "files": "Geänderte Dateien",
+      "apiChanges": "API-Änderungen",
+      "tests": "Testergebnisse",
+      "pending": "Offene Punkte",
+      "nextSteps": "Nächste Schritte",
+      "tokenStats": "Token-Nutzung"
+    }
+  },
+  "projects": {
+    "title": "Projekte",
+    "help": {
+      "list": "Projekte fassen Sitzungen und Aufgaben nach Arbeitsverzeichnis zusammen. Der Zusammenfassungsstatus zeigt, ob eine gespeicherte Version existiert; Entwurfsvorschläge werden lokal erzeugt."
+    },
+    "empty": "Noch keine Projekte – sie erscheinen nach der ersten Unterhaltung",
+    "open": "Projektzusammenfassung öffnen",
+    "table": {
+      "project": "Projektpfad",
+      "sessions": "Sitzungen",
+      "tasks": "Aufgaben",
+      "calls": "Aufrufe",
+      "tokens": "Token",
+      "cost": "Kosten",
+      "lastActivity": "Letzte Aktivität",
+      "summary": "Zusammenfassung"
+    },
+    "summary": {
+      "saved": "Gespeichert",
+      "draft": "Entwurf",
+      "none": "Keine Zusammenfassung"
+    },
+    "editor": {
+      "title": "Projektzusammenfassung",
+      "help": "Die acht Abschnitte der Projektzusammenfassung werden lokal gespeichert, um Projektstand und Einschränkungen festzuhalten. Entwürfe werden lokal erzeugt; beim Speichern einer bearbeiteten Version entsteht eine neue Version mit einer um eins erhöhten Nummer, die den vorherigen Entwurf ersetzt. Nichts wird in mnemon oder ins Sitzungsprotokoll geschrieben.",
+      "close": "Schließen",
+      "save": "Zusammenfassung speichern",
+      "savedNote": "Gespeichert",
+      "draftHint": "Dies sind lokal erzeugte Entwurfsvorschläge; zum Erstellen einer Version speichern",
+      "draftSuggestions": "Entwurfsvorschläge",
+      "applyDraft": "Alle Entwürfe übernehmen",
+      "helpDraft": "Entwurfsvorschläge sind lokaler Referenztext; durch Übernehmen werden die Abschnitte gefüllt, gespeichert werden muss weiterhin."
+    },
+    "section": {
+      "overview": "Überblick",
+      "architecture": "Architektur",
+      "database": "Datenbank",
+      "apis": "Wichtige APIs",
+      "completed": "Abgeschlossene Module",
+      "status": "Aktueller Stand",
+      "pending": "Offene Punkte",
+      "constraints": "Benutzervorgaben"
+    }
+  },
+  "auto": {
+    "help": "AUTO-Reasoning: stuft jede Aufgabe anhand lokaler Signale ein und startet bei OFF/LOW; nur Reasoning-Fehler führen jeweils zu einer Erhöhung um eine Stufe (OFF → LOW → HIGH → MAX), während Umgebungsfehler (Pfad, Berechtigung, Abhängigkeit, Netzwerk) nie zu einer Erhöhung führen. Nur lokale Regeln, keine zusätzlichen Modellaufrufe; eine manuelle Stufenwahl beendet AUTO.",
+    "chipTitle": "AUTO-Status: Die Reasoning-Stufe folgt der Aufgabenschwierigkeit; eine manuelle Stufenwahl beendet AUTO",
+    "mode": {
+      "auto": "AUTO",
+      "manual": "Manuell",
+      "off": "Aus",
+      "unknown": "Unbekannt"
+    },
+    "effort": {
+      "off": "Aus",
+      "low": "Niedrig",
+      "high": "Hoch",
+      "max": "Maximal"
+    },
+    "effortShort": {
+      "off": "Aus",
+      "low": "Niedrig",
+      "high": "Hoch",
+      "max": "Maximal"
+    },
+    "menu": {
+      "aria": "AUTO-Reasoning-Menü öffnen",
+      "title": "AUTO-Reasoning",
+      "groupAuto": "Automatisch",
+      "auto": "AUTO",
+      "autoHint": "Stufe je Aufgabe automatisch wählen; Erhöhung nur bei Reasoning-Fehlern",
+      "manual": "Manuelle Stufe",
+      "decision": "Letzte Entscheidung",
+      "stage": "Phase",
+      "noDecision": "Noch keine Entscheidungen",
+      "unavailable": "AUTO-Dienst ist nicht bereit (Host-Endpunkte deaktiviert)",
+      "working": "Wird verarbeitet…"
+    },
+    "manualFallback": "AUTO wurde beendet, aber der offizielle Stufeneintrag ist nicht verfügbar; bitte die Stufe im Modellauswahlfeld bestätigen.",
+    "manualFailed": "Das Beenden von AUTO ist fehlgeschlagen und der offizielle Stufeneintrag ist nicht verfügbar; bitte den Dienststatus prüfen.",
+    "estimated": "Geschätzt",
+    "kpi": {
+      "saved": "Gespart",
+      "extra": "Mehrverbrauch",
+      "savedVsManual": "Gespart vs. manuell",
+      "extraVsManual": "Mehr vs. manuell",
+      "autoManual": "AUTO / manuell",
+      "savedHint": "Manuell − AUTO; positiv bedeutet, AUTO spart",
+      "savedHelp": "Unterschied bei den durchschnittlichen Token je Aufgabe (manuell − AUTO); positiv bedeutet, AUTO spart.",
+      "noBaseline": "Keine Baseline"
+    },
+    "unavailable": "AUTO-Daten sind nicht bereit: Die Host-Endpunkte /auto/* sind noch nicht aktiviert.",
+    "action": {
+      "classify": "Einstufen",
+      "escalate": "Erhöhen",
+      "hold": "Halten",
+      "reset": "Zurücksetzen",
+      "manual-exit": "Manuell beenden",
+      "skip": "Überspringen"
+    },
+    "compare": {
+      "title": "AUTO vs. manuell",
+      "metric": "Kennzahl",
+      "tasks": "Aufgaben",
+      "calls": "Aufrufe",
+      "inputTokens": "Cache-Miss-Eingabe",
+      "cacheReadTokens": "Cache-Lesen",
+      "outputTokens": "Ausgabe",
+      "reasoningTokens": "Reasoning-Token",
+      "reasoningNote": "Reasoning-Token: Wenn verfügbar, den API-Wert verwenden; andernfalls aus Reasoning-Inhaltsblöcken schätzen und als geschätzt kennzeichnen.",
+      "estimatedSuffix": "(geschätzt)",
+      "estimatedTitle": "Geschätzter Wert: Die API hat keine Reasoning-Token zurückgegeben, daher aus Reasoning-Inhaltsblöcken geschätzt (kein API-Wert).",
+      "groupUsage": "Nutzung",
+      "groupEfficiency": "Effizienz",
+      "totalHelp": "Vergleich der Token insgesamt zwischen AUTO und manuell. Die AUTO-Spalte trägt ein Abzeichen „Geschätzt“, wenn geschätzte Reasoning-Token enthalten sind.",
+      "callsHelp": "Anzahl der Aufrufe. Eine AUTO-Aufgabe kann mehrere Aufrufe umfassen, daher weicht dies von der Aufgabenanzahl ab.",
+      "successHint": "Abgeschlossen ÷ alle Runden",
+      "tableTitle": "Kennzahlen",
+      "totalTokens": "Token insgesamt",
+      "cost": "Geschätzte Kosten",
+      "successRate": "Erfolgsquote der Aufgaben",
+      "avgTokensPerTask": "Ø Token / Aufgabe",
+      "effortDistribution": "Verteilung der Reasoning-Stufen",
+      "noEffort": "Noch keine Daten zu Reasoning-Stufen",
+      "estimates": "Enthält Schätzwerte",
+      "decisionsUnit": "Entscheidungen",
+      "escalationsUnit": "Erhöhungen"
+    },
+    "history": {
+      "empty": "Noch keine AUTO-Entscheidungen",
+      "time": "Zeit",
+      "session": "Sitzung",
+      "task": "Aufgabe",
+      "action": "Aktion",
+      "effort": "Stufe",
+      "stage": "Phase",
+      "reason": "Grund",
+      "applied": "Angewendet",
+      "appliedYes": "Angewendet",
+      "appliedNo": "Nur aufgezeichnet"
+    }
+  },
+  "live.today": "Heute",
+  "live.session": "Sitzung",
+  "live.saved": "Gespart (geschätzt)",
+  "live.savedCost": "Gesparte Kosten",
+  "live.priceUnset": "Preis nicht festgelegt",
+  "live.loadReference": "Referenzpreise laden",
+  "live.referenceNone": "Kein passender Referenzpreis – bitte manuell in den Einstellungen festlegen",
+  "live.hide": "Live-Leiste ausblenden",
+  "live.hint": "Token-Manager-Panel öffnen",
+  "live.loading": "…",
+  "live.calls": "Aufrufe",
+  "live.sessionTokens": "Sitzung",
+  "live.context": "Kontext",
+  "live.ofWindow": "des Fensters",
+  "live.compressMarker": "Komprimierungslinie (nur Hinweis): Dieses Plugin kürzt nie den Verlauf",
+  "live.show": "Nutzungsleiste anzeigen",
+  "auto.labelTagTitle": "AUTO wählt die Reasoning-Stufe",
+  "brand": {
+    "zhName": "智控引擎",
+    "enName": "ControlX",
+    "tagline": "KI-Engine zur Ressourcenoptimierung",
+    "slogan": "KI klüger arbeiten lassen, nicht härter."
+  },
+  "overview.scopeNote": "Der Geltungsbereich gilt nur für die abgeleitete Zeile; laufende Summen bleiben sichtbar",
+  "overview.trend.expand": "Ausklappen",
+  "overview.trend.collapse": "Einklappen",
+  "auto.inline.title": "AUTO: Reasoning-Stufe nach Aufgabenschwierigkeit wählen (manuelle Stufen OFF/LOW/HIGH/MAX bleiben im Menü)",
+  "live.savedShort": "Gespart",
+  "live.balance": "Guthaben",
+  "live.metric.input": "Eingabe",
+  "live.metric.compressed": "Gespart",
+  "live.metric.cacheHit": "Cache",
+  "live.metric.billable": "Abrechenbar",
+  "live.metric.context": "Kontext",
+  "live.noData": "Keine Daten",
+  "live.zero": "0",
+  "live.hint.input": "Summe der Eingabe-Token aller echten Anfragen in dieser Sitzung (inkl. Subagenten) aus der Nutzungsmeldung des Anbieters.",
+  "live.hint.compressed": "Durch Tool-Ergebniskomprimierung entfernte Token, die tatsächlich auf Modellanfragen angewendet wurde (offizieller Schätzer).",
+  "live.hint.cacheHit": "Vom Anbieter gemeldete Cache-Treffer-Eingabe-Token (cache_read_input_tokens); ohne Angabe werden keine Daten angezeigt.",
+  "live.hint.billable": "Eingabe-Token zum Vollpreis = ungecachte Eingabe + Cache-Schreiben; Cache-Lesen wird separat zu einem niedrigeren Satz abgerechnet.",
+  "live.hint.context": "Kontext-Token, die die nächste Anfrage senden wird, lokal mit dem offiziellen tokenMeter-Schätzer berechnet.",
+  "benefit.unavailable": "Nutzen-Schätzung nicht verfügbar (Statistikdienst nicht bereit)",
+  "budget": {
+    "title": "Budget",
+    "help": "Ein Token- oder Kostenlimit festlegen. ControlX prüft vor der nächsten Modellanfrage und pausiert den Schritt am Budgetwächter, damit du entscheidest. Kosten werden lokal anhand der Preistabelle geschätzt, nicht aus einer Anbieterabrechnung.",
+    "status": {
+      "off": "Aus",
+      "unset": "Kein Limit",
+      "ok": "OK",
+      "warn": "Warnung",
+      "gate": "Budgetwächter",
+      "unavailable": "Nicht verfügbar"
+    },
+    "scope": {
+      "day": "heute",
+      "session": "diese Sitzung",
+      "task": "diese Aufgabe"
+    },
+    "unit": {
+      "tokens": "Token (M)",
+      "money": "Geldbetrag"
+    },
+    "todayLimit": "Budget heute",
+    "todayUsed": "Heute verbraucht",
+    "todayRemaining": "Heute verbleibend",
+    "nextEstimate": "Schätzung nächste Anfrage",
+    "nextEstimateHelp": "Die Eingabe nutzt den aktuellen Kontext oder die letzte Nutzung; die Ausgabe nutzt den p50–p80-Verlauf desselben Modells und Aufgabentyps. Bei weniger als 3 gültigen Stichproben wird — angezeigt. Es wird kein externes Modell aufgerufen.",
+    "progress": "Budgetverbrauch",
+    "progressHelp": "Heute wird um Mitternacht Ortszeit zurückgesetzt; diese Sitzung enthält Subagenten; die Aufgabe behält ihre Zuordnung nach Pause und Fortsetzung am Budgetwächter. Jeder Geltungsbereich, der sein Limit erreicht, greift.",
+    "unlimited": "Unbegrenzt",
+    "unavailable": "Nicht verfügbar",
+    "line80": "80%-Warnung",
+    "line100": "100%-Wächter",
+    "used": "Verbraucht",
+    "remaining": "Verbleibend",
+    "estimate": {
+      "input": "Eingabe",
+      "output": "Ausgabe",
+      "range": "Nächste Anfrage",
+      "samples": "Stichproben",
+      "source": "Quelle",
+      "estimated": "Schätzung",
+      "unavailable": "Schätzung nicht verfügbar",
+      "reason": {
+        "insufficient_samples": "Weniger als 3 gültige Stichproben",
+        "no_model": "Noch kein Modellaufruf aufgezeichnet",
+        "no_input": "Noch keine Kontextdaten",
+        "price_unavailable": "Preistabelle ist unvollständig",
+        "no_session": "Noch keine Sitzung",
+        "samples_unavailable": "Verlauf nicht verfügbar",
+        "disabled": "Schätzung ist deaktiviert"
+      }
+    },
+    "source": {
+      "same_model_same_task": "Gleiches Modell · gleicher Aufgabentyp",
+      "same_model_fallback": "Gleiches Modell · andere Aufgaben"
+    },
+    "estimatedNotice": "Lokale Schätzung, keine Anbieterabrechnung",
+    "priceIncomplete": "Geldbudget nicht verfügbar: Die Preistabelle ist unvollständig. Preise ergänzen oder auf Token-Budget umstellen.",
+    "lastError": "Budgetprüfung fehlgeschlagen; die ursprüngliche Aufgabe läuft weiter. Der Budgetschutz ist vorübergehend nicht verfügbar.",
+    "events": "Budgetereignisse",
+    "eventsHelp": "Nur lokal gespeichert, auf die letzten 1000 Zeilen begrenzt. Warnungen, Wächter, Entscheidungen und Einstellungsänderungen werden aufgezeichnet.",
+    "eventsEmpty": "Noch keine Budgetereignisse",
+    "eventsHeader": {
+      "time": "Zeit",
+      "event": "Ereignis",
+      "detail": "Aktion"
+    },
+    "event": {
+      "warn": "80%-Warnung",
+      "gate": "Wächter wartet",
+      "pause": "Aufgabe pausiert",
+      "downgrade": "Eine Stufe niedriger fortsetzen",
+      "continue_once": "Einmal fortsetzen",
+      "over_limit": "Tatsächliche Überschreitung",
+      "budget_changed": "Budget geändert",
+      "check_error": "Fehler bei Budgetprüfung"
+    },
+    "settings": "Budgeteinstellungen",
+    "settingsHelp": "Der Budgetwächter ist standardmäßig aus; wenn er aus ist, gilt sofort wieder das Verhalten von 1.4.0. Token-Budgets benötigen keine Preise; Geldbudgets erfordern vollständige Preise. Leer bedeutet unbegrenzt für diesen Geltungsbereich.",
+    "enable": "Budget aktivieren",
+    "unitLabel": "Budgeteinheit",
+    "unitHelp": "Token nutzen bestehende Nutzungssummen, eingegeben in M (1 = 1M); die Anzeige skaliert automatisch mit K / M / B. Geldbeträge verwenden die aktuelle Preistabelle. Eine Einheit wählen; sie werden nie gemischt.",
+    "limit": {
+      "day": "Tageslimit",
+      "session": "Limit für aktuelle Sitzung",
+      "task": "Limit für aktuelle Aufgabe"
+    },
+    "limitHelp": "Jeder Geltungsbereich kann leer bleiben. Zum Aktivieren des Budgetwächters ist mindestens ein Limit erforderlich; leer ist nicht null.",
+    "warnEnabled": "80%-Warnung",
+    "estimateEnabled": "Schätzung der nächsten Anfrage",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "reset": "Standardwerte wiederherstellen",
+    "resetDone": "Standardwerte wiederhergestellt",
+    "savedOk": "Gespeichert",
+    "error": {
+      "noLimit": "Vor dem Aktivieren des Budgetwächters mindestens ein Budgetlimit festlegen",
+      "invalidNumber": "Ein Budgetlimit muss eine Zahl größer oder gleich 0 oder leer sein",
+      "invalid": "Ungültige Budgeteinstellungen",
+      "save": "Budgeteinstellungen konnten nicht gespeichert werden",
+      "load": "Budgetdaten konnten nicht geladen werden"
+    },
+    "gate": {
+      "title": "Der nächste Schritt würde das Budget für {scope} überschreiten",
+      "used": "Verbraucht",
+      "limit": "Limit",
+      "remaining": "Verbleibend",
+      "estimate": "Schätzung für diesen Schritt",
+      "reserved": "Gleichzeitige Anfragen haben {amount} reserviert",
+      "pause": "Aufgabe pausieren",
+      "pauseHint": "Die nächste Modellanfrage stoppen; keine automatische Fortsetzung",
+      "downgrade": "Eine Stufe niedriger fortsetzen",
+      "downgradeHint": "Nur AUTO-Aufgaben; {from} → {to}, nur für den nächsten Schritt",
+      "once": "Einmal fortsetzen",
+      "onceHint": "Nur diese Anfrage zulassen; vor der nächsten erneut prüfen",
+      "later": "Schließen und später entscheiden",
+      "resumeUnavailable": "Diese Sitzung kann nicht automatisch fortgesetzt werden: pausieren und dann manuell erneut senden.",
+      "actionFailed": "Aktion fehlgeschlagen: {message}",
+      "resumedOnce": "Einmal zugelassen; das Budget wird vor dem nächsten Schritt erneut geprüft",
+      "resumedDowngrade": "Für den nächsten Schritt um eine Stufe gesenkt; AUTO stellt danach seine Reasoning-Stufe wieder her",
+      "paused": "Pausiert; für den nächsten Schritt wird keine Modellanfrage gesendet",
+      "close": "Schließen"
+    },
+    "usage": {
+      "title": "Nutzungsdetails der Sitzung",
+      "total": "Offizielle Sitzungs-Token",
+      "input": "Kumulierte Eingabe",
+      "cacheHit": "Cache-Treffer",
+      "billable": "Abrechenbare Eingabe",
+      "output": "Ausgabe",
+      "compressed": "Durch Komprimierung gespart",
+      "context": "Aktueller Kontext"
+    },
+    "usageHelp": "Offizielle Summen der Sitzungsprojektion, dieselbe Quelle wie die untere Leiste: offizielle Sitzungs-Token = kumulierte Eingabe (ungecacht + Cache-Lesen + Cache-Schreiben) + Ausgabe.",
+    "topbar": {
+      "day": "Budget heute",
+      "session": "Sitzungsbudget",
+      "task": "Aufgabenbudget"
+    }
+  },
+  "live.peak": "Spitze",
+  "live.offpeak": "Nebenzeit",
+  "live.periodHelp": "DeepSeek rechnet Spitzenzeiten nach Pekinger Zeit ab: werktags 09:00–12:00 und 14:00–18:00 Uhr (= UTC 01:00–04:00 / 06:00–10:00); alles andere sind Nebenzeit.",
+  "live.toggle": "Nutzungsdetails ein- oder ausklappen",
+  "detour.title": "Umwegschutz",
+  "detour.enable": "Umwegschutz aktivieren",
+  "detour.status.off": "Aus",
+  "detour.status.ok": "Normal",
+  "detour.status.warn": "Warnung",
+  "detour.status.gate": "Blockiert",
+  "detour.steps": "Schritte in dieser Runde",
+  "detour.idle": "Kein Fortschritt",
+  "detour.repeat": "Wiederholte Aktion",
+  "detour.turn": "Runde",
+  "detour.limitSteps": "Schrittlimit",
+  "detour.limitIdle": "Limit ohne Fortschritt",
+  "detour.limitRepeat": "Wiederholungslimit",
+  "detour.warn": "Warnen",
+  "detour.gate": "Blockieren",
+  "detour.savedOk": "Gespeichert",
+  "detour.reason.step_budget": "Schrittbudget überschritten",
+  "detour.reason.no_progress": "Kein Fortschritt",
+  "detour.reason.repeated_action": "Wiederholte Aktion",
+  "detour.gate.title": "Umweg erkannt",
+  "detour.gate.steps": "Schritte in dieser Runde",
+  "detour.gate.pause": "Aufgabe pausieren",
+  "detour.gate.once": "Einmal fortsetzen",
+  "overviewPage": {
+    "usageHelp": "{label} = ungecachte Eingabe {input} + Cache-Lesen {cache} + Ausgabe {output} = {total} (gleiche Grundlage wie die offizielle Sitzungsnutzung)",
+    "unknownDirectory": "Unbekanntes Verzeichnis",
+    "tip": {
+      "tokens": "{date}: {value}",
+      "call": "{date}: {value} Aufrufe"
+    },
+    "sessionWithLabel": "Diese Sitzung · {label}",
+    "currentSessionFallback": "die auf dieser Seite angezeigte Sitzung",
+    "help": {
+      "sessionUsage": "Token-Nutzung dieser Sitzung ({name})",
+      "taskUsage": "Token-Nutzung dieser Aufgabe",
+      "todayUsage": "Token-Nutzung heute",
+      "allTimeUsage": "Token-Nutzung über den gesamten Verlauf",
+      "cacheHitRate": "Cache-Lesen ÷ (Cache-Lesen + ungecachte Eingabe); entspricht dem Prozentsatz in der offiziellen Statusleiste.",
+      "calls": "Anzahl der Anfragen im aktuellen Geltungsbereich ({range}).",
+      "input": "Offizielle „ungecachte Eingabe“: Token, die tatsächlich ohne Cache-Treffer gesendet wurden.",
+      "cacheRead": "Offizielles „Cache-Lesen“: Eingabe mit Cache-Treffer (günstig, zählt aber zur Token-Nutzung).",
+      "output": "Offizielle „Ausgabe“: vom Modell erzeugte Token.",
+      "cost": "Anhand der Preistabelle in den Einstellungen geschätzt, keine Live-Abrechnung; wenn kein Preis festgelegt ist, wird „Preis nicht konfiguriert“ angezeigt."
+    },
+    "label": {
+      "allTime": "Gesamter Verlauf",
+      "cacheHitRate": "Cache-Trefferquote",
+      "calls": "Modellaufrufe",
+      "input": "Ungecachte Eingabe",
+      "cacheRead": "Cache-Lesen",
+      "output": "Ausgabe",
+      "cost": "Geschätzte Kosten",
+      "dailyTokens": "Tägliche Token-Nutzung",
+      "dailyCalls": "Tägliche Aufrufe"
+    },
+    "callSuffix": "{value} Aufrufe",
+    "callsSuffix": "{value} Aufrufe",
+    "panel": {
+      "auto": "AUTO-Reasoning",
+      "benefit": "Ersparnisschätzung",
+      "trend": "Tägliche Nutzung",
+      "models": "Modellanteile",
+      "projects": "Projekt-Rangliste",
+      "tasks": "Aufgaben-Rangliste"
+    },
+    "days": {
+      "7": "7 Tage",
+      "30": "30 Tage"
+    },
+    "aria": {
+      "panel": "Übersichtsbereiche",
+      "days": "Tage",
+      "range": "Geltungsbereich"
+    },
+    "trend": {
+      "collapse": "Einklappen",
+      "expand": "Ausklappen"
+    }
+  },
+  "benefitPage": {
+    "scenario": {
+      "conservative": "Konservativ (gemessen)",
+      "neutral": "Neutral (gemessene Ereignisse × gemessene Wiederverwendung)",
+      "optimistic": "Optimistische Obergrenze (einschließlich bytebasierter Schätzungen)"
+    },
+    "basis": {
+      "conservative": "Gemessener Datensatz",
+      "neutral": "Hochrechnung aus gemessenen Datensätzen",
+      "optimistic": "Hochrechnung (mehr Annahmen)"
+    },
+    "real": {
+      "title": "Aktuell gemessene Leistung",
+      "help": "Alle Werte stammen aus usage_records und tool_results dieses Plugins: Verbrauch = ungecachte Eingabe + Cache-Lesen + Ausgabe.\n„Gemessene Komprimierungseinsparung“ zählt nur Tool-Ergebniskomprimierungen mit offiziellen Token-Schätzungen vor und nach der Komprimierung, die tatsächlich wirksam geworden sind (mode=on).",
+      "sessionConsumed": "In dieser Sitzung verbraucht",
+      "sessionConsumedHelp": "Tatsächlicher Verbrauch dieser Sitzung (inkl. Subagenten): {consumed} Token bei {calls} Anfragen.",
+      "realSaved": "Gemessene Komprimierungseinsparung",
+      "compressionEvents": "{count} wirksame Komprimierungen",
+      "realSavedHelp": "Token, die durch gemessene Komprimierungsereignisse in dieser Sitzung eingespart wurden, bei denen vorher und nachher offizielle Token-Schätzungen vorlagen.",
+      "input": "Ungecachte Eingabe",
+      "inputHelp": "Ungecachte Eingabe-Token aus der tatsächlichen API-Nutzung.",
+      "cacheRead": "Cache-Lesen",
+      "cacheReadHelp": "Cache-Lese-Token aus der tatsächlichen API-Nutzung; diese werden abgerechnet und sind keine Einsparung.",
+      "output": "Modellausgabe",
+      "outputHelp": "Ausgabe-Token aus der tatsächlichen API-Nutzung.",
+      "corpusLine": "Gesamtkorpus: {calls} Anfragen / {consumed} Token verbraucht; gemessene Einsparung {saved} Token ({events} Ereignisse);\nzusätzlich {bytesEvents} alte, rein bytebasierte Komprimierungen ({bytes} B), die nicht in den gemessenen Wert eingehen."
+    },
+    "table": {
+      "scenario": "Szenario",
+      "basis": "Grundlage",
+      "savedPerM": "Einsparung je 1M Verbrauch",
+      "ratio": "Einsparquote",
+      "cost": "Geschätzte Kosteneinsparung"
+    },
+    "money": "CNY {value}",
+    "perMillion": {
+      "title": "Geschätzte Ersparnis je 1 Mio. Token",
+      "help": "Basierend auf 1.000.000 verbrauchten Token werden Einsparungen bei Token und Kosten in drei Szenarien hochgerechnet (Kosten bewertet zum Cache-Lese-Preis von 0,5 CNY je Million Token; eine Schätzung, keine Abrechnung).",
+      "same": "Alle drei Szenarien sind für diese Stichprobe identisch: Die Datenbank enthält nur Ereignisse mit offiziellen Token-Schätzungen vorher und nachher; rein bytebasierte Altkomprimierungen liegen nicht vor.",
+      "factor": "Umrechnungsfaktor: gemessene {ratio} Token/Byte (aus {events} gemessenen Komprimierungsereignissen mit offiziellen Schätzungen)."
+    },
+    "projects": {
+      "title": "Hochgerechnete Kosten und Einsparungen (neutrales Szenario)",
+      "help": "Für die Baseline-Nutzung werden echte lokale Projektstichproben bevorzugt; große SaaS-Projekte haben keine echte Stichprobe und verwenden eine Bandbreiten-Hochrechnung. Einsparungen werden zum Cache-Lese-Preis von 0,5 CNY je Million Token bewertet.",
+      "colScale": "Projektgröße",
+      "colBefore": "Ohne ControlX",
+      "colAfter": "Mit ControlX",
+      "colNeutral": "Einsparung (neutral)",
+      "colOptimistic": "Einsparung (optimistische Obergrenze)",
+      "basisReal": "Gemessene Stichprobe",
+      "basisExtrapolated": "Hochrechnung",
+      "typical": "(typisch {value})",
+      "costSub": "(CNY {value})",
+      "sources": "Quellen: ",
+      "sourceSeparator": "; "
+    }
+  },
+  "apiError": {
+    "INVALID_PARAM": "Ungültiger Parameter",
+    "PAYLOAD_TOO_LARGE": "Anfragetext zu groß",
+    "INVALID_JSON": "Anfragetext ist kein gültiges JSON",
+    "INVALID_BODY": "Ungültiger Anfragetext",
+    "MISSING_PARAM": "Erforderlicher Parameter fehlt",
+    "CACHE_UNAVAILABLE": "Tool-Cache-Dienst nicht verfügbar",
+    "CONTEXT_UNAVAILABLE": "Kontextanalyse-Dienst nicht verfügbar",
+    "TASK_SERVICE_UNAVAILABLE": "Aufgabendienst nicht verfügbar",
+    "PROJECT_SERVICE_UNAVAILABLE": "Projektdienst nicht verfügbar",
+    "INVALID_URL": "Ungültige Anfrage-URL",
+    "AUTO_UNAVAILABLE": "AUTO-Dienst nicht verfügbar",
+    "NOT_FOUND": "Nicht gefunden",
+    "BUDGET_UNAVAILABLE": "Budgetdienst nicht verfügbar",
+    "DETOUR_UNAVAILABLE": "Umwegschutz-Dienst nicht verfügbar",
+    "METHOD_NOT_ALLOWED": "Methode nicht zulässig",
+    "INVALID_RANGE": "Ungültiger Bereich",
+    "BUDGET_NO_LIMIT": "Kein Budgetlimit festgelegt",
+    "BUDGET_SAVE_FAILED": "Budgeteinstellungen konnten nicht gespeichert werden",
+    "DETOUR_SAVE_FAILED": "Umwegschutz-Einstellungen konnten nicht gespeichert werden",
+    "DOWNGRADE_UNAVAILABLE": "Herabstufung nicht verfügbar",
+    "GATE_NOT_FOUND": "Dieser Wächter ist nicht mehr aktiv",
+    "INVALID_ACTION": "Nicht unterstützte Aktion",
+    "INVALID_BUDGET": "Ungültige Budgeteinstellungen",
+    "INVALID_DETOUR": "Ungültige Umwegschutz-Einstellungen",
+    "RESOLVE_FAILED": "Wächterentscheidung fehlgeschlagen",
+    "RESUME_FAILED": "Fortsetzen fehlgeschlagen",
+    "RESUME_UNAVAILABLE": "Fortsetzen nicht verfügbar",
+    "FORBIDDEN": "Zugriff verweigert",
+    "INTERNAL": "Interner Plugin-Fehler",
+    "HTTP_ERROR": "Anfrage fehlgeschlagen (HTTP {status})",
+    "NETWORK": "Netzwerk nicht verfügbar – bitte prüfen, ob der lokale Dienst läuft",
+    "BAD_RESPONSE": "Ungültige Antwort vom Dienst"
+  }
+}

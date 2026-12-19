@@ -2,17 +2,17 @@
 
 本项目遵循“阶段交付 + 版本号”记录方式。首版 `1.0.0` 汇总 Phase 1–6 的交付内容。
 
-## 1.5.2 — 2026-12-19（完整中英双语）
+## 1.5.2 — 2026-12-19（8 种 Harness 界面语言）
 
-### Added — 自动中英双语
-- 全部客户端界面文案接入两份词典 locale/zh.json / locale/en.json；补齐总览、收益估算的 63 处硬编码文案，保留原有 775 个 Key，并新增同 Key 的 overviewPage / benefitPage 文案。
-- 语言自动跟随 Harness：读取公开的 ctx.locale.getLocale().active；zh / zh-CN / zh-TW / zh-HK 使用中文词典，其他语言（en / ja / de / fr / es / ru / pt 等）使用英文词典；getLocale 不可用/抛错或身份未知时回退英文。
+### Added — 自动跟随 Harness 的 8 种界面语言
+- 全部客户端界面文案接入 8 份词典 locale/{zh,en,ja,es,fr,de,ru,pt}.json（每份 890 个 Key，结构一致）；补齐总览、收益估算的 63 处硬编码文案，保留原有 775 个 Key，并新增同 Key 的 overviewPage / benefitPage 文案。
+- 语言自动跟随 Harness：读取公开的 ctx.locale.getLocale().active，按主语言代码映射到 zh / en / ja / es / fr / de / ru / pt（zh-CN、pt-BR 等地区变体随主语言）；未知语言、getLocale 不可用/抛错或身份未知时回退英文。
 - 用 ctx.locale.subscribe() 监听语言变化并可即时重渲染（无语言切换按钮）；宿主 locale 仍优先，缺 Key 时按当前语言 → 英文 → Key 回退。
-- 有稳定错误码的 API 错误（30+ 个 HttpError/预算/AUTO 错误码）加中英文映射；自由生成的服务器文本保留原文。
+- 有稳定错误码的 API 错误（30+ 个 HttpError/预算/AUTO 错误码）加 8 种语言映射；自由生成的服务器文本保留原文。
 
 ### Verified
-- 语言判定、Key 一致性、英文无中文残留、回退、变量替换、API 错误码映射的单测；
-- 该版本共 411 个单元测试通过，typecheck / build 通过。
+- 语言判定（8 种 + 回退）、8 份词典 Key 一致、占位符一致、非英文翻译覆盖、英文无中文残留、回退、变量替换、API 错误码映射的单测；
+- 该版本共 413 个单元测试通过，typecheck / build 通过。
 
 ## 1.5.1 — 2026-12-19（detour guard + AUTO thinking 400 fix）
 

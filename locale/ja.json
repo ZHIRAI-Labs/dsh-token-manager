@@ -1,0 +1,1126 @@
+{
+  "panel": {
+    "label": "ControlX",
+    "title": "ControlX · AI リソース最適化エンジン",
+    "help": "ControlX はトークン使用量を監視し、推論レベルを自動選択し（AUTO）、ツール出力を圧縮・再利用してコストと無駄を分析します。すべてのデータはローカルに保持されます。",
+    "localStatus": "ローカル"
+  },
+  "tabs": {
+    "label": "タブ",
+    "overview": "概要",
+    "calls": "呼び出し",
+    "tasks": "タスク",
+    "report": "コスト分析",
+    "settings": "設定",
+    "cache": "ツールキャッシュ",
+    "context": "コンテキスト分析",
+    "budget": "予算"
+  },
+  "common": {
+    "all": "すべて",
+    "allTasks": "すべてのタスク",
+    "analysisOnly": "読み取り専用",
+    "callsShort": "回",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集",
+    "exportCsv": "CSV をエクスポート",
+    "help": "ヘルプ",
+    "loading": "読み込み中…",
+    "next": "次へ",
+    "noPrice": "価格未設定",
+    "prev": "前へ",
+    "refresh": "更新",
+    "retry": "再試行",
+    "rows": "行",
+    "save": "保存",
+    "saved": "保存済み",
+    "saving": "保存中…",
+    "sessions": "セッション",
+    "unknown": "不明",
+    "untitled": "無題のタスク"
+  },
+  "error": {
+    "generic": "リクエストに失敗しました。再試行してください",
+    "network": "ネットワークを利用できません。ローカルサービスが実行中か確認してください"
+  },
+  "footer": {
+    "poweredBy": "Powered by ZHIRAI",
+    "copyright": "© 2026 ZHIRAI Technology"
+  },
+  "chart": {
+    "empty": "データはまだありません",
+    "trend": "トークン推移グラフ",
+    "calls": "日別呼び出しグラフ",
+    "share": "割合グラフ"
+  },
+  "overview": {
+    "rangeLabel": "期間",
+    "range": {
+      "today": "今日",
+      "session": "セッション",
+      "task": "タスク",
+      "all": "すべて"
+    },
+    "cards": {
+      "todayTokens": "今日のトークン",
+      "sessionTokens": "セッションのトークン",
+      "taskTokens": "タスクのトークン",
+      "cacheHitRate": "キャッシュヒット率",
+      "missInput": "キャッシュミス入力",
+      "output": "出力トークン",
+      "calls": "呼び出し回数",
+      "cost": "推定コスト",
+      "findings": "検出事項",
+      "allTime": "全期間のトークン"
+    },
+    "help": {
+      "todayTokens": "ローカルの 0 時以降のトークン合計（4 区分の合計）。",
+      "sessionTokens": "アクティブなセッションのトークン合計。セッション ID が指定されない場合は直近のセッションを使用します。",
+      "taskTokens": "直近のターン（自動タスク）のトークン合計。",
+      "cacheHitRate": "キャッシュヒット率 = キャッシュ読み取りトークン ÷（キャッシュ読み取り + キャッシュミス入力）。",
+      "missInput": "キャッシュミス入力トークン：プロンプトキャッシュにヒットしなかった、新たに送信された部分。",
+      "output": "モデルの出力トークン合計。推論トークンは別途記録されます。",
+      "calls": "期間内のモデル呼び出し回数（ターン/ステップごとに重複を除いた確定レコード）。",
+      "cost": "価格表からローカルで推定した値で、実際の請求額ではありません。価格が未設定の場合は 0 ではなく「価格未設定」と表示します。",
+      "findings": "期間内のタスクで検出された事項（重複読み取り、重複ビルド、ステップ数増加、コスト異常など）。",
+      "trend": "日別集計：折れ線はトークン合計、棒は呼び出し回数。7 日と 30 日を切り替えられます。",
+      "rankModels": "モデル別のトークン割合（上位 5 件）。",
+      "rankProjects": "プロジェクト別のトークンランキング。",
+      "rankTasks": "タスク別のトークンランキング。タスクをクリックするとコストレポートを開きます。",
+      "allTime": "全履歴のトークン合計（プロジェクションキャッシュからインポートしたセッションを含む）。"
+    },
+    "trend": {
+      "title": "推移",
+      "tokens": "トークン推移",
+      "calls": "日別呼び出し"
+    },
+    "rank": {
+      "models": "モデル割合",
+      "projects": "プロジェクトランキング",
+      "tasks": "タスクランキング"
+    },
+    "days": {
+      "7": "7 日",
+      "30": "30 日"
+    },
+    "empty": "呼び出しはまだありません。モデル呼び出しを 1 回行うとここにデータが表示されます",
+    "emptyRank": "ランキングデータはまだありません",
+    "importedSessions": "履歴セッション {n} 件をインポートしました",
+    "auto": {
+      "title": "AUTO 推論",
+      "help": "AUTO と手動のトークン／コスト／成功率の比較、および AUTO 判断の推論レベル分布。ホストのエンドポイントが準備できるまで空状態を表示します。"
+    }
+  },
+  "calls": {
+    "filter": {
+      "range": "期間",
+      "model": "モデル",
+      "task": "タスク",
+      "flaggedOnly": "フラグ付きのみ"
+    },
+    "range": {
+      "7": "直近 7 日",
+      "30": "直近 30 日",
+      "all": "すべて",
+      "today": "今日"
+    },
+    "table": {
+      "time": "時刻",
+      "model": "モデル",
+      "task": "タスク",
+      "missInput": "キャッシュミス",
+      "cacheRead": "キャッシュ読み取り",
+      "cacheWrite": "キャッシュ書き込み",
+      "output": "出力",
+      "total": "合計",
+      "cost": "コスト",
+      "duration": "所要時間",
+      "flag": "フラグ"
+    },
+    "flagged": "フラグ付き",
+    "normal": "OK",
+    "empty": "呼び出しはまだ記録されていません。次のモデル呼び出し後に表示されます"
+  },
+  "tasks": {
+    "filter": {
+      "type": "タスク種別",
+      "status": "ステータス"
+    },
+    "table": {
+      "name": "タスク",
+      "project": "プロジェクト",
+      "type": "種別",
+      "status": "ステータス",
+      "calls": "呼び出し",
+      "missInput": "キャッシュミス",
+      "cacheRead": "キャッシュ読み取り",
+      "cacheWrite": "キャッシュ書き込み",
+      "output": "出力",
+      "total": "合計",
+      "cost": "コスト",
+      "findings": "検出事項",
+      "started": "開始",
+      "select": "選択"
+    },
+    "empty": "タスクはまだありません。会話のターンを作成すると自動的に作成されます",
+    "help": {
+      "subview": "タスクとプロジェクトは同じタブ内の 2 つのサブビューです。タスクはターンごとに作成され、プロジェクトは作業ディレクトリごとに集計されます。サブビューを切り替えても上位 7 つのタブは変わりません。",
+      "create": "タスクを手動で作成します。名前は必須で、種別により比較するベースラインが決まり、セッションは既定で直近のアクティブなセッションになります。",
+      "merge": "マージすると選択したタスクが 1 つにまとめられ、呼び出しとコストの統計も統合されます。同じセッションのタスクのみマージできます。"
+    },
+    "subview": {
+      "tasks": "タスク",
+      "projects": "プロジェクト"
+    },
+    "newTask": "新規タスク",
+    "newTaskTitle": "新規タスク",
+    "newTaskName": "タスク名",
+    "newTaskType": "タスク種別",
+    "newTaskSession": "セッション",
+    "newTaskCreate": "作成",
+    "created": "タスクを作成しました",
+    "merge": "マージ",
+    "mergeTitle": "タスクをマージ",
+    "mergeName": "マージ後の名前",
+    "mergeConfirm": "マージ",
+    "mergeSelected": "選択したタスク",
+    "mergeHint": "同じセッションのタスクを 2 つ以上選択してマージしてください",
+    "merged": "マージしました",
+    "exportReport": "レポートをエクスポート",
+    "selectOneForExport": "エクスポートする前にタスクを 1 つだけ選択してください",
+    "nameEmpty": "名前は必須です",
+    "openDetail": "タスクの詳細を開く",
+    "subviewLabel": "サブビュー",
+    "helpList": "タスクはターンごとに作成されます。種別とステータスは表内で直接編集でき、行をクリックすると詳細ドロワーが開きます。タスクを選択してマージやレポートのエクスポートができます。"
+  },
+  "status": {
+    "pending": "保留中",
+    "running": "実行中",
+    "completed": "完了",
+    "paused": "一時停止",
+    "failed": "失敗"
+  },
+  "type": {
+    "simple-edit": "簡単な編集",
+    "normal-dev": "通常の開発",
+    "complex-dev": "複雑な開発",
+    "troubleshoot": "トラブルシューティング",
+    "project-analysis": "プロジェクト分析"
+  },
+  "finding": {
+    "repeated_read": "同じファイルの重複読み取り",
+    "repeated_tool": "同じツール呼び出しの重複",
+    "repeated_build": "ビルドの重複実行",
+    "repeated_test": "テストの重複実行",
+    "repeated_deploy": "デプロイの重複実行",
+    "confirmation_rounds": "追加の確認ラウンドの可能性",
+    "repeated_plan": "計画の重複の可能性",
+    "repeated_summary": "要約の重複の可能性",
+    "step_inflation": "ステップ数がベースラインを超過",
+    "cache_hit_drop": "キャッシュヒット率が低下",
+    "task_cost_anomaly": "タスクコストの異常"
+  },
+  "severity": {
+    "info": "情報",
+    "warn": "警告",
+    "high": "高"
+  },
+  "report": {
+    "taskLabel": "タスク",
+    "pickTask": "タスクを選択",
+    "empty": "上でタスクを選択するとコストレポートが表示されます",
+    "notFound": "このタスクにはコストデータがありません",
+    "metrics": {
+      "calls": "呼び出し回数",
+      "tokens": "合計トークン",
+      "cost": "推定コスト",
+      "duration": "所要時間",
+      "steps": "モデルステップ",
+      "toolCalls": "ツール呼び出し"
+    },
+    "percentile": {
+      "calls": "呼び出しのパーセンタイル",
+      "tokens": "トークンのパーセンタイル"
+    },
+    "help": {
+      "percentile": "同じタスク種別のベースラインに対するパーセンタイル（0–100、高いほど高コスト）。サンプルが少ない場合は空になります。",
+      "baseline": "同じプロジェクト・同じタスク種別の完了済みタスクの中間値と p80。サンプルが 5 件未満の場合は結論を示しません。",
+      "findings": "読み取り専用の分析結果：重複読み取り、重複ビルド/テスト、ステップ増加、キャッシュ低下、コスト異常など。各チェックは設定で個別に無効化できます。",
+      "topCalls": "このタスクでコストが最も高いモデル呼び出しとその理由（大きな入力／低いキャッシュヒット率／大きな出力／リトライ）。",
+      "suggestions": "提案のみで、自動実行は一切しません。フェーズ 1 では介入を行いません。"
+    },
+    "baseline": {
+      "metric": "指標",
+      "median": "中央値",
+      "p80": "p80",
+      "samples": "サンプル数"
+    },
+    "baselineInsufficient": "ベースラインを判断するにはサンプルが不足しています",
+    "baselineInsufficientShort": "サンプル不足",
+    "interference": "同時実行による干渉",
+    "findings": "検出事項",
+    "noFindings": "検出事項なし",
+    "topCalls": {
+      "turn": "ターン/ステップ",
+      "reason": "理由"
+    },
+    "noCalls": "呼び出しなし",
+    "suggestions": "提案",
+    "noSuggestions": "提案なし",
+    "baselineTitle": "ベースライン",
+    "topCallsTitle": "高コストの呼び出し",
+    "auto": {
+      "title": "AUTO と手動の比較",
+      "help": "入力／出力／推論／キャッシュ読み取りのトークン、コスト、タスク成功率、1 タスクあたりの平均トークンを、AUTO または手動モードのどちらで実行されたかで分類して比較します。コストには設定ページの価格表が必要で、価格がない場合は「価格未設定」と表示します。",
+      "historyTitle": "最近の AUTO 判断",
+      "historyHelp": "直近 20 件の AUTO 判断：セッション、ターン/ステップ、アクション、推論レベルの変更、段階、理由、適用されたかどうか。監視のみのモードでは適用済みが「記録のみ」と表示されます。",
+      "globalHint": "タスク未選択：以下は AUTO の全体比較です"
+    }
+  },
+  "settings": {
+    "savedState": "保存状態",
+    "notChanged": "変更なし",
+    "export": "CSV をエクスポート",
+    "reset": "既定値に戻す",
+    "resetConfirm": "すべての設定を既定値に戻しますか？",
+    "section": {
+      "capture": "取得",
+      "analytics": "分析",
+      "thresholds": "しきい値",
+      "prices": "価格",
+      "data": "データ",
+      "compression": "ツール出力キャッシュ",
+      "context": "コンテキスト分析",
+      "auto": "AUTO 推論"
+    },
+    "help": {
+      "capture": "取得スイッチは使用量を記録するかどうかを制御します。監視のみでは分析が介入しません。証拠テキストの上限は検出事項が保持できるテキスト量を制限します。",
+      "analytics": "各分析は個別に無効化できます。無効にするとその種別の検出事項は生成されなくなります。",
+      "thresholds": "チェックに使う数値しきい値。変更はすぐに適用されます。",
+      "prices": "プロバイダー + モデルごとに 4 区分の単価を設定します。単位は課金単位（既定は 1,000,000 トークン）。コストはローカル推定であり、実際の請求額ではありません。",
+      "data": "プロジェクションキャッシュのインポートは読み取り専用で、セッションを変更しません。CSV エクスポートには UTF-8 BOM と数式インジェクションのエスケープが含まれます。",
+      "compression": "長いツール結果を要約に圧縮して置き換え、コンテキストのトークンを節約します。置換はセッションログに書き込まれ（履歴で確認可能）、元の全文はローカルの blob に保持され、いつでも復元できます。監視モードでは記録・保存のみ行い、モデルに見える内容は置き換えません。フェーズ 2 の既定は監視モードです。",
+      "context": "検出のみで、書き換えはしません。現在のコンテキスト内の重複コンテンツを分析し、KV キャッシュのリスクと比較して削減量を見積もります。既定はドライランです。しきい値とリスク係数で候補とリスクを判定し、価格が未設定の場合はキャッシュ読み取り比率でリスクコストを推定します。",
+      "auto": "AUTO はローカルのイベントのみからタスク難易度を分類し、そのためにモデルを呼び出すことはありません。手動でレベルを選ぶと AUTO を終了します。初期レベルは OFF/LOW のみで、引き上げは 1 段階ずつ。環境に起因する失敗（パス、権限、依存関係、ネットワーク）では引き上げません。監視のみのモードは判断を記録するだけで、レベルを切り替えません。"
+    },
+    "enabled": "使用量を取得",
+    "observeOnly": "監視のみ",
+    "alertOnly": "警告のみ",
+    "evidenceTextLimit": "証拠テキストの上限",
+    "analytics": {
+      "repeatedRead": "同じファイルの重複読み取り",
+      "repeatedTool": "同じツール呼び出しの重複",
+      "repeatedBuild": "ビルドの重複実行",
+      "repeatedTest": "テストの重複実行",
+      "repeatedDeploy": "デプロイの重複実行",
+      "confirmationRounds": "確認ラウンド",
+      "repeatedPlan": "計画の重複",
+      "repeatedSummary": "要約の重複",
+      "stepInflation": "ステップ数の増加",
+      "cacheHitDrop": "キャッシュヒット率の低下",
+      "taskCostAnomaly": "タスクコストの異常"
+    },
+    "thresholds": {
+      "repeatedReadCount": "重複読み取り回数",
+      "repeatedToolCount": "重複ツール呼び出し回数",
+      "repeatedCommandCount": "重複コマンド回数",
+      "confirmationMaxChars": "確認の最大文字数",
+      "confirmationRounds": "確認ラウンド数",
+      "repeatedTextCount": "重複テキスト回数",
+      "inflationFactor": "増加係数",
+      "simpleEditCallCap": "簡単な編集の呼び出し上限",
+      "normalDevCallCap": "通常開発の呼び出し上限",
+      "cacheDropFactor": "キャッシュ低下係数",
+      "costAnomalyFactor": "コスト異常係数",
+      "minBaselineSamples": "ベースラインの最小サンプル数"
+    },
+    "auto": {
+      "on": "有効",
+      "off": "無効",
+      "monitorBadge": "監視のみ",
+      "enabled": "AUTO 推論を有効にする",
+      "includeSubagents": "サブエージェントのセッションを含める",
+      "monitorOnly": "監視のみ（記録して適用しない）",
+      "resetOnNewTurn": "新しいタスクごとに再分類",
+      "initial": "初期推論レベル",
+      "initialHelp": "タスク種別ごとに AUTO の開始レベルを設定します。OFF/LOW のみ許可され、タスクが HIGH/MAX から開始することはありません。初期上限はすべての種別に適用されます。",
+      "maxInitial": "初期推論レベルの上限",
+      "reasoningFailuresToEscalate": "引き上げる推論失敗回数",
+      "filesForComplex": "複雑なタスクのファイル数",
+      "maxStepsWithoutProgress": "進捗なしの最大ステップ数",
+      "maxEscalationsPerTask": "タスクあたりの最大引き上げ回数"
+    },
+    "price": {
+      "provider": "プロバイダー",
+      "model": "モデル",
+      "input": "キャッシュミス単価",
+      "cacheRead": "キャッシュ読み取り単価",
+      "cacheWrite": "キャッシュ書き込み単価",
+      "output": "出力単価",
+      "currency": "通貨",
+      "unitTokens": "単位トークン数",
+      "effectiveAt": "適用開始",
+      "actions": "操作",
+      "add": "価格を追加",
+      "invalid": "プロバイダーとモデルは必須です"
+    },
+    "pricesEmpty": "価格はまだありません。追加するとコストを推定できます",
+    "import": {
+      "button": "プロジェクションキャッシュをインポート",
+      "idle": "未インポート",
+      "result": "インポート完了"
+    },
+    "compression": {
+      "mode": "モード",
+      "blobs": "Blob",
+      "usage": "使用量",
+      "missing": "欠落",
+      "statsIdle": "ストレージ状態を読み込み中…",
+      "minBytes": "最小バイト数",
+      "selectiveBytes": "選択的要約のしきい値",
+      "smartBytes": "スマート圧縮のしきい値",
+      "maxCacheMB": "キャッシュ上限（MB）",
+      "ttlDays": "保持日数",
+      "type": {
+        "text": "プレーンテキスト",
+        "build-log": "ビルドログ",
+        "test-output": "テスト出力",
+        "json": "JSON",
+        "xml": "XML",
+        "file-list": "ファイル一覧",
+        "zip-list": "ZIP とその他のテキスト"
+      },
+      "verify": "検証",
+      "clear": "キャッシュをクリア",
+      "verifyMissing": "欠落",
+      "verifyOrphan": "孤立",
+      "verifyMismatch": "ハッシュ不一致",
+      "clearConfirm": "ツール出力キャッシュをすべて消去しますか？この操作は元に戻せません。",
+      "cleared": "クリアしました",
+      "storageIdle": "未確認"
+    },
+    "context": {
+      "mode": "モード",
+      "modeNote": "検出のみで、書き換えはしません",
+      "minOccurrences": "最小出現回数",
+      "minSurfaceNodes": "最小サーフェスノード数",
+      "maxCandidates": "最大候補数",
+      "riskFactor": "リスク係数",
+      "assumedCacheReadRatio": "想定キャッシュ読み取り比率"
+    }
+  },
+  "cache": {
+    "cards": {
+      "entries": "キャッシュされた結果",
+      "original": "元のサイズ",
+      "compressed": "圧縮後のサイズ",
+      "saved": "推定削減量"
+    },
+    "help": {
+      "entries": "記録された生のツール出力の件数（重複呼び出しは個別に数え、重複排除ヒットは別途数えます）。",
+      "original": "キャッシュされた各ツール出力の元のバイト数の合計。",
+      "compressed": "ディスクに実際に書き込まれた圧縮後のバイト数の合計。",
+      "saved": "推定削減量 = 元のサイズ − 圧縮後のサイズ（バイト数と割合）。ディスク使用量の推定であり、請求額の削減ではありません。",
+      "table": "キャッシュされたツール出力を新しい順に表示。行をクリックすると元のテキストを表示します。「復元不可」は blob ファイルが削除されたか欠落していることを意味します。",
+      "viewer": "ドロワーはローカルの元 blob を 8 KB ずつ読み込み、前/次でページを切り替えられます。読み取り専用で、セッションやキャッシュの内容は変更しません。"
+    },
+    "dedupe": "重複排除ヒット",
+    "missingWarn": "欠落した blob",
+    "filter": {
+      "tool": "ツール",
+      "toolPlaceholder": "ツール名で絞り込み",
+      "recoverable": "復元可能",
+      "all": "すべて",
+      "recoverableOnly": "復元可能",
+      "notRecoverable": "復元不可"
+    },
+    "table": {
+      "tool": "ツール",
+      "original": "元のサイズ",
+      "compressed": "圧縮後",
+      "compression": "圧縮",
+      "mode": "モード",
+      "session": "セッション",
+      "time": "時刻",
+      "recoverable": "復元可能"
+    },
+    "mode": {
+      "off": "オフ",
+      "observe": "監視",
+      "on": "自動圧縮"
+    },
+    "recoverable": {
+      "yes": "復元可能",
+      "no": "復元不可"
+    },
+    "empty": "キャッシュされたツール出力はまだありません。大きなツール出力が 1 つあると自動的に記録されます",
+    "openViewer": "原文を開く",
+    "viewer": {
+      "title": "ツール出力の原文",
+      "blobId": "Blob ID",
+      "hash": "ハッシュ",
+      "size": "サイズ",
+      "type": "種別",
+      "tool": "ツール",
+      "session": "セッション",
+      "time": "時刻",
+      "summary": "要約",
+      "summaryEmpty": "（内容の読み込み後に要約が表示されます）",
+      "notRecoverable": "元の blob は欠落または削除されたため表示できません。",
+      "emptyContent": "このセグメントに表示できる内容はありません。",
+      "range": "範囲",
+      "total": "合計",
+      "prev": "前へ",
+      "next": "次へ",
+      "close": "閉じる"
+    }
+  },
+  "context": {
+    "sessionLabel": "セッション",
+    "sessionDefault": "直近のアクティブなセッション",
+    "refreshAnalysis": "分析を更新",
+    "mode": {
+      "off": "オフ",
+      "dry-run": "検出のみ（ドライラン）"
+    },
+    "readOnly": "読み取り専用",
+    "protected": "保護対象",
+    "cards": {
+      "nodes": "サーフェスノード",
+      "tokens": "推定トークン",
+      "candidates": "候補",
+      "savings": "削減可能量",
+      "riskyHint": "リスクあり"
+    },
+    "help": {
+      "page": "検出のみで、書き換えはしません。このページは現在のコンテキスト内の重複コンテンツと KV キャッシュのリスクを分析し、既定はドライランです。コンテキストの書き換えはキャッシュされたプレフィックスを壊し、通常は節約したトークンより高くつくため、フェーズ 3 では自動書き換えを提供しません。「ドライランの提案を記録」は候補をローカル記録に書き込むだけで、セッションには触れません。",
+      "nodes": "サーフェスノード = このリクエストのコンテキスト内のメッセージまたはセグメントの数（system / developer / user / assistant / tool）。",
+      "tokens": "文字数から推定したコンテキストトークン。公式の課金値ではありません。",
+      "candidates": "削除可能な重複コンテンツの項目数。contentHash が最小出現回数のしきい値に達したものだけを数えます。",
+      "savings": "すべての候補を削除した場合の推定削減トークン数。KV キャッシュが無効になる追加コストは差し引いていません。",
+      "composition": "ロールとソース別のコンテキスト割合。保護されたソース（system / user / dsh-mnemon など）は削除候補になりません。",
+      "candidateTable": "候補の行をクリックすると、出現箇所（ターン / ステップ / seq / トークン）が展開されます。リスクバッジは safe / risky / unknown と理由を示します。",
+      "history": "記録されたドライランの提案の履歴。ローカル記録のみで、書き換えは一切行いません。"
+    },
+    "section": {
+      "composition": "コンテキスト構成",
+      "candidates": "重複候補",
+      "history": "最適化履歴"
+    },
+    "roleBar": "ロール別",
+    "sources": "ソース別",
+    "role": {
+      "system": "システム",
+      "developer": "開発者",
+      "user": "ユーザー",
+      "assistant": "アシスタント",
+      "tool": "ツール"
+    },
+    "kind": {
+      "tool-result": "ツール結果",
+      "file-content": "ファイル内容"
+    },
+    "table": {
+      "kind": "種別",
+      "subject": "対象",
+      "occurrences": "出現回数",
+      "removable": "削除可能",
+      "risk": "キャッシュリスク",
+      "advice": "アドバイス"
+    },
+    "risk": {
+      "safe": "安全",
+      "risky": "リスクあり",
+      "unknown": "不明"
+    },
+    "advice": {
+      "recommend": "推奨",
+      "avoid": "非推奨"
+    },
+    "occ": {
+      "title": "出現箇所",
+      "riskLine": "リスクの理由",
+      "seq": "seq",
+      "turn": "ターン",
+      "step": "ステップ",
+      "role": "ロール",
+      "source": "ソース",
+      "tokens": "トークン",
+      "bytes": "バイト",
+      "costLine": "削減量 / 追加コスト"
+    },
+    "totalRows": "合計",
+    "recordDryRun": "ドライランの提案を記録",
+    "recordedNote": "{n} 件の提案を記録しました",
+    "emptySession": "このセッションには分析可能なコンテキストがまだありません。ターンを送信してから更新してください",
+    "emptyCandidates": "削除可能な重複は見つかりませんでした",
+    "emptyHistory": "ドライランの記録はまだありません。上のボタンから記録できます",
+    "emptyComposition": "構成データはまだありません",
+    "verified": "検証済み",
+    "history": {
+      "time": "時刻",
+      "type": "種別",
+      "original": "元の値",
+      "optimized": "最適化後",
+      "savings": "推定削減量",
+      "cacheImpact": "キャッシュへの影響",
+      "status": "ステータス"
+    }
+  },
+  "taskdetail": {
+    "title": "タスク詳細",
+    "help": "このドロワーはタスクの指標、9 つの要約項目、書き込み/コマンドの集計、検出事項、呼び出し詳細をまとめます。「自動生成（ローカル）」はローカルの下書き由来のテキストであることを示し、保存すると編集版になります。エクスポートはローカルデータのみを読み取ります。",
+    "openReport": "コスト分析",
+    "close": "閉じる",
+    "notFound": "タスクが見つからないか、詳細データがありません",
+    "name": "タスク名",
+    "metrics": {
+      "calls": "呼び出し回数",
+      "total": "合計トークン",
+      "cost": "推定コスト",
+      "duration": "所要時間"
+    },
+    "buckets": {
+      "missInput": "キャッシュミス入力",
+      "cacheRead": "キャッシュ読み取り",
+      "cacheWrite": "キャッシュ書き込み",
+      "output": "出力"
+    },
+    "summary": "タスク要約",
+    "summaryHelp": "9 つの要約項目はタスクの目的、成果、次の手順を記録するもので、ローカルデータベースに保存され、JSON/Markdown/CSV としてエクスポートできます。セッションログや mnemon には書き込まれません。",
+    "autoDraft": "自動生成（ローカル）",
+    "edited": "編集済み",
+    "unsaved": "未保存",
+    "savedState": "保存済み",
+    "saved": "要約を保存しました",
+    "saveSummary": "要約を保存",
+    "writes": {
+      "tool": "ツール",
+      "target": "対象",
+      "command": "コマンド",
+      "count": "回数"
+    },
+    "helpWrites": "このタスクが書き込んだファイルと実行したコマンドを、ツールと対象ごとに集計し、実際の変更範囲を確認するためのものです。",
+    "toolCalls": "ツール呼び出し",
+    "emptyWrites": "ファイルやコマンドの変更はまだありません",
+    "findings": "検出事項",
+    "helpFindings": "このタスクの読み取り専用の分析結果（重複読み取り、重複ビルド、ステップ増加、コスト異常など）。",
+    "emptyFindings": "検出事項なし",
+    "calls": "呼び出し（先頭 50 件）",
+    "helpCalls": "このタスクのモデル呼び出しを時刻順に最大 50 件表示します。全件は「呼び出し」タブでタスクで絞り込んで確認してください。",
+    "emptyCalls": "呼び出しなし",
+    "export": "エクスポート",
+    "writesTitle": "書き込み / コマンド"
+  },
+  "summary": {
+    "task": {
+      "objective": "目的",
+      "completed": "完了した作業",
+      "decisions": "主な判断",
+      "files": "変更したファイル",
+      "apiChanges": "API の変更",
+      "tests": "テスト結果",
+      "pending": "未完了の項目",
+      "nextSteps": "次の手順",
+      "tokenStats": "トークン使用量"
+    }
+  },
+  "projects": {
+    "title": "プロジェクト",
+    "help": {
+      "list": "プロジェクトは作業ディレクトリごとにセッションとタスクを集計します。要約のステータスは保存済みの要約バージョンがあるかどうかを示し、下書きの提案はローカルで生成されます。"
+    },
+    "empty": "プロジェクトはまだありません。最初の会話の後に表示されます",
+    "open": "プロジェクト要約を開く",
+    "table": {
+      "project": "プロジェクトパス",
+      "sessions": "セッション",
+      "tasks": "タスク",
+      "calls": "呼び出し",
+      "tokens": "トークン",
+      "cost": "コスト",
+      "lastActivity": "最終アクティビティ",
+      "summary": "要約"
+    },
+    "summary": {
+      "saved": "保存済み",
+      "draft": "下書き",
+      "none": "要約なし"
+    },
+    "editor": {
+      "title": "プロジェクト要約",
+      "help": "8 つのプロジェクト要約項目はプロジェクトの状態と制約を記録するためローカルに保存されます。下書きはローカルで生成され、編集版を保存すると番号が 1 つ増えた新しいバージョンが作成され、以前の下書きは置き換えられます。mnemon やセッションログには書き込まれません。",
+      "close": "閉じる",
+      "save": "要約を保存",
+      "savedNote": "保存済み",
+      "draftHint": "これらはローカルで生成された下書きの提案です。保存するとバージョンを作成します",
+      "draftSuggestions": "下書きの提案",
+      "applyDraft": "下書きをすべて適用",
+      "helpDraft": "下書きの提案はローカルの参考テキストです。適用すると各項目に入力されますが、保存は別途必要です。"
+    },
+    "section": {
+      "overview": "概要",
+      "architecture": "アーキテクチャ",
+      "database": "データベース",
+      "apis": "主要 API",
+      "completed": "完了したモジュール",
+      "status": "現在のステータス",
+      "pending": "未完了の項目",
+      "constraints": "ユーザーの制約"
+    }
+  },
+  "auto": {
+    "help": "AUTO 推論：ローカルのシグナルから各タスクを分類し、OFF/LOW から開始します。推論の失敗のみが 1 段階ずつ引き上げられ（OFF → LOW → HIGH → MAX）、環境の失敗（パス、権限、依存関係、ネットワーク）は引き上げません。ローカルルールのみで追加のモデル呼び出しはなく、手動でレベルを選ぶと AUTO を終了します。",
+    "chipTitle": "AUTO の状態：推論レベルはタスク難易度に従います。手動でレベルを選ぶと AUTO を終了します",
+    "mode": {
+      "auto": "AUTO",
+      "manual": "手動",
+      "off": "オフ",
+      "unknown": "不明"
+    },
+    "effort": {
+      "off": "オフ",
+      "low": "低",
+      "high": "高",
+      "max": "最大"
+    },
+    "effortShort": {
+      "off": "オフ",
+      "low": "低",
+      "high": "高",
+      "max": "最大"
+    },
+    "menu": {
+      "aria": "AUTO 推論メニューを開く",
+      "title": "AUTO 推論",
+      "groupAuto": "自動",
+      "auto": "AUTO",
+      "autoHint": "タスクごとにレベルを選び、推論の失敗時のみ引き上げ",
+      "manual": "手動レベル",
+      "decision": "最新の判断",
+      "stage": "段階",
+      "noDecision": "判断はまだありません",
+      "unavailable": "AUTO サービスは準備できていません（ホストのエンドポイントが無効）",
+      "working": "処理中…"
+    },
+    "manualFallback": "AUTO を終了しましたが、公式のレベル選択項目を利用できません。モデル選択でレベルを確認してください。",
+    "manualFailed": "AUTO の終了に失敗し、公式のレベル選択項目も利用できません。サービスの状態を確認してください。",
+    "estimated": "推定",
+    "kpi": {
+      "saved": "削減",
+      "extra": "増加",
+      "savedVsManual": "手動比の削減",
+      "extraVsManual": "手動比の増加",
+      "autoManual": "AUTO / 手動",
+      "savedHint": "手動 − AUTO。正の値は AUTO の削減を示します",
+      "savedHelp": "1 タスクあたりの平均トークン数の差（手動 − AUTO）。正の値は AUTO の削減を示します。",
+      "noBaseline": "ベースラインなし"
+    },
+    "unavailable": "AUTO データは準備できていません：ホストの /auto/* エンドポイントがまだ有効ではありません。",
+    "action": {
+      "classify": "分類",
+      "escalate": "引き上げ",
+      "hold": "維持",
+      "reset": "リセット",
+      "manual-exit": "手動で終了",
+      "skip": "スキップ"
+    },
+    "compare": {
+      "title": "AUTO と手動の比較",
+      "metric": "指標",
+      "tasks": "タスク",
+      "calls": "呼び出し",
+      "inputTokens": "キャッシュミス入力",
+      "cacheReadTokens": "キャッシュ読み取り",
+      "outputTokens": "出力",
+      "reasoningTokens": "推論トークン",
+      "reasoningNote": "推論トークン：API の値が利用できる場合はそれを使用し、ない場合は推論コンテンツブロックから推定して推定値と示します。",
+      "estimatedSuffix": "（推定）",
+      "estimatedTitle": "推定値：API が推論トークンを返さなかったため、推論コンテンツブロックから推定した値です（API の値ではありません）。",
+      "groupUsage": "使用量",
+      "groupEfficiency": "効率",
+      "totalHelp": "AUTO と手動の合計トークン比較。AUTO 列に推定の推論トークンが含まれる場合は「推定」バッジが付きます。",
+      "callsHelp": "呼び出し回数。1 つの AUTO タスクが複数の呼び出しにまたがる場合があるため、タスク数とは異なります。",
+      "successHint": "完了 ÷ 全ターン",
+      "tableTitle": "指標",
+      "totalTokens": "合計トークン",
+      "cost": "推定コスト",
+      "successRate": "タスク成功率",
+      "avgTokensPerTask": "1 タスクあたりの平均トークン",
+      "effortDistribution": "推論レベルの分布",
+      "noEffort": "推論レベルのデータはまだありません",
+      "estimates": "推定値を含む",
+      "decisionsUnit": "件の判断",
+      "escalationsUnit": "回の引き上げ"
+    },
+    "history": {
+      "empty": "AUTO の判断はまだありません",
+      "time": "時刻",
+      "session": "セッション",
+      "task": "タスク",
+      "action": "アクション",
+      "effort": "推論レベル",
+      "stage": "段階",
+      "reason": "理由",
+      "applied": "適用",
+      "appliedYes": "適用済み",
+      "appliedNo": "記録のみ"
+    }
+  },
+  "live.today": "今日",
+  "live.session": "セッション",
+  "live.saved": "削減（推定）",
+  "live.savedCost": "削減コスト",
+  "live.priceUnset": "価格未設定",
+  "live.loadReference": "参考価格を読み込む",
+  "live.referenceNone": "一致する参考価格がありません。設定で手動入力してください",
+  "live.hide": "ライブバーを非表示",
+  "live.hint": "トークンマネージャーパネルを開く",
+  "live.loading": "…",
+  "live.calls": "呼び出し",
+  "live.sessionTokens": "セッション",
+  "live.context": "コンテキスト",
+  "live.ofWindow": "ウィンドウ比",
+  "live.compressMarker": "圧縮ライン（ヒントのみ）：このプラグインは履歴を自動圧縮しません",
+  "live.show": "使用量バーを表示",
+  "auto.labelTagTitle": "AUTO が推論レベルを選択中",
+  "brand": {
+    "zhName": "智控引擎",
+    "enName": "ControlX",
+    "tagline": "AI リソース最適化エンジン",
+    "slogan": "AI をより賢く、効率的に動かす。"
+  },
+  "overview.scopeNote": "範囲は派生した行のみに適用され、累積合計は表示されたままです",
+  "overview.trend.expand": "展開",
+  "overview.trend.collapse": "折りたたむ",
+  "auto.inline.title": "AUTO：タスク難易度に応じて推論レベルを選択（手動の OFF/LOW/HIGH/MAX はメニューに残ります）",
+  "live.savedShort": "削減",
+  "live.balance": "残高",
+  "live.metric.input": "入力",
+  "live.metric.compressed": "削減",
+  "live.metric.cacheHit": "キャッシュ",
+  "live.metric.billable": "課金対象",
+  "live.metric.context": "コンテキスト",
+  "live.noData": "データなし",
+  "live.zero": "0",
+  "live.hint.input": "このセッションのすべての実際のリクエスト（サブエージェントを含む）の入力トークン合計。プロバイダーの使用量から取得。",
+  "live.hint.compressed": "実際にモデルリクエストへ適用されたツール結果の圧縮によって削減されたトークン（公式推定値）。",
+  "live.hint.cacheHit": "プロバイダーが報告したキャッシュヒットの入力トークン（cache_read_input_tokens）。値がない場合はデータなしと表示します。",
+  "live.hint.billable": "全額課金の入力トークン = キャッシュなし入力 + キャッシュ書き込み。キャッシュ読み取りはより低い単価で別途課金されます。",
+  "live.hint.context": "次回のリクエストで送信されるコンテキストトークン。公式の tokenMeter 推定でローカルに算出。",
+  "benefit.unavailable": "効果の推定を利用できません（統計サービスが準備できていません）",
+  "budget": {
+    "title": "予算",
+    "help": "トークンまたは金額の上限を設定します。ControlX は次のモデルリクエストの前に確認し、上限に達するとステップを一時停止して選択を求めます。金額は価格表からローカルで推定した値で、プロバイダーの請求額ではありません。",
+    "status": {
+      "off": "オフ",
+      "unset": "上限なし",
+      "ok": "OK",
+      "warn": "警告",
+      "gate": "予算ガード",
+      "unavailable": "利用不可"
+    },
+    "scope": {
+      "day": "今日",
+      "session": "このセッション",
+      "task": "このタスク"
+    },
+    "unit": {
+      "tokens": "トークン（M）",
+      "money": "金額"
+    },
+    "todayLimit": "今日の予算",
+    "todayUsed": "今日の使用量",
+    "todayRemaining": "今日の残り",
+    "nextEstimate": "次のリクエストの推定",
+    "nextEstimateHelp": "入力は現在のコンテキストまたは最新の使用量を使用し、出力は同じモデルとタスク種別の履歴 p50–p80 を使用します。有効なサンプルが 3 件未満の場合は — と表示します。外部モデルは呼び出しません。",
+    "progress": "予算の使用状況",
+    "progressHelp": "今日はローカルの 0 時にリセット。このセッションはサブエージェントを含みます。タスクは予算停止から再開しても帰属を保持します。いずれかの範囲が上限に達すると適用されます。",
+    "unlimited": "無制限",
+    "unavailable": "利用不可",
+    "line80": "80% 警告",
+    "line100": "100% ガード",
+    "used": "使用済み",
+    "remaining": "残り",
+    "estimate": {
+      "input": "入力",
+      "output": "出力",
+      "range": "次のリクエスト",
+      "samples": "サンプル",
+      "source": "ソース",
+      "estimated": "推定",
+      "unavailable": "推定を利用できません",
+      "reason": {
+        "insufficient_samples": "有効なサンプルが 3 件未満",
+        "no_model": "モデルリクエストはまだ記録されていません",
+        "no_input": "コンテキストデータはまだありません",
+        "price_unavailable": "価格表が不完全",
+        "no_session": "セッションがまだありません",
+        "samples_unavailable": "履歴を利用できません",
+        "disabled": "推定がオフです"
+      }
+    },
+    "source": {
+      "same_model_same_task": "同じモデル · 同じタスク種別",
+      "same_model_fallback": "同じモデル · 他のタスク"
+    },
+    "estimatedNotice": "ローカル推定であり、プロバイダーの請求額ではありません",
+    "priceIncomplete": "金額予算を利用できません：価格表が不完全です。価格を入力するか、トークン予算に切り替えてください。",
+    "lastError": "予算の確認に失敗しました。元のタスクは継続します。予算保護は一時的に利用できません。",
+    "events": "予算イベント",
+    "eventsHelp": "ローカルにのみ保存し、最新 1000 行までです。警告、ガード、判断、設定変更が記録されます。",
+    "eventsEmpty": "予算イベントはまだありません",
+    "eventsHeader": {
+      "time": "時刻",
+      "event": "イベント",
+      "detail": "アクション"
+    },
+    "event": {
+      "warn": "80% 警告",
+      "gate": "ガード待機中",
+      "pause": "タスクを一時停止",
+      "downgrade": "1 段階下げて続行",
+      "continue_once": "1 回だけ続行",
+      "over_limit": "実際の超過",
+      "budget_changed": "予算を変更",
+      "check_error": "予算確認エラー"
+    },
+    "settings": "予算設定",
+    "settingsHelp": "ガードは既定でオフです。オフにすると 1.4.0 の動作が即座に復元されます。トークン予算に価格は不要で、金額予算には完全な価格が必要です。空欄はその範囲の上限なしを意味します。",
+    "enable": "予算を有効にする",
+    "unitLabel": "予算の単位",
+    "unitHelp": "トークンは既存の使用量合計を使用し、M 単位で入力します（1 = 1M）。表示は K / M / B に自動でスケールします。金額は現在の価格表を使用します。単位はどちらか一方のみで、混在しません。",
+    "limit": {
+      "day": "1 日の上限",
+      "session": "現在のセッションの上限",
+      "task": "現在のタスクの上限"
+    },
+    "limitHelp": "各範囲は空欄にできます。ガードを有効にするには少なくとも 1 つの上限が必要です。空欄は 0 ではありません。",
+    "warnEnabled": "80% 警告",
+    "estimateEnabled": "次のリクエストの推定",
+    "save": "保存",
+    "saving": "保存中…",
+    "reset": "既定値に戻す",
+    "resetDone": "既定値に戻しました",
+    "savedOk": "保存しました",
+    "error": {
+      "noLimit": "ガードを有効にする前に少なくとも 1 つの予算上限を設定してください",
+      "invalidNumber": "予算上限は 0 以上の数値または空欄である必要があります",
+      "invalid": "予算設定が無効です",
+      "save": "予算設定の保存に失敗しました",
+      "load": "予算データの読み込みに失敗しました"
+    },
+    "gate": {
+      "title": "次のステップは{scope}の予算を超えます",
+      "used": "使用済み",
+      "limit": "上限",
+      "remaining": "残り",
+      "estimate": "このステップの推定",
+      "reserved": "同時リクエストが {amount} を予約済み",
+      "pause": "タスクを一時停止",
+      "pauseHint": "次のモデルリクエストを停止します。自動再開はしません",
+      "downgrade": "1 段階下げて続行",
+      "downgradeHint": "AUTO タスクのみ。{from} → {to}、次のステップのみ",
+      "once": "1 回だけ続行",
+      "onceHint": "このリクエストのみ許可し、次回の前に再確認します",
+      "later": "閉じて後で判断",
+      "resumeUnavailable": "このセッションは自動再開できません。一時停止してから手動で再送してください。",
+      "actionFailed": "操作に失敗しました：{message}",
+      "resumedOnce": "1 回の実行を許可しました。次のステップの前に予算を再確認します",
+      "resumedDowngrade": "次のステップは 1 段階下げました。その後は AUTO が推論レベルを戻します",
+      "paused": "一時停止中。次のステップでモデルリクエストは送信されません",
+      "close": "閉じる"
+    },
+    "usage": {
+      "title": "セッション使用量の詳細",
+      "total": "公式のセッショントークン",
+      "input": "累計入力",
+      "cacheHit": "キャッシュヒット",
+      "billable": "課金対象入力",
+      "output": "出力",
+      "compressed": "圧縮による削減",
+      "context": "現在のコンテキスト"
+    },
+    "usageHelp": "公式のセッションプロジェクションの合計で、下部バーと同じデータ源です：公式のセッショントークン = 累計入力（キャッシュなし + キャッシュ読み取り + キャッシュ書き込み）+ 出力。",
+    "topbar": {
+      "day": "今日の予算",
+      "session": "セッションの予算",
+      "task": "タスクの予算"
+    }
+  },
+  "live.peak": "ピーク",
+  "live.offpeak": "オフピーク",
+  "live.periodHelp": "DeepSeek は北京時間で課金されます：平日の 09:00-12:00 と 14:00-18:00 がピーク（= UTC 01:00-04:00 / 06:00-10:00）で、それ以外はオフピークです。",
+  "live.toggle": "使用量の詳細を展開または折りたたむ",
+  "detour.title": "迂回ガード",
+  "detour.enable": "迂回ガードを有効にする",
+  "detour.status.off": "オフ",
+  "detour.status.ok": "正常",
+  "detour.status.warn": "警告",
+  "detour.status.gate": "ブロック中",
+  "detour.steps": "このターンのステップ数",
+  "detour.idle": "進捗なし",
+  "detour.repeat": "同じ操作の繰り返し",
+  "detour.turn": "ターン",
+  "detour.limitSteps": "ステップ上限",
+  "detour.limitIdle": "進捗なしの上限",
+  "detour.limitRepeat": "繰り返し上限",
+  "detour.warn": "警告",
+  "detour.gate": "ブロック",
+  "detour.savedOk": "保存しました",
+  "detour.reason.step_budget": "ステップの上限を超過",
+  "detour.reason.no_progress": "進捗なし",
+  "detour.reason.repeated_action": "同じ操作の繰り返し",
+  "detour.gate.title": "迂回を検出しました",
+  "detour.gate.steps": "このターンのステップ数",
+  "detour.gate.pause": "タスクを一時停止",
+  "detour.gate.once": "1 回だけ続行",
+  "overviewPage": {
+    "usageHelp": "{label} = キャッシュなし入力 {input} + キャッシュ読み取り {cache} + 出力 {output} = {total}（公式のセッション使用量と同じ基準）",
+    "unknownDirectory": "不明なディレクトリ",
+    "tip": {
+      "tokens": "{date}：{value}",
+      "call": "{date}：{value} 回の呼び出し"
+    },
+    "sessionWithLabel": "このセッション · {label}",
+    "currentSessionFallback": "このページに表示されているセッション",
+    "help": {
+      "sessionUsage": "このセッション（{name}）のトークン使用量",
+      "taskUsage": "このタスクのトークン使用量",
+      "todayUsage": "今日のトークン使用量",
+      "allTimeUsage": "全期間のトークン使用量",
+      "cacheHitRate": "キャッシュ読み取り ÷（キャッシュ読み取り + キャッシュなし入力）。公式ステータスバーの割合と一致します。",
+      "calls": "現在の範囲（{range}）内のリクエスト数。",
+      "input": "公式の「キャッシュなし入力」：キャッシュにヒットせず実際に送信されたトークン。",
+      "cacheRead": "公式の「キャッシュ読み取り」：キャッシュにヒットした入力（安価ですが、トークン使用量には計上されます）。",
+      "output": "公式の「出力」：モデルが生成したトークン。",
+      "cost": "設定の価格表から推定した値で、リアルタイムの請求ではありません。価格が未設定の場合は「価格未設定」と表示します。"
+    },
+    "label": {
+      "allTime": "全期間",
+      "cacheHitRate": "キャッシュヒット率",
+      "calls": "モデル呼び出し",
+      "input": "キャッシュなし入力",
+      "cacheRead": "キャッシュ読み取り",
+      "output": "出力",
+      "cost": "推定コスト",
+      "dailyTokens": "日別トークン使用量",
+      "dailyCalls": "日別呼び出し回数"
+    },
+    "callSuffix": "{value} 回の呼び出し",
+    "callsSuffix": "{value} 回の呼び出し",
+    "panel": {
+      "auto": "AUTO 推論",
+      "benefit": "削減の推定",
+      "trend": "日別使用量",
+      "models": "モデル割合",
+      "projects": "プロジェクトランキング",
+      "tasks": "タスクランキング"
+    },
+    "days": {
+      "7": "7 日",
+      "30": "30 日"
+    },
+    "aria": {
+      "panel": "概要パネル",
+      "days": "日数",
+      "range": "範囲"
+    },
+    "trend": {
+      "collapse": "折りたたむ",
+      "expand": "展開"
+    }
+  },
+  "benefitPage": {
+    "scenario": {
+      "conservative": "保守的（実測）",
+      "neutral": "中立（実測イベント × 実測の再利用）",
+      "optimistic": "楽観的上限（バイトベースの推定を含む）"
+    },
+    "basis": {
+      "conservative": "実測記録",
+      "neutral": "実測記録からの推計",
+      "optimistic": "推計（前提条件がより多い）"
+    },
+    "real": {
+      "title": "現在の実測実績",
+      "help": "すべての値はこのプラグインの usage_records と tool_results に由来します：消費量 = キャッシュなし入力 + キャッシュ読み取り + 出力。\n「実測の圧縮削減量」は、圧縮の前後がともに公式トークン推定で計測され、かつ実際に適用された（mode=on）ツール結果の圧縮のみを数えます。",
+      "sessionConsumed": "このセッションの消費量",
+      "sessionConsumedHelp": "このセッション（サブエージェントを含む）の実際の消費量：{calls} 件のリクエストで {consumed} トークン。",
+      "realSaved": "実測の圧縮削減量",
+      "compressionEvents": "{count} 件の有効な圧縮",
+      "realSavedHelp": "このセッションで、圧縮の前後とも公式トークン推定がある実測の圧縮イベントによって削減されたトークン。",
+      "input": "キャッシュなし入力",
+      "inputHelp": "実際の API 使用量のキャッシュなし入力トークン。",
+      "cacheRead": "キャッシュ読み取り",
+      "cacheReadHelp": "実際の API 使用量のキャッシュ読み取りトークン。これは課金対象であり、削減量ではありません。",
+      "output": "モデル出力",
+      "outputHelp": "実際の API 使用量の出力トークン。",
+      "corpusLine": "全サンプル：{calls} 件のリクエスト / {consumed} tok 消費。実測の削減量 {saved} tok（{events} 件のイベント）。\nさらに、バイト数のみの旧形式の圧縮 {bytesEvents} 件（{bytes} B）は実測値に含まれません。"
+    },
+    "table": {
+      "scenario": "シナリオ",
+      "basis": "根拠",
+      "savedPerM": "消費 100 万あたりの削減量",
+      "ratio": "削減率",
+      "cost": "推定削減コスト"
+    },
+    "money": "CNY {value}",
+    "perMillion": {
+      "title": "100 万トークンあたりの推定削減量",
+      "help": "100 万トークンの消費を基準に、3 つのシナリオでトークンとコストの削減量を推計します（コストはキャッシュ読み取り単価 100 万トークンあたり 0.5 CNY で評価。推定値であり請求額ではありません）。",
+      "same": "このサンプルでは 3 つのシナリオはすべて同じです：データベースには前後とも公式トークン推定があるイベントしかなく、バイト数のみの旧形式の圧縮はありません。",
+      "factor": "換算係数：実測 {ratio} トークン/バイト（公式推定付きの実測圧縮イベント {events} 件から）。"
+    },
+    "projects": {
+      "title": "コストと削減量の推計（中立シナリオ）",
+      "help": "ベースライン使用量はローカルの実プロジェクトサンプルを優先し、大規模な SaaS プロジェクトは実サンプルがないため範囲推計を使用します。削減額はキャッシュ読み取り単価 100 万トークンあたり 0.5 CNY で評価します。",
+      "colScale": "プロジェクト規模",
+      "colBefore": "ControlX なし",
+      "colAfter": "ControlX あり",
+      "colNeutral": "削減量（中立）",
+      "colOptimistic": "削減量（楽観的上限）",
+      "basisReal": "実測サンプル",
+      "basisExtrapolated": "推計",
+      "typical": "（標準 {value}）",
+      "costSub": "（CNY {value}）",
+      "sources": "出典：",
+      "sourceSeparator": "、"
+    }
+  },
+  "apiError": {
+    "INVALID_PARAM": "パラメーターが無効です",
+    "PAYLOAD_TOO_LARGE": "リクエストボディが大きすぎます",
+    "INVALID_JSON": "リクエストボディが有効な JSON ではありません",
+    "INVALID_BODY": "リクエストボディが無効です",
+    "MISSING_PARAM": "必須パラメーターがありません",
+    "CACHE_UNAVAILABLE": "ツールキャッシュサービスを利用できません",
+    "CONTEXT_UNAVAILABLE": "コンテキスト分析サービスを利用できません",
+    "TASK_SERVICE_UNAVAILABLE": "タスクサービスを利用できません",
+    "PROJECT_SERVICE_UNAVAILABLE": "プロジェクトサービスを利用できません",
+    "INVALID_URL": "リクエスト URL が無効です",
+    "AUTO_UNAVAILABLE": "AUTO サービスを利用できません",
+    "NOT_FOUND": "見つかりません",
+    "BUDGET_UNAVAILABLE": "予算サービスを利用できません",
+    "DETOUR_UNAVAILABLE": "迂回ガードサービスを利用できません",
+    "METHOD_NOT_ALLOWED": "このメソッドは許可されていません",
+    "INVALID_RANGE": "範囲が無効です",
+    "BUDGET_NO_LIMIT": "予算上限が設定されていません",
+    "BUDGET_SAVE_FAILED": "予算設定の保存に失敗しました",
+    "DETOUR_SAVE_FAILED": "迂回ガード設定の保存に失敗しました",
+    "DOWNGRADE_UNAVAILABLE": "ダウングレードを利用できません",
+    "GATE_NOT_FOUND": "このガードはすでに有効ではありません",
+    "INVALID_ACTION": "サポートされていない操作です",
+    "INVALID_BUDGET": "予算設定が無効です",
+    "INVALID_DETOUR": "迂回ガード設定が無効です",
+    "RESOLVE_FAILED": "ガードの解決に失敗しました",
+    "RESUME_FAILED": "再開に失敗しました",
+    "RESUME_UNAVAILABLE": "再開を利用できません",
+    "FORBIDDEN": "アクセスが禁止されています",
+    "INTERNAL": "プラグイン内部エラー",
+    "HTTP_ERROR": "リクエストに失敗しました（HTTP {status}）",
+    "NETWORK": "ネットワークを利用できません。ローカルサービスが実行中か確認してください",
+    "BAD_RESPONSE": "サービスから無効な応答が返されました"
+  }
+}

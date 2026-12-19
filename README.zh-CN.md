@@ -33,7 +33,7 @@ Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 
 
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-411%20passing-2f9e44)](#发行版说明)
+[![Tests](https://img.shields.io/badge/tests-413%20passing-2f9e44)](#发行版说明)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#许可)
 
 **智控引擎 ControlX · AI Resource Optimization Engine** —— DeepSeek Harness（DSH）的 Token 成本监控、AUTO 自动推理调度、请求前预算闸门与可逆上下文优化插件。
@@ -44,7 +44,7 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 如果 ControlX 对你有帮助，欢迎在 GitHub 点 Star、提交 Issues 分享使用场景，让更多人发现这个项目。
 
-> **发布状态：** ControlX **v1.5.2（预算闸门 + 弯路守卫 + 中英双语）** 已通过 GitHub `main`、公开市场索引与 npm（`dsh-token-manager@1.5.2`）发布。
+> **发布状态：** ControlX **v1.5.2（预算闸门 + 弯路守卫 + 8 种界面语言）** 已通过 GitHub `main`、公开市场索引与 npm（`dsh-token-manager@1.5.2`）发布。
 
 ---
 
@@ -53,11 +53,11 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 ### 1.5.2 — 2026-12-19
 
-**新增 — 完整中英双语界面**
-- 客户端界面文案统一来自 locale/zh.json 与 locale/en.json；总览与收益估算页补齐全部中英文案（迁移 63 处硬编码文案），原有 775 个 Key 全部保留。
-- 自动跟随 Harness 界面语言：通过公开接口 ctx.locale.getLocale() / subscribe() 读取并监听；zh、zh-CN、zh-TW、zh-HK 使用中文，其他语言使用英文；locale 接口不可用时回退英文；不增加语言切换按钮。
+**新增 — 完整 8 种 Harness 界面语言**
+- 客户端界面文案统一来自 locale/{zh,en,ja,es,fr,de,ru,pt}.json；总览与收益估算页补齐全部界面文案（迁移 63 处硬编码文案），每份词典 890 个 Key 完全一致。
+- 自动跟随 Harness 界面语言：通过公开接口 ctx.locale.getLocale() / subscribe() 读取并监听；zh、en、ja、es、fr、de、ru、pt 分别使用对应词典（zh-CN、pt-BR 等地区变体按主语言匹配）；未知语言或 locale 接口不可用时回退英文；不增加语言切换按钮。
 - 翻译缺失时按「当前语言 → 英文 → Key」回退。
-- 有稳定错误码的 API 错误（30+ 个）建立中英映射；host 自由生成的诊断文本仍作为数据保留。
+- 有稳定错误码的 API 错误（30+ 个）建立 8 种语言映射；host 自由生成的诊断文本仍作为数据保留。
 
 ### 1.5.1 — 2026-12-19
 
@@ -175,9 +175,9 @@ ZHIRAI · 智睿科技 · 独立开发者
 |---|---|
 | `lib/` | `index.js`（host，约 535KB）、`client.js`（浏览器，约 416KB），已压缩 |
 | `src/` | 仅说明：源码不发布 |
-| `tests/` | 仅说明：测试套件概况（391 项），不含测试源码 |
+| `tests/` | 仅说明：测试套件概况（413 项），不含测试源码 |
 | `scripts/` | `token-report.mjs`（逐调用 Token 报告）、`install-sandbox.ps1`（隔离 profile 安装） |
-| `locale/` | 中英文语言包 |
+| `locale/` | 8 种 Harness 界面语言词典（zh、en、ja、es、fr、de、ru、pt） |
 | `docs/` | 安装、配置、故障排查、市场说明、视频脚本、截图 |
 | `.github/` | Issue 模板 |
 

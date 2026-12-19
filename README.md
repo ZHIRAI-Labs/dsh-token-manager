@@ -33,7 +33,7 @@ Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 
 
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-411%20passing-2f9e44)](#development)
+[![Tests](https://img.shields.io/badge/tests-413%20passing-2f9e44)](#development)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-2f9e44)](#distribution)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#license)
 
@@ -45,7 +45,7 @@ ZHIRAI · 智睿科技 · independent developer
 
 If ControlX saves you time or tokens, please star the repository and share an issue with your use case so others can find it.
 
-> **Release status:** ControlX **v1.5.2 (budget + detour guard + bilingual UI)** is published on GitHub `main`, in the public market index, and on npm (`dsh-token-manager@1.5.2`).
+> **Release status:** ControlX **v1.5.2 (budget + detour guard + 8-language UI)** is published on GitHub `main`, in the public market index, and on npm (`dsh-token-manager@1.5.2`).
 
 ---
 
@@ -54,11 +54,11 @@ If ControlX saves you time or tokens, please star the repository and share an is
 
 ### 1.5.2 — 2026-12-19
 
-**Added — full bilingual UI (Chinese / English)**
-- All client UI text now comes from locale/zh.json and locale/en.json; overview and savings-estimate pages are fully localized (63 hardcoded strings migrated). The 775 existing keys are preserved.
-- Automatically follows the Harness UI language via the public ctx.locale.getLocale() / subscribe() API: zh, zh-CN, zh-TW and zh-HK use Chinese; every other language uses English; if the locale API is unavailable the UI falls back to English. No language switch button is added.
+**Added — UI in all 8 Harness languages (zh, en, ja, es, fr, de, ru, pt)**
+- All client UI text now comes from locale/{zh,en,ja,es,fr,de,ru,pt}.json; overview and savings-estimate pages are fully localized (63 hardcoded strings migrated). Every dictionary has the same 890 keys.
+- Automatically follows the Harness UI language via the public ctx.locale.getLocale() / subscribe() API: zh, en, ja, es, fr, de, ru and pt each use their own dictionary (regional variants such as zh-CN or pt-BR map by primary language); unknown languages and an unavailable locale API fall back to English. No language switch button is added.
 - Translations fall back from the active language to English, then to the key.
-- Stable API error codes (30+) are mapped in both languages; free-form server diagnostic text remains as data.
+- Stable API error codes (30+) are mapped in all 8 languages; free-form server diagnostic text remains as data.
 
 ### 1.5.1 — 2026-12-19
 
@@ -176,9 +176,9 @@ This repository is a **distribution build**, not an open-source repository:
 |---|---|
 | `lib/` | `index.js` (host, ~535 KB) and `client.js` (browser, ~416 KB), minified |
 | `src/` | README only — source not published |
-| `tests/` | README only — test-suite summary (391 tests), no test sources |
+| `tests/` | README only — test-suite summary (413 tests), no test sources |
 | `scripts/` | `token-report.mjs` (per-call token report), `install-sandbox.ps1` (isolated profile install) |
-| `locale/` | Chinese and English dictionaries |
+| `locale/` | UI dictionaries for all 8 Harness languages (zh, en, ja, es, fr, de, ru, pt) |
 | `docs/` | install, config, troubleshooting, market guide, video script, screenshots |
 | `.github/` | issue templates |
 
@@ -251,7 +251,7 @@ Add it under **Plugins → Discover → Add index source**. See [docs/MARKET.md]
 
 ## Development
 
-The test suite (411 unit tests, including the 1.5.0 budget-guard, 1.5.1 detour-guard and 1.5.2 localization suites, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
+The test suite (413 unit tests, including the 1.5.0 budget-guard, 1.5.1 detour-guard and 1.5.2 localization suites, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
 
 ## Contact & links
 
