@@ -33,7 +33,7 @@ Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 
 
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-403%20passing-2f9e44)](#发行版说明)
+[![Tests](https://img.shields.io/badge/tests-411%20passing-2f9e44)](#发行版说明)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#许可)
 
 **智控引擎 ControlX · AI Resource Optimization Engine** —— DeepSeek Harness（DSH）的 Token 成本监控、AUTO 自动推理调度、请求前预算闸门与可逆上下文优化插件。
@@ -44,12 +44,20 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 如果 ControlX 对你有帮助，欢迎在 GitHub 点 Star、提交 Issues 分享使用场景，让更多人发现这个项目。
 
-> **发布状态：** ControlX **v1.5.1（预算闸门 + 弯路守卫）** 已通过 GitHub `main`、公开市场索引与 npm（`dsh-token-manager@1.5.1`）发布。
+> **发布状态：** ControlX **v1.5.2（预算闸门 + 弯路守卫 + 中英双语）** 已通过 GitHub `main`、公开市场索引与 npm（`dsh-token-manager@1.5.2`）发布。
 
 ---
 
 
 ## 更新记录
+
+### 1.5.2 — 2026-12-19
+
+**新增 — 完整中英双语界面**
+- 客户端界面文案统一来自 locale/zh.json 与 locale/en.json；总览与收益估算页补齐全部中英文案（迁移 63 处硬编码文案），原有 775 个 Key 全部保留。
+- 自动跟随 Harness 界面语言：通过公开接口 ctx.locale.getLocale() / subscribe() 读取并监听；zh、zh-CN、zh-TW、zh-HK 使用中文，其他语言使用英文；locale 接口不可用时回退英文；不增加语言切换按钮。
+- 翻译缺失时按「当前语言 → 英文 → Key」回退。
+- 有稳定错误码的 API 错误（30+ 个）建立中英映射；host 自由生成的诊断文本仍作为数据保留。
 
 ### 1.5.1 — 2026-12-19
 
@@ -175,12 +183,12 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 ## 安装
 
-> **v1.5.1 已发布到 npm 与公开市场索引。** GitHub 最新公开 Release 仍是 v1.3.3（历史版本，存在已知运行错误）。
+> **v1.5.2 已发布到 npm 与公开市场索引。** GitHub 最新公开 Release 仍是 v1.3.3（历史版本，存在已知运行错误）。
 
-**从 npm 安装（v1.5.1，当前已发布版本）：**
+**从 npm 安装（v1.5.2，当前已发布版本）：**
 
 ```bash
-dsh plugin --profile <profile> add dsh-token-manager@1.5.1
+dsh plugin --profile <profile> add dsh-token-manager@1.5.2
 ```
 
 **从 GitHub main 安装（v1.5.0 预算闸门分发构建）：**
@@ -189,7 +197,7 @@ dsh plugin --profile <profile> add dsh-token-manager@1.5.1
 dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager
 ```
 
-重启 profile 后生效。安装的是本仓库 `main` 分支的 1.5.1 编译分发构建；npm 包与公开市场条目同样为 1.5.1。
+重启 profile 后生效。安装的是本仓库 `main` 分支的 1.5.2 编译分发构建；npm 包与公开市场条目同样为 1.5.2。
 
 **从本地克隆安装：**
 

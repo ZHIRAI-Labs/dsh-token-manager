@@ -33,7 +33,7 @@ Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 
 
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-403%20passing-2f9e44)](#development)
+[![Tests](https://img.shields.io/badge/tests-411%20passing-2f9e44)](#development)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-2f9e44)](#distribution)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#license)
 
@@ -45,12 +45,20 @@ ZHIRAI · 智睿科技 · independent developer
 
 If ControlX saves you time or tokens, please star the repository and share an issue with your use case so others can find it.
 
-> **Release status:** ControlX **v1.5.1 (budget + detour guard)** is published on GitHub `main`, in the public market index, and on npm (`dsh-token-manager@1.5.1`).
+> **Release status:** ControlX **v1.5.2 (budget + detour guard + bilingual UI)** is published on GitHub `main`, in the public market index, and on npm (`dsh-token-manager@1.5.2`).
 
 ---
 
 
 ## What's new
+
+### 1.5.2 — 2026-12-19
+
+**Added — full bilingual UI (Chinese / English)**
+- All client UI text now comes from locale/zh.json and locale/en.json; overview and savings-estimate pages are fully localized (63 hardcoded strings migrated). The 775 existing keys are preserved.
+- Automatically follows the Harness UI language via the public ctx.locale.getLocale() / subscribe() API: zh, zh-CN, zh-TW and zh-HK use Chinese; every other language uses English; if the locale API is unavailable the UI falls back to English. No language switch button is added.
+- Translations fall back from the active language to English, then to the key.
+- Stable API error codes (30+) are mapped in both languages; free-form server diagnostic text remains as data.
 
 ### 1.5.1 — 2026-12-19
 
@@ -176,21 +184,21 @@ This repository is a **distribution build**, not an open-source repository:
 
 ## Install
 
-> **v1.5.1 is published on npm and in the public market index.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error).
+> **v1.5.2 is published on npm and in the public market index.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error).
 
-**From npm (v1.5.1, current published release):**
+**From npm (v1.5.2, current published release):**
 
 ```bash
-dsh plugin --profile <profile> add dsh-token-manager@1.5.1
+dsh plugin --profile <profile> add dsh-token-manager@1.5.2
 ```
 
-**From GitHub main (v1.5.1 budget + detour guard distribution build):**
+**From GitHub main (v1.5.2 budget + detour guard distribution build):**
 
 ```bash
 dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager
 ```
 
-Then restart the profile. This installs the compiled 1.5.1 distribution build from this repository's `main` branch. The npm package and the public market entry are also at 1.5.1.
+Then restart the profile. This installs the compiled 1.5.2 distribution build from this repository's `main` branch. The npm package and the public market entry are also at 1.5.2.
 
 **From this repository (local clone):**
 
@@ -243,7 +251,7 @@ Add it under **Plugins → Discover → Add index source**. See [docs/MARKET.md]
 
 ## Development
 
-The test suite (403 unit tests, including the 1.5.0 budget-guard and 1.5.1 detour-guard suites, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
+The test suite (411 unit tests, including the 1.5.0 budget-guard, 1.5.1 detour-guard and 1.5.2 localization suites, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
 
 ## Contact & links
 

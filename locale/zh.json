@@ -975,5 +975,152 @@
   "detour.gate.title": "已连续走弯路",
   "detour.gate.steps": "本轮已走步数",
   "detour.gate.pause": "暂停任务",
-  "detour.gate.once": "继续一次"
+  "detour.gate.once": "继续一次",
+  "overviewPage": {
+    "usageHelp": "{label} = 未缓存输入 {input} + 缓存读取 {cache} + 输出 {output} = {total}（与官方「本轮用量」同口径）",
+    "unknownDirectory": "未知目录",
+    "tip": {
+      "tokens": "{date}：{value}",
+      "call": "{date}：{value} 次"
+    },
+    "sessionWithLabel": "本会话 · {label}",
+    "currentSessionFallback": "当前页面所在会话",
+    "help": {
+      "sessionUsage": "本会话（{name}）Token 用量",
+      "taskUsage": "本任务 Token 用量",
+      "todayUsage": "今日 Token 用量",
+      "allTimeUsage": "历史累计 Token 用量",
+      "cacheHitRate": "缓存读取 ÷（缓存读取 + 未缓存输入），与官方底栏的百分比一致。",
+      "calls": "当前范围（{range}）内的请求次数。",
+      "input": "官方「未缓存输入」：真正新发出去、没有命中缓存的部分。",
+      "cacheRead": "官方「缓存读取」：命中缓存的输入（单价低，但仍计入 Token 用量）。",
+      "output": "官方「输出」：模型生成的 Token。",
+      "cost": "按设置里的价格表估算，不是实时账单；未配价格时显示「价格未配置」。"
+    },
+    "label": {
+      "allTime": "历史累计",
+      "cacheHitRate": "缓存命中率",
+      "calls": "模型调用",
+      "input": "未缓存输入",
+      "cacheRead": "缓存命中",
+      "output": "输出",
+      "cost": "估算费用",
+      "dailyTokens": "每天 Token 用量",
+      "dailyCalls": "每天调用次数"
+    },
+    "callSuffix": "{value} 次",
+    "callsSuffix": "{value} 次",
+    "panel": {
+      "auto": "AUTO 自动推理",
+      "benefit": "收益估算",
+      "trend": "每日用量",
+      "models": "模型占比",
+      "projects": "项目排行",
+      "tasks": "任务排行"
+    },
+    "days": {
+      "7": "7 天",
+      "30": "30 天"
+    },
+    "aria": {
+      "panel": "总览面板",
+      "days": "天数",
+      "range": "统计范围"
+    },
+    "trend": {
+      "collapse": "收起",
+      "expand": "放大"
+    }
+  },
+  "benefitPage": {
+    "scenario": {
+      "conservative": "保守（真实可计量）",
+      "neutral": "中性（真实事件 × 真实复用）",
+      "optimistic": "乐观上限（含字节记录换算）"
+    },
+    "basis": {
+      "conservative": "真实记录",
+      "neutral": "基于真实记录的推算",
+      "optimistic": "推算（假设较多）"
+    },
+    "real": {
+      "title": "当前真实表现",
+      "help": "全部来自本插件 usage_records 与 tool_results：消耗 = 未命中输入 + 缓存读取 + 输出；\n「真实压缩减少」只统计压缩前后都经过官方 token 估算、且真实生效（mode=on）的工具结果压缩。",
+      "sessionConsumed": "本会话消耗",
+      "sessionConsumedHelp": "本会话（含子 Agent）真实消耗：{consumed} token，共 {calls} 次请求。",
+      "realSaved": "真实压缩减少",
+      "compressionEvents": "{count} 次生效压缩",
+      "realSavedHelp": "本会话中「压缩前后都有官方 token 估算」的真实压缩事件节省量（token）。",
+      "input": "未命中输入",
+      "inputHelp": "真实 API usage 中的未命中输入 token。",
+      "cacheRead": "缓存命中",
+      "cacheReadHelp": "真实 API usage 中的缓存读取 token；这是计费项，不是节省量。",
+      "output": "模型输出",
+      "outputHelp": "真实 API usage 中的输出 token。",
+      "corpusLine": "全库样本：{calls} 次请求 / 消耗 {consumed} tok；真实可计量节省 {saved} tok（{events} 次事件）；\n另有 {bytesEvents} 次仅记录字节的历史压缩（{bytes} B），未计入真实值。"
+    },
+    "table": {
+      "scenario": "口径",
+      "basis": "数据属性",
+      "savedPerM": "每百万消耗可省",
+      "ratio": "节省比例",
+      "cost": "预计节省费用"
+    },
+    "money": "{value} 元",
+    "perMillion": {
+      "title": "每 100 万 Token 的预计节省",
+      "help": "以「已消耗 1,000,000 token」为基准，按三种口径折算可节省的 token 与费用（费用按缓存读取价 0.5 元/百万 token，保守口径，不是账单）。",
+      "same": "当前样本的三档口径相同：库里只有「压缩前后都经过官方 token 估算」的事件，尚无仅字节的历史压缩可折算。",
+      "factor": "换算系数：实测 {ratio} token/byte（来自 {events} 次带官方估算的真实压缩事件）。"
+    },
+    "projects": {
+      "title": "项目成本收益估算（中性口径）",
+      "help": "基线消耗优先取本机真实项目样本；大型 SaaS 无真实样本，为区间推算。节省金额按缓存读取价 0.5 元/百万 token 折算。",
+      "colScale": "项目规模",
+      "colBefore": "无 ControlX 预计",
+      "colAfter": "使用后预计",
+      "colNeutral": "预计节省（中性）",
+      "colOptimistic": "预计节省（乐观上限）",
+      "basisReal": "真实样本",
+      "basisExtrapolated": "推算",
+      "typical": "（典型 {value}）",
+      "costSub": "（{value} 元）",
+      "sources": "参考来源：",
+      "sourceSeparator": "；"
+    }
+  },
+  "apiError": {
+    "INVALID_PARAM": "参数无效",
+    "PAYLOAD_TOO_LARGE": "请求体过大",
+    "INVALID_JSON": "请求体不是合法 JSON",
+    "INVALID_BODY": "请求体格式无效",
+    "MISSING_PARAM": "缺少必填参数",
+    "CACHE_UNAVAILABLE": "工具缓存服务未就绪",
+    "CONTEXT_UNAVAILABLE": "上下文分析服务未就绪",
+    "TASK_SERVICE_UNAVAILABLE": "任务服务未就绪",
+    "PROJECT_SERVICE_UNAVAILABLE": "项目服务未就绪",
+    "INVALID_URL": "请求 URL 无效",
+    "AUTO_UNAVAILABLE": "AUTO 服务未就绪",
+    "NOT_FOUND": "接口不存在",
+    "BUDGET_UNAVAILABLE": "预算服务未就绪",
+    "DETOUR_UNAVAILABLE": "弯路守卫服务未就绪",
+    "METHOD_NOT_ALLOWED": "请求方法不受支持",
+    "INVALID_RANGE": "统计范围无效",
+    "BUDGET_NO_LIMIT": "没有可用的预算上限",
+    "BUDGET_SAVE_FAILED": "保存预算设置失败",
+    "DETOUR_SAVE_FAILED": "保存弯路守卫设置失败",
+    "DOWNGRADE_UNAVAILABLE": "当前无法降档",
+    "GATE_NOT_FOUND": "该拦截已失效",
+    "INVALID_ACTION": "不支持的处理方式",
+    "INVALID_BUDGET": "预算设置不合法",
+    "INVALID_DETOUR": "弯路守卫设置不合法",
+    "RESOLVE_FAILED": "处理闸门失败",
+    "RESUME_FAILED": "恢复过程失败",
+    "RESUME_UNAVAILABLE": "无法恢复该请求",
+    "FORBIDDEN": "无访问权限",
+    "INTERNAL": "插件内部错误",
+    "HTTP_ERROR": "请求失败（HTTP {status}）",
+    "NETWORK": "网络不可用，请检查本地服务是否在运行",
+    "BAD_RESPONSE": "服务返回了无效响应"
+  }
 }
