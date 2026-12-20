@@ -256,7 +256,6 @@ https://raw.githubusercontent.com/ZHIRAI-Labs/dsh-token-manager/main/docs/market
 - 安装与更新：<docs/INSTALL.md>
 - Issues：<https://github.com/ZHIRAI-Labs/dsh-token-manager/issues>
 - 邮箱：<xtang3125@gmail.com>
-- 商务合作：<zhirai@zhirai.cloud>
 
 ---
 
