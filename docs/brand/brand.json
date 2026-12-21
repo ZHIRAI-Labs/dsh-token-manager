@@ -10,8 +10,8 @@
     "en": "Make AI Work Smarter, Not Harder."
   },
   "introduction": {
-    "zh": "面向 DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用记录用量与费用，压缩并复用大段工具输出，提供预算闸门与浪费分析；数据全部保存在本地。",
-    "en": "A token-cost monitor and context optimizer for DeepSeek Harness: per-call usage and cost records, reversible compression and reuse of large tool output, budget gates and waste analysis; all data stays local."
+    "zh": "⚠ 1.5.2 及更早版本请立即升级到 1.5.3：旧版 AUTO 自动换档会打断 DeepSeek 提示缓存、显著增加费用（1.5.3 已下线 AUTO）。\n\n面向 DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用记录用量与费用，压缩并复用大段工具输出，提供预算闸门与浪费分析；数据全部保存在本地。",
+    "en": "⚠ Versions 1.5.2 and earlier must upgrade to 1.5.3 now: the old AUTO effort switching breaks DeepSeek prompt caching and can significantly increase cost (AUTO was removed in 1.5.3).\n\nA token-cost monitor and context optimizer for DeepSeek Harness: per-call usage and cost records, reversible compression and reuse of large tool output, budget gates and waste analysis; all data stays local."
   },
   "principles": [
     {
@@ -51,8 +51,8 @@
     }
   ],
   "shortDescription": {
-    "zh": "DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用计量、预算闸门、可逆压缩与本地数据。",
-    "en": "Token-cost monitor and context optimizer for DeepSeek Harness: per-call metering, budget gates, reversible compression, local data."
+    "zh": "⚠ 1.5.2 及更早版本请立即升级到 1.5.3（旧版 AUTO 会显著增加费用）。DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用计量、预算闸门、可逆压缩与本地数据。",
+    "en": "⚠ Versions 1.5.2 and earlier: upgrade to 1.5.3 now (old AUTO can significantly increase cost). Token-cost monitor and context optimizer for DeepSeek Harness: per-call metering, budget gates, reversible compression, local data."
   },
   "package": {
     "name": "dsh-token-manager",

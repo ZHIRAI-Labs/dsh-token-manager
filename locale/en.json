@@ -1122,5 +1122,10 @@
     "HTTP_ERROR": "Request failed (HTTP {status})",
     "NETWORK": "Network unavailable — check that the local service is running",
     "BAD_RESPONSE": "Invalid response from the service"
+  },
+  "update": {
+    "available": "New version v{latest} is available (current v{current})",
+    "guide": "Open Plugins → Installed on the left to update ControlX, or reinstall the latest version.",
+    "notes": "Release notes"
   }
 }

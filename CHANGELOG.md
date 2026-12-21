@@ -2,6 +2,23 @@
 
 本项目遵循“阶段交付 + 版本号”记录方式。首版 `1.0.0` 汇总 Phase 1–6 的交付内容。
 
+## 1.5.4 — 2026-12-21（启动强制版本检查 + 旧版警告）
+
+### Added — 启动强制版本检查
+- 插件客户端启动时（`apply(ctx)`）强制请求一次 npm 公共 registry 的 `dsh-token-manager/latest` manifest（不可关闭）；打开插件面板会复用 60 秒内的成功结果，失败可重试，「刷新」按钮也会重查。
+- 当前 `PLUGIN_VERSION` 低于 latest 时，智控引擎页顶部显示提醒条：「发现新版本 v{latest}（当前 v{current}）」+ 更新指引（插件 → 已安装 → 更新 / 重新安装）+「查看更新说明」链接。
+- 仅 GET 版本清单，不携带用户数据；12 秒超时，失败静默且不阻塞插件；全部 8 种界面语言都有文案。实现：`src/client/update-check.ts` + `src/shared/version.ts`。
+
+### Fixed — PLUGIN_VERSION 滞后
+- 1.5.3 包的 `package.json` 是 1.5.3，但 `PLUGIN_VERSION` 常量仍是 1.5.2；1.5.4 改为 1.5.4，并新增单测要求两者始终一致。
+
+### Changed — 旧版警告
+- npm 上 `<=1.5.2` 全部标记 deprecated：「严重计费缺陷：…请立即升级到 1.5.3 或更高版本（1.5.3 已下线 AUTO）」。
+- 市场索引描述、README 品牌块、包简介开头加入升级警告：使用 1.5.2 及更早版本请立即升级到 1.5.3。
+
+### Verified
+- 单测 420 项通过、typecheck、production build；隔离 DSH 实测启动检查与「发现新版本」提醒条。
+
 ## 1.5.3 — 2026-12-21（下线 AUTO 自动推理）
 
 ### Removed — AUTO 自动选择推理档位整体下线

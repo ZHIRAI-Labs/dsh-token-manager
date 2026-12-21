@@ -7,6 +7,8 @@
 
 > Make AI Work Smarter, Not Harder.
 
+⚠ Versions 1.5.2 and earlier must upgrade to 1.5.3 now: the old AUTO effort switching breaks DeepSeek prompt caching and can significantly increase cost (AUTO was removed in 1.5.3).
+
 A token-cost monitor and context optimizer for DeepSeek Harness: per-call usage and cost records, reversible compression and reuse of large tool output, budget gates and waste analysis; all data stays local.
 
 Usage Visibility：Per-call input, cache hits, output and estimated cost; each value states whether it is reported, estimated or unavailable.
@@ -32,7 +34,7 @@ Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 <sub>Download and repository numbers are live shields.io badges backed by npm and GitHub. npm does not provide a reliable lifetime download total here, so no cumulative figure is shown.</sub>
 
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-416%20passing-2f9e44)](#distribution-build)
+[![Tests](https://img.shields.io/badge/tests-420%20passing-2f9e44)](#distribution-build)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-2f9e44)](#distribution-build)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#license)
 
@@ -44,11 +46,18 @@ ZHIRAI · 智睿科技 · independent developer
 
 If ControlX saves you time or tokens, please star the repository and share an issue with your use case so others can find it.
 
-> **Release status:** ControlX **v1.5.3** is published on npm, GitHub `main` and the public market index. This release **removes AUTO reasoning**.
+> **Release status:** ControlX **v1.5.4** is published on npm, GitHub `main` and the public market index. This release adds the startup version check; **versions 1.5.2 and earlier should upgrade to 1.5.3 or newer now**.
 
 ---
 
 ## What's new
+
+### 1.5.4 — 2026-12-21 (mandatory startup version check + old-version warning)
+
+- On startup the plugin forces a GET of the public npm registry manifest `dsh-token-manager/latest` (no opt-out; no user data; failures are silent and non-blocking).
+- When a newer version exists, the top of the ControlX page shows "New version v… (current v…)", how to update (Plugins → Installed → update, or reinstall the latest version) and a release-notes link.
+- Fixed the stale `PLUGIN_VERSION` constant from 1.5.3 (still 1.5.2; now 1.5.4). A new unit test requires it to equal package.json.
+- npm versions <= 1.5.2 are marked deprecated: "serious billing defect — upgrade to 1.5.3 now". The market description, README brand block and package summary also open with the upgrade warning.
 
 ### 1.5.3 — 2026-12-21 (AUTO reasoning removed)
 
@@ -73,6 +82,7 @@ A Cordis plugin for DeepSeek Harness that answers these questions without touchi
 3. **What can be compressed safely?** Large shell/build/test/log outputs are replaced by structured summaries; the original is always recoverable via `token_manager_read`; byte-identical repeated results are reused as tiny references.
 4. **What did it cost and save?** Cost per task with your price table, plus estimated tokens and money saved by compression/reuse.
 5. **How do I cap spend before it happens?** **Budget guard (v1.5.0)**: set daily, session or task limits in Tokens or money; at the guard, the next model request is paused for your decision.
+6. **How do I know an update exists?** The plugin checks the latest npm version at startup and shows an update notice with guidance at the top of the ControlX page when a newer version exists (v1.5.4).
 
 | Area | Capability |
 |---|---|
@@ -123,7 +133,7 @@ This repository is a **distribution build**, not an open-source repository:
 |---|---|
 | `lib/` | `index.js` (host) and `client.js` (browser), minified |
 | `src/` | README only — source not published |
-| `tests/` | README only — test-suite summary (416 tests), no test sources |
+| `tests/` | README only — test-suite summary (420 tests), no test sources |
 | `scripts/` | `token-report.mjs` (per-call token report), `install-sandbox.ps1` (isolated profile install) |
 | `locale/` | UI dictionaries for all 8 Harness languages (zh, en, ja, es, fr, de, ru, pt) |
 | `docs/` | install, config, troubleshooting, market guide, video script, screenshots |
@@ -131,12 +141,12 @@ This repository is a **distribution build**, not an open-source repository:
 
 ## Install
 
-> **v1.5.3 is published on npm, GitHub main and in the public market index.**
+> **v1.5.4 is published on npm, GitHub main and in the public market index.**
 
-**From npm (v1.5.3):**
+**From npm (v1.5.4):**
 
 ```bash
-dsh plugin --profile <profile> add dsh-token-manager@1.5.3
+dsh plugin --profile <profile> add dsh-token-manager@1.5.4
 ```
 
 **From GitHub main:**
@@ -145,7 +155,7 @@ dsh plugin --profile <profile> add dsh-token-manager@1.5.3
 dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager
 ```
 
-Then restart the profile. The npm package, GitHub `main` and the public market entry are all at 1.5.3.
+Then restart the profile. The npm package, GitHub `main` and the public market entry are all at 1.5.4.
 
 **From this repository (local clone):**
 
@@ -164,7 +174,7 @@ Full steps, upgrade and uninstall: [docs/INSTALL.md](docs/INSTALL.md).
 
 ### Requirements
 
-DeepSeek Harness `0.2.x`–`0.3.x` (this compatibility fix was smoke-tested on `0.3.0-rc.4`), Node.js 24.x bundled with DSH, no network access, no API keys.
+DeepSeek Harness `0.2.x`–`0.3.x` (this compatibility fix was smoke-tested on `0.3.0-rc.4`), Node.js 24.x bundled with DSH, no API keys; works offline (the startup version check fails silently).
 
 ## Configuration
 
@@ -178,7 +188,7 @@ Full reference: [docs/CONFIG.md](docs/CONFIG.md).
 
 - **No core changes**: no edits to DeepSeek Harness source, dsh-mnemon, model adapters, configuration or reasoning effort.
 - **dsh-mnemon coexistence**: messages injected by mnemon (`source.kind = "dsh-mnemon"`) are classified as *protected* and never compressed, deduplicated or removed (verified with real conversations; message hashes unchanged).
-- **Local-only data**: `%DSH_HOME%\dsh-token-manager\` (SQLite + content-addressed blobs); no telemetry, no network calls.
+- **Local-only data**: `%DSH_HOME%\dsh-token-manager\` (SQLite + content-addressed blobs); no telemetry; the only network call is a GET of the public npm `latest` manifest at startup (version number only, no user data).
 - **HTTP boundary**: on DSH 0.2 every request uses `connection.requestRejection()`; on DSH 0.3 the removed API is replaced by the WebServer's required route authentication (verified on 0.3.0-rc.4). `token_manager_read` validates session ownership and confines path reads to the session workspace.
 - **Reversible**: uninstall removes listeners, routes, tool and UI; data remains until you delete it.
 
@@ -194,7 +204,7 @@ Add it under **Plugins → Discover → Add index source**. See [docs/MARKET.md]
 
 ## Development
 
-The test suite (416 unit tests, including the 1.5.0 budget-guard, 1.5.1 detour-guard and 1.5.2 localization suites) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
+The test suite (420 unit tests, including the 1.5.0 budget-guard, 1.5.1 detour-guard and 1.5.2 localization suites) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
 
 ## License
 

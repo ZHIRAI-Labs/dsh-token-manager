@@ -1122,5 +1122,10 @@
     "HTTP_ERROR": "Falha na requisição (HTTP {status})",
     "NETWORK": "Rede indisponível — verifique se o serviço local está em execução",
     "BAD_RESPONSE": "Resposta inválida do serviço"
+  },
+  "update": {
+    "available": "Nova versão v{latest} disponível (atual v{current})",
+    "guide": "Abra Plugins → Instalados à esquerda para atualizar o ControlX, ou reinstale a versão mais recente.",
+    "notes": "Notas da versão"
   }
 }

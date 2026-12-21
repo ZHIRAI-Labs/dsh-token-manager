@@ -1122,5 +1122,10 @@
     "HTTP_ERROR": "请求失败（HTTP {status}）",
     "NETWORK": "网络不可用，请检查本地服务是否在运行",
     "BAD_RESPONSE": "服务返回了无效响应"
+  },
+  "update": {
+    "available": "发现新版本 v{latest}（当前 v{current}）",
+    "guide": "请到左侧「插件」→「已安装」更新智控引擎，或重新安装最新版。",
+    "notes": "查看更新说明"
   }
 }

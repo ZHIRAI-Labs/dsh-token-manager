@@ -7,6 +7,8 @@
 
 > 让 AI 更聪明地使用资源。
 
+⚠ 1.5.2 及更早版本请立即升级到 1.5.3：旧版 AUTO 自动换档会打断 DeepSeek 提示缓存、显著增加费用（1.5.3 已下线 AUTO）。
+
 面向 DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用记录用量与费用，压缩并复用大段工具输出，提供预算闸门与浪费分析；数据全部保存在本地。
 
 用量透明（Usage Visibility）：逐调用记录输入、缓存命中、输出与估算费用；来源明确标注 API 真值 / 估算 / 缺失。
@@ -32,7 +34,7 @@ Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 <sub>下载与仓库数据来自 shields.io 动态读取 npm 与 GitHub；npm 当前没有可靠的累计下载总量口径，因此不展示累计数。</sub>
 
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-416%20passing-2f9e44)](#发行版说明)
+[![Tests](https://img.shields.io/badge/tests-420%20passing-2f9e44)](#发行版说明)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#许可)
 
 **智控引擎 ControlX** —— DeepSeek Harness（DSH）的 Token 成本监控、上下文精简与预算闸门插件。
@@ -43,11 +45,18 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 如果 ControlX 对你有帮助，欢迎在 GitHub 点 Star、提交 Issues 分享使用场景，让更多人发现这个项目。
 
-> **发布状态：** ControlX **v1.5.3** 已发布到 npm、GitHub `main` 与公开市场索引。本版**下线 AUTO 自动推理**，详见更新记录。
+> **发布状态：** ControlX **v1.5.4** 已发布到 npm、GitHub `main` 与公开市场索引。本版加入启动版本检查；**1.5.2 及更早版本请立即升级到 1.5.3 或更高版本**。
 
 ---
 
 ## 更新记录
+
+### 1.5.4 — 2026-12-21（启动强制版本检查 + 旧版警告）
+
+- 启动时强制读取 npm 公共 registry 的 `dsh-token-manager/latest`（不可关闭；不携带用户数据；失败静默、不阻塞插件）。
+- 发现比当前版本更新的版本时，智控引擎页顶部显示「发现新版本 v…（当前 v…）」、更新指引（左侧「插件」→「已安装」更新或重新安装最新版）与「查看更新说明」链接。
+- 修复 1.5.3 中 `PLUGIN_VERSION` 常量滞后（仍是 1.5.2，现为 1.5.4）；新增单测要求它与 package.json 一致。
+- npm 上 1.5.2 及更早版本已标记 deprecated「严重计费缺陷，请立即升级到 1.5.3」；市场描述、README 品牌块与包简介开头也加入升级警告。
 
 ### 1.5.3 — 2026-12-21（下线 AUTO 自动推理）
 
@@ -72,6 +81,7 @@ ZHIRAI · 智睿科技 · 独立开发者
 3. **哪些可以安全压缩？** 大段命令/构建/测试/日志输出替换为结构化摘要，原文随时可用 `token_manager_read` 恢复；完全相同的重复结果可复用为引用。
 4. **花了多少、省了多少？** 按你的价格表算任务费用，并估算压缩/复用节省的 Token 与费用。
 5. **怎么在花钱前设上限？** **预算闸门（v1.5.0）**：可按今日 / 当前会话 / 当前任务设置 Token 或金额上限；达到闸门时先暂停下一次模型请求，由你决定。
+6. **怎么知道有新版本？** 启动时自动读取 npm 最新版本；有新版会在智控引擎页顶部提示并给出更新指引（v1.5.4）。
 
 | 模块 | 能力 |
 |---|---|
@@ -122,7 +132,7 @@ ZHIRAI · 智睿科技 · 独立开发者
 |---|---|
 | `lib/` | `index.js`（host）与 `client.js`（浏览器），已压缩 |
 | `src/` | 仅说明：源码不发布 |
-| `tests/` | 仅说明：测试套件概况（416 项），不含测试源码 |
+| `tests/` | 仅说明：测试套件概况（420 项），不含测试源码 |
 | `scripts/` | `token-report.mjs`（逐调用 Token 报告）、`install-sandbox.ps1`（隔离 profile 安装） |
 | `locale/` | 8 种 Harness 界面语言词典（zh、en、ja、es、fr、de、ru、pt） |
 | `docs/` | 安装、配置、故障排查、市场说明、视频脚本、截图 |
@@ -130,12 +140,12 @@ ZHIRAI · 智睿科技 · 独立开发者
 
 ## 安装
 
-> **v1.5.3 已发布到 npm、GitHub main 与公开市场索引。**
+> **v1.5.4 已发布到 npm、GitHub main 与公开市场索引。**
 
-**从 npm 安装（v1.5.3）：**
+**从 npm 安装（v1.5.4）：**
 
 ```bash
-dsh plugin --profile <profile> add dsh-token-manager@1.5.3
+dsh plugin --profile <profile> add dsh-token-manager@1.5.4
 ```
 
 **从 GitHub main 安装：**
@@ -144,7 +154,7 @@ dsh plugin --profile <profile> add dsh-token-manager@1.5.3
 dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager
 ```
 
-重启 profile 后生效。npm 包、GitHub `main` 分支与公开市场条目均为 1.5.3。
+重启 profile 后生效。npm 包、GitHub `main` 分支与公开市场条目均为 1.5.4。
 
 **从本地克隆安装：**
 
@@ -161,7 +171,7 @@ dsh <profile> --no-open
 
 ### 环境要求
 
-DeepSeek Harness `0.2.x`–`0.3.x`（本次兼容修复在 `0.3.0-rc.4` 实测）、DSH 自带 Node.js 24.x、无需联网、无需 API Key。
+DeepSeek Harness `0.2.x`–`0.3.x`（本次兼容修复在 `0.3.0-rc.4` 实测）、DSH 自带 Node.js 24.x、无需 API Key；离线可用（启动版本检查失败时静默跳过）。
 
 ## 配置
 
@@ -175,7 +185,7 @@ DeepSeek Harness `0.2.x`–`0.3.x`（本次兼容修复在 `0.3.0-rc.4` 实测�
 
 - **不改核心**：不修改 Harness 核心、dsh-mnemon、模型配置与推理等级；
 - **与 dsh-mnemon 共存**：mnemon 注入消息标记为受保护，不压缩、不去重、不删除（真实会话哈希前后一致）；
-- **数据本地**：`%DSH_HOME%\dsh-token-manager\`（SQLite + 内容寻址 blob），无遥测、无网络请求；
+- **数据本地**：`%DSH_HOME%\dsh-token-manager\`（SQLite + 内容寻址 blob），无遥测；唯一网络请求是启动时 GET npm 公共 registry 的 latest manifest（只取版本号，不带用户数据）；
 - **HTTP 边界**：DSH 0.2 使用 `connection.requestRejection()` 连接围栏；DSH 0.3 移除该 API 后改用 WebServer 的 required 路由鉴权（已在 0.3.0-rc.4 实测通过）；`token_manager_read` 校验会话归属、路径限制在工作目录；
 - **可逆**：卸载后监听器、路由、工具、UI 全部移除，数据保留到用户删除。
 

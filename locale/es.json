@@ -1122,5 +1122,10 @@
     "HTTP_ERROR": "La solicitud falló (HTTP {status})",
     "NETWORK": "Red no disponible — comprueba que el servicio local esté en ejecución",
     "BAD_RESPONSE": "Respuesta no válida del servicio"
+  },
+  "update": {
+    "available": "Nueva versión v{latest} disponible (actual v{current})",
+    "guide": "Abre Plugins → Instalados a la izquierda para actualizar ControlX, o reinstala la última versión.",
+    "notes": "Notas de la versión"
   }
 }

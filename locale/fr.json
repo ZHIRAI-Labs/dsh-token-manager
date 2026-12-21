@@ -1122,5 +1122,10 @@
     "HTTP_ERROR": "Échec de la requête (HTTP {status})",
     "NETWORK": "Réseau indisponible — vérifiez que le service local est en cours d’exécution",
     "BAD_RESPONSE": "Réponse invalide du service"
+  },
+  "update": {
+    "available": "Nouvelle version v{latest} disponible (actuelle v{current})",
+    "guide": "Ouvrez Plugins → Installés à gauche pour mettre à jour ControlX, ou réinstallez la dernière version.",
+    "notes": "Notes de version"
   }
 }

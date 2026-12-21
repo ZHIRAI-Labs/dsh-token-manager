@@ -1122,5 +1122,10 @@
     "HTTP_ERROR": "Anfrage fehlgeschlagen (HTTP {status})",
     "NETWORK": "Netzwerk nicht verfügbar – bitte prüfen, ob der lokale Dienst läuft",
     "BAD_RESPONSE": "Ungültige Antwort vom Dienst"
+  },
+  "update": {
+    "available": "Neue Version v{latest} verfügbar (aktuell v{current})",
+    "guide": "Öffnen Sie links Plugins → Installiert, um ControlX zu aktualisieren, oder installieren Sie die neueste Version neu.",
+    "notes": "Versionshinweise"
   }
 }
