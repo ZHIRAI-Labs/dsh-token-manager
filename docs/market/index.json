@@ -6,7 +6,7 @@
   },
   "description": {
     "en": "Plugins by ZHIRAI for DeepSeek Harness.",
-    "zh": "智睿科技为 DeepSeek Harness 提供的插件。"
+    "zh": "智睿工作室为 DeepSeek Harness 提供的插件。"
   },
   "plugins": [
     {
@@ -16,8 +16,8 @@
         "en": "ControlX (智控引擎)"
       },
       "description": {
-        "zh": "⚠ 1.5.2 及更早版本请立即升级到 1.5.3：旧版 AUTO 自动换档会打断 DeepSeek 提示缓存、显著增加费用（1.5.3 已下线 AUTO）。\n\n面向 DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用记录用量与费用，压缩并复用大段工具输出，提供预算闸门与浪费分析；数据全部保存在本地。",
-        "en": "⚠ Versions 1.5.2 and earlier must upgrade to 1.5.3 now: the old AUTO effort switching breaks DeepSeek prompt caching and can significantly increase cost (AUTO was removed in 1.5.3).\n\nA token-cost monitor and context optimizer for DeepSeek Harness: per-call usage and cost records, reversible compression and reuse of large tool output, budget gates and waste analysis; all data stays local."
+        "zh": "ControlX 是一款面向 DeepSeek Harness 的本地化令牌成本监控与上下文优化插件，提供调用令牌统计、成本分析、上下文压缩、结果复用和预算控制等功能。\n\n通过对工具调用结果和上下文内容进行精细化管理，帮助用户减少不必要的上下文消耗，提高长会话运行效率，并对模型调用成本进行持续追踪。",
+        "en": "ControlX is a local token-cost monitoring and context optimization plugin for DeepSeek Harness. It provides per-call token accounting, cost analysis, context compression, result reuse, and budget control.\n\nBy managing tool-call results and context content in detail, it helps users reduce unnecessary context consumption, keep long sessions efficient, and track model-call costs over time."
       },
       "icon": "icons/icon.png",
       "author": "ZHIRAI",
@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "1.5.4",
-          "publishTimestamp": 1797868274,
+          "version": "1.5.5",
+          "publishTimestamp": 1797717589,
           "source": {
             "type": "git",
             "url": "https://github.com/ZHIRAI-Labs/dsh-token-manager",
-            "commit": "54e582fc1026efb6aa712229b54a264e483e004a"
+            "commit": "7f22677f0bf23b2dfe2446dba8658b1ebecfbc07"
           },
           "engines": {
             "dsh": ">=0.2.0-rc.5"
@@ -40,8 +40,8 @@
         }
       ],
       "shortDescription": {
-        "zh": "⚠ 1.5.2 及更早版本请立即升级到 1.5.3（旧版 AUTO 会显著增加费用）。DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用计量、预算闸门、可逆压缩与本地数据。",
-        "en": "⚠ Versions 1.5.2 and earlier: upgrade to 1.5.3 now (old AUTO can significantly increase cost). Token-cost monitor and context optimizer for DeepSeek Harness: per-call metering, budget gates, reversible compression, local data."
+        "zh": "ControlX 是一款面向 DeepSeek Harness 的本地化令牌成本监控与上下文优化插件，提供调用令牌统计、成本分析、上下文压缩、结果复用和预算控制等功能。",
+        "en": "ControlX is a local token-cost monitoring and context optimization plugin for DeepSeek Harness, with per-call token accounting, cost analysis, context compression, result reuse, and budget control."
       },
       "tagline": {
         "zh": "AI Resource Optimization Engine",
