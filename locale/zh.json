@@ -2,7 +2,7 @@
   "panel": {
     "label": "智控引擎 ControlX",
     "title": "智控引擎 ControlX · AI 资源优化引擎",
-    "help": "智控引擎 ControlX 监控 Token 用量、自动选择推理档位（AUTO）、压缩与复用工具输出、分析成本与浪费；数据全部保存在本地。",
+    "help": "智控引擎 ControlX 监控 Token 用量、压缩与复用工具输出、分析成本与浪费；数据全部保存在本地。",
     "localStatus": "本地运行"
   },
   "tabs": {

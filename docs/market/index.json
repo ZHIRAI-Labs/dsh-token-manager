@@ -16,8 +16,8 @@
         "en": "ControlX (智控引擎)"
       },
       "description": {
-        "zh": "面向 AI Agent 的智能资源调度与效率优化引擎，通过动态推理控制、上下文优化、缓存管理与资源调度，让 AI 在保证任务质量的同时，以更少的资源消耗完成更多工作。",
-        "en": "An intelligent optimization engine for AI Agents, improving task efficiency through adaptive reasoning, context optimization, caching, and resource orchestration."
+        "zh": "面向 DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用记录用量与费用，压缩并复用大段工具输出，提供预算闸门与浪费分析；数据全部保存在本地。",
+        "en": "A token-cost monitor and context optimizer for DeepSeek Harness: per-call usage and cost records, reversible compression and reuse of large tool output, budget gates and waste analysis; all data stays local."
       },
       "icon": "icons/icon.png",
       "author": "ZHIRAI",
@@ -27,12 +27,12 @@
       },
       "versions": [
         {
-          "version": "1.5.2",
-          "publishTimestamp": 1797720437,
+          "version": "1.5.3",
+          "publishTimestamp": 1797717589,
           "source": {
             "type": "git",
             "url": "https://github.com/ZHIRAI-Labs/dsh-token-manager",
-            "commit": "e0308f7f013f6bdfcbd75f291e80112984b9bbba"
+            "commit": "9499d0e3203a211f210e9349eaea7ab62b82132e"
           },
           "engines": {
             "dsh": ">=0.2.0-rc.5"
@@ -40,8 +40,8 @@
         }
       ],
       "shortDescription": {
-        "zh": "面向 AI Agent 的智能资源调度与效率优化引擎：按需推理、上下文精简、缓存复用与智能调度。",
-        "en": "AI Resource Optimization Engine for AI Agents: adaptive reasoning, context optimization, cache reuse and intelligent orchestration."
+        "zh": "DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用计量、预算闸门、可逆压缩与本地数据。",
+        "en": "Token-cost monitor and context optimizer for DeepSeek Harness: per-call metering, budget gates, reversible compression, local data."
       },
       "tagline": {
         "zh": "AI Resource Optimization Engine",
@@ -53,9 +53,9 @@
       },
       "principles": [
         {
-          "id": "adaptive-reasoning",
-          "zh": "按需推理（Adaptive Reasoning）",
-          "en": "Adaptive Reasoning"
+          "id": "usage-visibility",
+          "zh": "用量透明（Usage Visibility）",
+          "en": "Usage Visibility"
         },
         {
           "id": "context-optimization",
@@ -63,19 +63,19 @@
           "en": "Context Optimization"
         },
         {
-          "id": "intelligent-orchestration",
-          "zh": "智能调度（Intelligent Orchestration）",
-          "en": "Intelligent Orchestration"
+          "id": "budget-guard",
+          "zh": "预算闸门（Budget Guard）",
+          "en": "Budget Guard"
         },
         {
-          "id": "cache-optimization",
-          "zh": "缓存复用（Cache Optimization）",
-          "en": "Cache Optimization"
+          "id": "result-reuse",
+          "zh": "结果复用（Result Reuse）",
+          "en": "Result Reuse"
         },
         {
-          "id": "quality-efficiency",
-          "zh": "质量与效率平衡（Quality & Efficiency）",
-          "en": "Quality & Efficiency"
+          "id": "local-first",
+          "zh": "本地优先（Local First）",
+          "en": "Local First"
         }
       ]
     }

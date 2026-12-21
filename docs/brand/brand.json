@@ -10,49 +10,49 @@
     "en": "Make AI Work Smarter, Not Harder."
   },
   "introduction": {
-    "zh": "面向 AI Agent 的智能资源调度与效率优化引擎，通过动态推理控制、上下文优化、缓存管理与资源调度，让 AI 在保证任务质量的同时，以更少的资源消耗完成更多工作。",
-    "en": "An intelligent optimization engine for AI Agents, improving task efficiency through adaptive reasoning, context optimization, caching, and resource orchestration."
+    "zh": "面向 DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用记录用量与费用，压缩并复用大段工具输出，提供预算闸门与浪费分析；数据全部保存在本地。",
+    "en": "A token-cost monitor and context optimizer for DeepSeek Harness: per-call usage and cost records, reversible compression and reuse of large tool output, budget gates and waste analysis; all data stays local."
   },
   "principles": [
     {
-      "id": "adaptive-reasoning",
-      "zh": "按需推理（Adaptive Reasoning）",
-      "en": "Adaptive Reasoning",
-      "detailZh": "根据任务难度动态选择推理深度，避免不必要的高强度推理。",
-      "detailEn": "Pick the reasoning depth a task actually needs instead of always paying for the deepest mode."
+      "id": "usage-visibility",
+      "zh": "用量透明（Usage Visibility）",
+      "en": "Usage Visibility",
+      "detailZh": "逐调用记录输入、缓存命中、输出与估算费用；来源明确标注 API 真值 / 估算 / 缺失。",
+      "detailEn": "Per-call input, cache hits, output and estimated cost; each value states whether it is reported, estimated or unavailable."
     },
     {
       "id": "context-optimization",
       "zh": "精简上下文（Context Optimization）",
       "en": "Context Optimization",
-      "detailZh": "只传递完成任务所需的信息，减少重复历史、重复文件和无效上下文。",
-      "detailEn": "Pass only the information a task needs, cutting repeated history, repeated files and dead context."
+      "detailZh": "大段工具输出按类型压缩为摘要；原文可按需恢复；历史前缀不改写。",
+      "detailEn": "Large tool output is summarised by type; originals stay recoverable; history prefixes are never rewritten."
     },
     {
-      "id": "intelligent-orchestration",
-      "zh": "智能调度（Intelligent Orchestration）",
-      "en": "Intelligent Orchestration",
-      "detailZh": "合理协调主 Agent、子 Agent、模型与资源，提高任务执行效率。",
-      "detailEn": "Coordinate main agents, subagents, models and resources so work finishes with less churn."
+      "id": "budget-guard",
+      "zh": "预算闸门（Budget Guard）",
+      "en": "Budget Guard",
+      "detailZh": "按今日 / 当前会话 / 当前任务设置 Token 或金额上限；到达上限先暂停下一次模型请求。",
+      "detailEn": "Set token or money limits per day, session or task; when a limit is reached the next model request pauses first."
     },
     {
-      "id": "cache-optimization",
-      "zh": "缓存复用（Cache Optimization）",
-      "en": "Cache Optimization",
-      "detailZh": "减少重复计算与重复请求，提高已有结果的利用率。",
-      "detailEn": "Reuse results and cache instead of recomputing or re-requesting them."
+      "id": "result-reuse",
+      "zh": "结果复用（Result Reuse）",
+      "en": "Result Reuse",
+      "detailZh": "完全相同的工具结果只存一份，以引用复用；原文可按需恢复。",
+      "detailEn": "Identical tool results are stored once and reused by reference; originals can be restored on demand."
     },
     {
-      "id": "quality-efficiency",
-      "zh": "质量与效率平衡（Quality & Efficiency）",
-      "en": "Quality & Efficiency",
-      "detailZh": "不是单纯压低 Token，而是在保证任务质量的前提下优化整体资源利用率。",
-      "detailEn": "Optimise total resource use without trading away task quality."
+      "id": "local-first",
+      "zh": "本地优先（Local First）",
+      "en": "Local First",
+      "detailZh": "SQLite 与本地文件保存数据，无遥测；卸载插件不会删除历史。",
+      "detailEn": "SQLite and local files hold the data; no telemetry; uninstalling the plugin leaves history intact."
     }
   ],
   "shortDescription": {
-    "zh": "面向 AI Agent 的智能资源调度与效率优化引擎：按需推理、上下文精简、缓存复用与智能调度。",
-    "en": "AI Resource Optimization Engine for AI Agents: adaptive reasoning, context optimization, cache reuse and intelligent orchestration."
+    "zh": "DeepSeek Harness 的 Token 成本监控与上下文优化插件：逐调用计量、预算闸门、可逆压缩与本地数据。",
+    "en": "Token-cost monitor and context optimizer for DeepSeek Harness: per-call metering, budget gates, reversible compression, local data."
   },
   "package": {
     "name": "dsh-token-manager",

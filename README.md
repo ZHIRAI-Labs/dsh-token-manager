@@ -7,13 +7,13 @@
 
 > Make AI Work Smarter, Not Harder.
 
-An intelligent optimization engine for AI Agents, improving task efficiency through adaptive reasoning, context optimization, caching, and resource orchestration.
+A token-cost monitor and context optimizer for DeepSeek Harness: per-call usage and cost records, reversible compression and reuse of large tool output, budget gates and waste analysis; all data stays local.
 
-Adaptive Reasoning：Pick the reasoning depth a task actually needs instead of always paying for the deepest mode.
-Context Optimization：Pass only the information a task needs, cutting repeated history, repeated files and dead context.
-Intelligent Orchestration：Coordinate main agents, subagents, models and resources so work finishes with less churn.
-Cache Optimization：Reuse results and cache instead of recomputing or re-requesting them.
-Quality & Efficiency：Optimise total resource use without trading away task quality.
+Usage Visibility：Per-call input, cache hits, output and estimated cost; each value states whether it is reported, estimated or unavailable.
+Context Optimization：Large tool output is summarised by type; originals stay recoverable; history prefixes are never rewritten.
+Budget Guard：Set token or money limits per day, session or task; when a limit is reached the next model request pauses first.
+Result Reuse：Identical tool results are stored once and reused by reference; originals can be restored on demand.
+Local First：SQLite and local files hold the data; no telemetry; uninstalling the plugin leaves history intact.
 
 Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 <!-- BRAND:END -->
@@ -31,13 +31,12 @@ Repository: <https://github.com/ZHIRAI-Labs/dsh-token-manager> · Author: ZHIRAI
 
 <sub>Download and repository numbers are live shields.io badges backed by npm and GitHub. npm does not provide a reliable lifetime download total here, so no cumulative figure is shown.</sub>
 
-
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x%20%7C%200.3.x-4c6ef5)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tests](https://img.shields.io/badge/tests-413%20passing-2f9e44)](#development)
-[![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-2f9e44)](#distribution)
+[![Tests](https://img.shields.io/badge/tests-416%20passing-2f9e44)](#distribution-build)
+[![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-2f9e44)](#distribution-build)
 [![License](https://img.shields.io/badge/license-proprietary%20(UNLICENSED)-868e96)](#license)
 
-**Token cost monitoring, model-call efficiency analysis, AUTO reasoning-effort scheduling, pre-request budget guard and reversible context optimization for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).**
+**ControlX** — token-cost monitoring, context trimming and budget gates for DeepSeek Harness (DSH).
 
 ZHIRAI · 智睿科技 · independent developer
 
@@ -45,118 +44,66 @@ ZHIRAI · 智睿科技 · independent developer
 
 If ControlX saves you time or tokens, please star the repository and share an issue with your use case so others can find it.
 
-> **Release status:** ControlX **v1.5.2 (budget + detour guard + 8-language UI)** is published on GitHub `main`, in the public market index, and on npm (`dsh-token-manager@1.5.2`).
+> **Release status:** ControlX **v1.5.3** is published on npm, GitHub `main` and the public market index. This release **removes AUTO reasoning**.
 
 ---
-
 
 ## What's new
 
-### 1.5.2 — 2026-12-19
+### 1.5.3 — 2026-12-21 (AUTO reasoning removed)
 
-**Added — UI in all 8 Harness languages (zh, en, ja, es, fr, de, ru, pt)**
-- All client UI text now comes from locale/{zh,en,ja,es,fr,de,ru,pt}.json; overview and savings-estimate pages are fully localized (63 hardcoded strings migrated). Every dictionary has the same 890 keys.
-- Automatically follows the Harness UI language via the public ctx.locale.getLocale() / subscribe() API: zh, en, ja, es, fr, de, ru and pt each use their own dictionary (regional variants such as zh-CN or pt-BR map by primary language); unknown languages and an unavailable locale API fall back to English. No language switch button is added.
-- Translations fall back from the active language to English, then to the key.
-- Stable API error codes (30+) are mapped in all 8 languages; free-form server diagnostic text remains as data.
+- AUTO automatic reasoning-effort switching is removed: the plugin no longer calls `agent.model.select()`. The AUTO switch in the model selector, the AUTO settings section, the AUTO overview panel and the AUTO cost comparison are removed. Reasoning effort is now chosen only through DSH's official selector.
+- Why (real ledger, 2026-12-19 19:46 – 12-21 15:35, 3,727 requests):
+  - The first request after an effort switch had a **52.37%** cache hit rate and **187,436** average uncached input tokens; requests that kept the same effort hit **99.67%** and missed only **1,285** tokens. The extra input cost across 67 switches was about **19.5%** of the period's estimated spend.
+  - All 68 classifications landed on low (44) or off (24). “Walk through the whole flow / package & deploy / retry SSH” were classified `simple-edit → OFF`; OFF cannot move to a thinking tier mid-turn, so three turns ran **69 / 89 / 41 calls** respectively.
+  - The ladder also included MAX: AUTO selected 825 MAX calls, 22.3% of the period's cost.
+- Conclusion: switching effort repeatedly breaks DeepSeek's prompt cache, so real long sessions can cost more than a fixed tier. The earlier “41.7% cheaper than manual HIGH” came from four short controlled tasks and does not represent real use. Those numbers and the “adaptive reasoning” claim are removed.
+- Historical AUTO data is kept (no longer written). Metering, cost analysis, compression/reuse, budget guard and detour guard are unchanged.
 
-### 1.5.1 — 2026-12-19
-
-**Added — Detour guard (off by default)**
-- Per-turn step budget: warning at 20 steps, block at 30 steps.
-- No-progress guard: warning at 5 consecutive steps without a new action, block at 10 (e.g. A/B/A/B old-action loops).
-- Repeated-action guard: warning at 3, block at 5 for the same tool and same arguments repeated consecutively.
-- Blocked requests show a Pause / Continue once dialog. Settings and live status are on the **Budget** page; API under `/token-manager/api/detour/*`.
-
-**Fixed — DeepSeek thinking 400 (“turn failed” banner)**
-- AUTO no longer switches `off → low/high/max` in the middle of a turn. The switch is deferred to the next turn; this avoids DeepSeek HTTP 400 `content[].thinking ... must be passed back to the API` after tool calls.
-- New-turn classification, `low → high` and the rest of AUTO are unchanged.
-
-### 1.5.0 — 2026-12-19
-- Added the budget guard (day / session / task limits; Token or money; 80% warning; 100% pre-request gate and pause/continue-once dialog), calibrated totals against the official session projection, and added the compact budget page.
-- Full history: [CHANGELOG.md](CHANGELOG.md).
-
----
-
-## Screenshots · OptiCore 1.4.0
-
-Captured from the running OptiCore 1.4.0 distribution build in an isolated DeepSeek Harness 0.3.0-rc.4 profile with a test database (2026-12-18).
-
-![OptiCore 1.4.0 overview — AUTO panel](docs/screenshots/v14-overview.png)
-
-| Call ledger | AUTO vs manual cost analysis |
-|---|---|
-| ![Call ledger](docs/screenshots/v14-calls.png) | ![AUTO vs manual cost analysis](docs/screenshots/v14-cost.png) |
-
-![Settings — AUTO and tool-output cache](docs/screenshots/v14-settings.png)
-
-![Conversation integration — usage strip and AUTO composer menu](docs/screenshots/v14-auto-menu.png)
+Earlier releases: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
 ## What it is
 
-A Cordis plugin for DeepSeek Harness that answers six questions without touching Harness core, the model adapters, the compression/statistics pipeline, or dsh-mnemon:
+A Cordis plugin for DeepSeek Harness that answers these questions without touching Harness core, the model adapters, the compression/statistics pipeline, or dsh-mnemon:
 
 1. **Where did my tokens go?** Per-call four-bucket ledger, per task, session, project, today and all-time; input/output/reasoning/cache-hit/cache-miss split with explicit provenance (API value / estimated / missing).
 2. **Which calls are wasteful?** 15 finding types: repeated file reads, repeated tools, repeated build/test/deploy commands, redundant confirmations, repeated plans/summaries, simple-task step inflation, cache-hit drops, task-cost anomalies, subagent fork history, oversized delegation prompts, usage gaps and more.
 3. **What can be compressed safely?** Large shell/build/test/log outputs are replaced by structured summaries; the original is always recoverable via `token_manager_read`; byte-identical repeated results are reused as tiny references.
 4. **What did it cost and save?** Cost per task with your price table, plus estimated tokens and money saved by compression/reuse.
-5. **How much reasoning does this task need?** **AUTO reasoning**: picks `OFF / LOW / HIGH / MAX` per task, escalates one level at a time on genuine reasoning failures, keeps manual levels untouched.
-6. **How do I cap spend before it happens?** **Budget guard (v1.5.0)**: set daily, session or task limits in Tokens or money; at the guard, the next model request is paused for your decision.
+5. **How do I cap spend before it happens?** **Budget guard (v1.5.0)**: set daily, session or task limits in Tokens or money; at the guard, the next model request is paused for your decision.
 
 | Area | Capability |
 |---|---|
 | **Accounting** | Per-call four buckets (uncached input / cache read / cache write / output) + reasoning-token provenance; deduplicated by `(session, turn, step, attempt)`; totals cross-checked field-by-field against DSH's own `tokenUsage` projection. |
 | **Efficiency analysis** | 15 finding types with per-type switches and thresholds; 5 task types with same-type historical baselines (median / p80). |
-| **AUTO reasoning** | Per-task classification (intent, files, modules, multi-cause, subagent), first step already at the selected level, `agent/pre-step` escalation on evidence, environment failures never escalate, new task re-judges from scratch, manual selection exits AUTO. |
-| **Budget guard (v1.5.0)** | Independent day/session/task limits; Token or price-table money unit; 80% warning; 100% pre-request gate; pause / one-level AUTO downgrade / continue exactly one request; local-only bounded events; fail-open on errors. |
+| **Budget guard (v1.5.0)** | Independent day/session/task limits; Token or price-table money unit; 80% warning; 100% pre-request gate; pause / continue exactly one request; local-only bounded events; fail-open on errors. |
 | **Context optimization** | Byte-identical tool-result reuse (reference + blob recovery), `token_manager_context` layered context pack, subagent spawn/fork audit (who inherits full history, how big the delegation prompt is). |
 | **Compression 2.0** | Shell-output aware (file lists, JSON/JSONL, Markdown, git diff/log, build, test, logs); every error/warning line preserved with its original line number; `read` results and error results are **never** compressed; history/prefix is **never** rewritten. |
 | **Recovery** | Content-addressed blobs; `token_manager_read` paginates the original by blob id or reads a file inside the session workspace. |
 | **Tasks & projects** | Merge tasks, 9-field task summaries, versioned 8-section project summaries, JSON/Markdown/CSV export. |
-| **Interface** | Chinese-first dark dashboard, composer AUTO control, AUTO vs manual cost comparison, 1600 / 897 / 390 responsive, help text collapsed into `?` icons. |
+| **Interface** | Dark dashboard, 8 Harness UI languages, 1600 / 897 / 390 responsive, help text collapsed into `?` icons. |
 
-## Measured (not marketing numbers)
+## Controlled evidence
 
 | Scenario | Result |
 |---|---|
 | A/B, same command, compression off → on | **44,067 → 30,068 tokens (−31.8%)**, both answers identical |
-| AUTO vs manual HIGH (same A–D task set, real calls) | **1,063,769 → 620,623 tokens (−41.7%)**, cost −44.7%, latency −54.4%, same 4/4 success |
-| Env-failure task (should not escalate): manual HIGH misuse → AUTO | **617,106 → 147,417 tokens (−76.1%)**, cost −77.7%; AUTO stays LOW with holds |
-| Task switch: after a complex task reached MAX, a new simple task | re-classified as **OFF**, no inheritance |
 | Accuracy check, 1500-line output, ask line count + exact error line | Both modes answered **identically and correctly** (1500 lines, exact L777 text, 1 ERROR / 1 WARNING) |
 | Real 493k-token session (offline audit of 12 shell outputs) | 521,347 B → 169,738 B (**−67.4%**), error/warning lines preserved **20/20** |
-| Historical projects, cumulative tokens avoidable (estimate) | large/long sessions **30%–50%**, small projects **5%–15%** |
+| Historical projects, cumulative tokens avoidable (offline estimate) | large/long sessions **30%–50%**, small projects **5%–15%** |
 
-> A/B and AUTO rows are real model calls (DeepSeek `deepseek-account/deepseek-flash`); costs use the built-in reference prices, not a live bill. AUTO spends ~12% more than always-LOW — the price of genuinely escalating on complex tasks — while saving 41.7% versus always-HIGH.
-
-## AUTO reasoning (v1.4.0)
-
-A compact **AUTO** control sits beside the composer model selector. Manual levels keep working exactly as before — picking one simply leaves AUTO.
-
-| AUTO vs manual (same A–D task set, real calls) | Manual HIGH | AUTO | Change |
-|---|---|---|---|
-| Total tokens | 1,063,769 | 620,623 | **−41.7%** |
-| Cost (reference-price estimate) | ¥0.8347 | ¥0.4612 | **−44.7%** |
-| Latency | 271.0s | 123.5s | **−54.4%** |
-| Success | 4/4 | 4/4 | same |
-
-- Simple tasks (button color, copy, lookup) → **OFF**; normal tasks → **LOW**; only evidence (multi-file scope, reasoning failures, several failed approaches) escalates one level at a time to **HIGH/MAX**, at most 3 steps per task, never skipping a level.
-- **Environment failures never escalate**: missing path, permissions, missing dependency, network, missing command, test environment, external API — recorded, not reasoned about. On such a task AUTO used **76% fewer tokens** than manual HIGH.
-- **Tasks are judged independently**: after a task that reached MAX, a following simple task starts again at OFF (verified in a real run).
-- Every decision is logged (reason/evidence/applied) and the cost-analysis page shows AUTO vs manual plus the decision timeline.
-
-See the 1.4.0 screenshots above for the current AUTO overview, cost analysis, settings and composer menu.
+> These rows come from controlled comparisons; costs use the built-in reference prices, not a live bill. The former AUTO numbers (−41.7% / −44.7% / −76%) came from four short 1.4.0 tasks and were removed in 1.5.3; they are no longer used as marketing data.
 
 ## Budget guard (v1.5.0)
 
-Set an independent daily, current-session or current-task limit in Tokens or money. A blank limit leaves that scope unlimited; any enabled scope can trigger. The guard is off by default and disabling it immediately restores 1.4.0 behavior.
+Set an independent daily, current-session or current-task limit in Tokens or money. A blank limit leaves that scope unlimited; any enabled scope can trigger. The guard is off by default.
 
 - **80% warning**: state turns yellow and one warning event is recorded per scope crossing; the task continues.
-- **100% gate**: before the next model request, `agent/pre-step` returns `reject`; no model call or step starts. The popup offers **Pause task**, **Continue one level down** (AUTO-managed tasks only) and **Continue once**.
+- **100% gate**: before the next model request, `agent/pre-step` returns `reject`; no model call or step starts. The popup offers **Pause task** and **Continue once**.
 - **Continue once** is a single-use allowance tied to one unique continuation message; the next model request is checked again. It never becomes a permanent bypass.
-- **Money without prices is never zero**: an incomplete price table makes the money budget unavailable. Token budgets need no prices. Missing history shows an estimate dash; fewer than three samples never produces a made-up estimate.
+- **Money without prices is never zero**: an incomplete price table makes the money budget unavailable. Token budgets need no prices. Missing history shows a dash; fewer than three samples never produces a made-up estimate.
 - **Local only**: settings and budget events stay in SQLite; event history is bounded. A read/estimate failure fails open, records the error and shows that protection is unavailable.
 
 | Budget page | 100% gate in a real DSH 0.3 conversation |
@@ -174,9 +121,9 @@ This repository is a **distribution build**, not an open-source repository:
 
 | Path | Content |
 |---|---|
-| `lib/` | `index.js` (host, ~535 KB) and `client.js` (browser, ~416 KB), minified |
+| `lib/` | `index.js` (host) and `client.js` (browser), minified |
 | `src/` | README only — source not published |
-| `tests/` | README only — test-suite summary (413 tests), no test sources |
+| `tests/` | README only — test-suite summary (416 tests), no test sources |
 | `scripts/` | `token-report.mjs` (per-call token report), `install-sandbox.ps1` (isolated profile install) |
 | `locale/` | UI dictionaries for all 8 Harness languages (zh, en, ja, es, fr, de, ru, pt) |
 | `docs/` | install, config, troubleshooting, market guide, video script, screenshots |
@@ -184,21 +131,21 @@ This repository is a **distribution build**, not an open-source repository:
 
 ## Install
 
-> **v1.5.2 is published on npm and in the public market index.** The latest public GitHub Release remains v1.3.3 (historical; known runtime error).
+> **v1.5.3 is published on npm, GitHub main and in the public market index.**
 
-**From npm (v1.5.2, current published release):**
+**From npm (v1.5.3):**
 
 ```bash
-dsh plugin --profile <profile> add dsh-token-manager@1.5.2
+dsh plugin --profile <profile> add dsh-token-manager@1.5.3
 ```
 
-**From GitHub main (v1.5.2 budget + detour guard distribution build):**
+**From GitHub main:**
 
 ```bash
 dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager
 ```
 
-Then restart the profile. This installs the compiled 1.5.2 distribution build from this repository's `main` branch. The npm package and the public market entry are also at 1.5.2.
+Then restart the profile. The npm package, GitHub `main` and the public market entry are all at 1.5.3.
 
 **From this repository (local clone):**
 
@@ -221,7 +168,7 @@ DeepSeek Harness `0.2.x`–`0.3.x` (this compatibility fix was smoke-tested on `
 
 ## Configuration
 
-Everything lives in **ControlX → 设置**: collection switches, 11 analysis toggles and thresholds, price table (4 buckets, currency, unit), compression mode (`off` / `observe` / `on`) and thresholds, cache limits, context analysis (dry-run only).
+Everything lives in **ControlX → 设置**: collection switches, 11 analysis toggles and thresholds, price table (4 buckets, currency, unit), compression mode (`off` / `observe` / `on`) and thresholds, cache limits, context analysis (dry-run only), budget guard, detour guard.
 
 Defaults are safe: monitoring on, **compression in observe mode** (records but never replaces), context analysis dry-run only. Auto-compression must be enabled explicitly.
 
@@ -229,15 +176,11 @@ Full reference: [docs/CONFIG.md](docs/CONFIG.md).
 
 ## Compatibility and safety
 
-- **No core changes**: no edits to DeepSeek Harness source, dsh-mnemon, model adapters or the compression/statistics pipeline. AUTO changes the per-request reasoning effort only through the documented `agent.model.select()` API, and only while the user has AUTO enabled.
+- **No core changes**: no edits to DeepSeek Harness source, dsh-mnemon, model adapters, configuration or reasoning effort.
 - **dsh-mnemon coexistence**: messages injected by mnemon (`source.kind = "dsh-mnemon"`) are classified as *protected* and never compressed, deduplicated or removed (verified with real conversations; message hashes unchanged).
 - **Local-only data**: `%DSH_HOME%\dsh-token-manager\` (SQLite + content-addressed blobs); no telemetry, no network calls.
 - **HTTP boundary**: on DSH 0.2 every request uses `connection.requestRejection()`; on DSH 0.3 the removed API is replaced by the WebServer's required route authentication (verified on 0.3.0-rc.4). `token_manager_read` validates session ownership and confines path reads to the session workspace.
 - **Reversible**: uninstall removes listeners, routes, tool and UI; data remains until you delete it.
-
-## Repository layout
-
-See `docs/`, `.github/` and the table above. Sources are not published; issues about behaviour, compatibility and security are welcome.
 
 ## Market
 
@@ -251,7 +194,11 @@ Add it under **Plugins → Discover → Add index source**. See [docs/MARKET.md]
 
 ## Development
 
-The test suite (413 unit tests, including the 1.5.0 budget-guard, 1.5.1 detour-guard and 1.5.2 localization suites, plus real-run acceptance logs) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
+The test suite (416 unit tests, including the 1.5.0 budget-guard, 1.5.1 detour-guard and 1.5.2 localization suites) is maintained privately and run before every release. The public repository intentionally contains no source or test files.
+
+## License
+
+**Proprietary / all rights reserved (UNLICENSED)**. See [LICENSE](LICENSE). No copying, modification or redistribution without written permission.
 
 ## Contact & links
 
@@ -263,17 +210,12 @@ The test suite (413 unit tests, including the 1.5.0 budget-guard, 1.5.1 detour-g
 - Install and upgrade: <docs/INSTALL.md>
 - Issues: <https://github.com/ZHIRAI-Labs/dsh-token-manager/issues>
 - Email: <xtang3125@gmail.com>
-- Business: <zhirai@zhirai.cloud>
-
-## License
-
-**Proprietary / All rights reserved — UNLICENSED.** See [LICENSE](LICENSE). No permission is granted to copy, modify or redistribute without written permission.
 
 ---
 
 <p align="center">
   <strong>ZHIRAI</strong> · 智睿科技<br/>
-  Build Ideas Into Reality · 把想法变成现实<br/>
+  Build Ideas Into Reality<br/>
   <a href="https://zhirai.cloud">Website</a> · <a href="https://github.com/zhirai-tech">GitHub</a> · <a href="https://github.com/zhirai-tech?tab=repositories">All projects</a> · <a href="mailto:xtang3125@gmail.com">Email</a><br/>
-  © 2026 ZHIRAI. All Rights Reserved.
+  © 2026 ZHIRAI. All rights reserved.
 </p>

@@ -2,7 +2,7 @@
   "panel": {
     "label": "ControlX",
     "title": "ControlX · AI Resource Optimization Engine",
-    "help": "ControlX monitors token usage, chooses the reasoning effort automatically (AUTO), compresses and reuses tool output, and analyses cost and waste. All data stays local.",
+    "help": "ControlX monitors token usage, compresses and reuses tool output, and analyses cost and waste. All data stays local.",
     "localStatus": "Local"
   },
   "tabs": {
