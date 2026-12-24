@@ -1,0 +1,213 @@
+{
+  "schema": "zhirai.work/1",
+  "slug": "dsh-token-manager",
+  "order": 1,
+  "name": {
+    "zh": "ControlX 智控引擎",
+    "en": "ControlX"
+  },
+  "category": {
+    "zh": "工具",
+    "en": "Tool"
+  },
+  "version": "1.5.4",
+  "status": "active",
+  "access": "free",
+  "license": "Custom (see LICENSE)",
+  "tagline": {
+    "zh": "DeepSeek Harness 的用量与成本面板，附带可逆的上下文压缩。",
+    "en": "Token usage and cost panel for DeepSeek Harness, with reversible context compression."
+  },
+  "intro": {
+    "zh": [
+      "ControlX 智控引擎是挂在 DeepSeek Harness 上的一个插件，把每次模型调用的 token 账记清楚：输入、缓存读、缓存写、输出分开记，还能按会话和任务拆开看。",
+      "它不只报一个总数，而是用 15 条规则挑出上下文里的浪费，比如重复读取、无用的工具结果。压缩是可逆的，压完能还原回来。"
+    ],
+    "en": [
+      "ControlX is a DeepSeek Harness plugin that keeps a per-call token ledger: input, cache read, cache write and output are tracked separately, and can be split by session and task.",
+      "Instead of a single total it runs 15 rules to find wasted context, such as repeated reads or unused tool results. Compression is reversible."
+    ]
+  },
+  "features": {
+    "zh": [
+      "调用账本：输入 / 缓存读 / 缓存写 / 输出分项记账",
+      "成本分析：缓存命中、用量趋势、按会话与任务拆分",
+      "上下文压缩 2.0：Shell 输出、JSON、Markdown、diff、构建与测试结果都能结构化压缩",
+      "全程本地运行，只在启动时做一次 npm 版本检查"
+    ],
+    "en": [
+      "Token ledger: input / cache read / cache write / output accounted separately",
+      "Cost analysis: cache hit rate, usage trends, split by session and task",
+      "Context Compression 2.0: structured compression for shell output, JSON, Markdown, diffs, build and test logs",
+      "Runs fully local; only one npm version check at startup"
+    ]
+  },
+  "requirements": {
+    "zh": [
+      [
+        "DeepSeek Harness",
+        "0.2.x – 0.3.x（已在 0.3.0-rc.4 上验证）"
+      ],
+      [
+        "Node.js",
+        "24.x（当前验证环境）"
+      ],
+      [
+        "数据存储",
+        "本地 SQLite + Blob，不需要外部数据库"
+      ],
+      [
+        "API Key",
+        "不需要额外配置"
+      ],
+      [
+        "网络",
+        "只在启动时检查版本，其余离线可用"
+      ]
+    ],
+    "en": [
+      [
+        "DeepSeek Harness",
+        "0.2.x – 0.3.x (verified on 0.3.0-rc.4)"
+      ],
+      [
+        "Node.js",
+        "24.x (verified environment)"
+      ],
+      [
+        "Storage",
+        "Local SQLite + Blob, no external database"
+      ],
+      [
+        "API key",
+        "No extra configuration"
+      ],
+      [
+        "Network",
+        "Version check at startup only; offline otherwise"
+      ]
+    ]
+  },
+  "install": {
+    "zh": [
+      {
+        "t": "从 npm 安装",
+        "d": "官方发布渠道，装进你正在用的 profile。",
+        "cmd": "dsh plugin --profile <profile> add dsh-token-manager@1.5.5"
+      },
+      {
+        "t": "或者从 GitHub 装",
+        "cmd": "dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager"
+      },
+      {
+        "t": "或者用本地文件装",
+        "cmd": "dsh plugin --profile <profile> add file:<本地插件路径>"
+      },
+      {
+        "t": "重启 profile",
+        "d": "重启后在插件页就能看到用量面板。"
+      }
+    ],
+    "en": [
+      {
+        "t": "Install from npm",
+        "d": "Official channel; installs into the profile you are using.",
+        "cmd": "dsh plugin --profile <profile> add dsh-token-manager@1.5.5"
+      },
+      {
+        "t": "Or install from GitHub",
+        "cmd": "dsh plugin --profile <profile> add github:ZHIRAI-Labs/dsh-token-manager"
+      },
+      {
+        "t": "Or from a local folder",
+        "cmd": "dsh plugin --profile <profile> add file:<local-plugin-path>"
+      },
+      {
+        "t": "Restart the profile",
+        "d": "The usage panel shows up on the plugin page after restart."
+      }
+    ]
+  },
+  "faq": {
+    "zh": [
+      {
+        "q": "旧版本要不要升级？",
+        "a": "v1.5.2 及更早的版本建议升到 v1.5.3 以上。旧版的 AUTO 推理档位切换会打乱 DeepSeek 的提示缓存，缓存命中率掉下来反而更费 token；1.5.3 起已经移除 AUTO 切换，推理档位交回官方选择器。"
+      },
+      {
+        "q": "要另外配 API Key 吗？",
+        "a": "不需要，用的就是 Harness 现有的模型配置。"
+      },
+      {
+        "q": "数据会上传到哪？",
+        "a": "都在本地 SQLite 和 Blob 里，除了启动时查一次版本，不联网。"
+      }
+    ],
+    "en": [
+      {
+        "q": "Should I upgrade from an older version?",
+        "a": "v1.5.2 and earlier should move to v1.5.3 or newer. The old AUTO reasoning switch disturbed DeepSeek prompt caching and lowered the cache hit rate; since 1.5.3 the reasoning effort is back on the official selector."
+      },
+      {
+        "q": "Do I need a separate API key?",
+        "a": "No. It uses the model configuration already present in Harness."
+      },
+      {
+        "q": "Where is the data stored?",
+        "a": "Local SQLite and Blob only. Nothing is uploaded; the only network call is the startup version check."
+      }
+    ]
+  },
+  "knownIssues": [
+    "最新版还没有挂发布产物，可下载的仍是 v1.3.3 的包"
+  ],
+  "updates": [
+    {
+      "date": "2026-12-23",
+      "version": "v1.5.5",
+      "title": "上下文压缩 2.0 覆盖 diff 与构建日志",
+      "items": [
+        "diff 按文件分段压缩，还原时保留原始行号",
+        "构建与测试输出只保留失败行和末尾摘要",
+        "压缩前后的 token 数在面板上并排显示"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "version": "v1.5.4",
+      "title": "成本面板支持按会话拆分",
+      "items": [
+        "会话与任务两级筛选",
+        "缓存命中率按天出曲线"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "version": "v1.5.3",
+      "title": "移除 AUTO 推理档位切换",
+      "items": [
+        "推理档位交回官方选择器，避免打乱提示缓存",
+        "旧版升级后缓存命中率不再往下掉"
+      ]
+    }
+  ],
+  "platforms": [
+    "DeepSeek Harness",
+    "Node.js"
+  ],
+  "stack": [
+    "Node.js",
+    "SQLite"
+  ],
+  "media": {
+    "cover": "docs/screenshots/overview.png",
+    "screenshots": []
+  },
+  "links": {
+    "repo": "https://github.com/ZHIRAI-Labs/dsh-token-manager",
+    "site": "https://zhirai.cloud/#work/dsh-token-manager",
+    "releases": "https://github.com/ZHIRAI-Labs/dsh-token-manager/releases",
+    "download": "https://github.com/ZHIRAI-Labs/dsh-token-manager/releases/download/v1.3.3/dsh-token-manager-1.3.3.zip"
+  },
+  "updatedAt": "2026-12-23"
+}
