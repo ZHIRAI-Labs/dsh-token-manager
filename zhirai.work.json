@@ -200,8 +200,11 @@
     "SQLite"
   ],
   "media": {
-    "cover": "docs/screenshots/02-after-plugin-enabled.png",
-    "screenshots": []
+    "cover": "docs/screenshots/annotated-02-after.png",
+    "screenshots": [
+      "docs/screenshots/annotated-02-after.png",
+      "docs/screenshots/03-call-detail.png"
+    ]
   },
   "links": {
     "repo": "https://github.com/ZHIRAI-Labs/dsh-token-manager",
