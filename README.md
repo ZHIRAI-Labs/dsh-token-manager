@@ -15,7 +15,7 @@ ControlX is a DeepSeek Harness plugin that keeps a per-call token ledger: input,
 
 Instead of a single total it runs 15 rules to find wasted context, such as repeated reads or unused tool results. Compression is reversible.
 
-![ControlX](docs/screenshots/02-after-plugin-enabled.png)
+![ControlX](docs/screenshots/annotated-02-after.png)
 
 ## Features
 
@@ -102,6 +102,7 @@ ZHIRAI Studio · <https://zhirai.cloud> · [All works](https://zhirai.cloud/#wor
 
 ## More documentation
 
+- [STANDARD.md](STANDARD.md)
 - [docs/INSTALL.md](docs/INSTALL.md)
 - [docs/CONFIG.md](docs/CONFIG.md)
 - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
