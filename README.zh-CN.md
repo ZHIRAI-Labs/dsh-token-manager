@@ -15,7 +15,7 @@ ControlX 智控引擎是挂在 DeepSeek Harness 上的一个插件，把每次�
 
 它不只报一个总数，而是用 15 条规则挑出上下文里的浪费，比如重复读取、无用的工具结果。压缩是可逆的，压完能还原回来。
 
-![ControlX 智控引擎](docs/screenshots/02-after-plugin-enabled.png)
+![ControlX 智控引擎](docs/screenshots/annotated-02-after.png)
 
 ## 功能特性
 
@@ -102,6 +102,7 @@ Custom (see LICENSE)
 
 ## 更多文档
 
+- [STANDARD.md](STANDARD.md)
 - [docs/INSTALL.md](docs/INSTALL.md)
 - [docs/CONFIG.md](docs/CONFIG.md)
 - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
